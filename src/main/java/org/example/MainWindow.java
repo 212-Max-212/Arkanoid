@@ -11,7 +11,7 @@ public class MainWindow extends WinPane {
 
     //window width and height
     private final static int window_Width = 640;
-    private final static int window_Height = 640;
+    private final static int window_Height = 672;
 
 
     public MainWindow() {
@@ -47,16 +47,17 @@ public class MainWindow extends WinPane {
 
 
         painter.setShape(new ImageShape(getClass().getResource("/game_logo.png"))); //setting image of logo
-        painter.setPosition(this.window_Width / 2, 164);                            //setting position for logo
+        painter.setPosition(this.window_Width / 2, this.logo_Y);                            //setting position for logo
         painter.stamp();                                                                  //drawing logo
 
         this.remove(painter);                                                             ////removing turtle
     }
 
 
-    //coordinates for height position of buttons
+    //coordinates for height position of buttons and logo
     private int button_playY = 380;
-    private int button_quitY = 500;
+    private int button_quitY = 516;
+    private int logo_Y = 164;
 
 
     //mechanic for drawing buttons

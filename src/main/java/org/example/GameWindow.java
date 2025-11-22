@@ -11,7 +11,7 @@ public class GameWindow extends AnimatedWinPane {
 
     //window width and height
     private final static int window_Width = 640;
-    private final static int window_Height = 640;
+    private final static int window_Height = 672;
 
 
     public GameWindow() {
