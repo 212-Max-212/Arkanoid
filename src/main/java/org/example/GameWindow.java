@@ -43,6 +43,8 @@ public class GameWindow extends AnimatedWinPane {
         this.draw_Walls();
     }
 
+
+    //mechanic for drawing walls
     public void draw_Walls() {
         Turtle painter = new Turtle();                                                      ////adding turtle to paint walls
 
