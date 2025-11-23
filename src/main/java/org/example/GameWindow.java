@@ -6,7 +6,6 @@ import sk.upjs.jpaz2.ImageTurtleShape;
 import sk.upjs.jpaz2.Turtle;
 
 import java.awt.*;
-import java.awt.event.KeyEvent;
 import java.awt.event.MouseEvent;
 
 public class GameWindow extends AnimatedWinPane {
@@ -49,6 +48,10 @@ public class GameWindow extends AnimatedWinPane {
 
         //adding platform
         this.add_Platform();
+
+
+        //adding ball
+        this.add_Ball();
     }
 
 
@@ -91,11 +94,33 @@ public class GameWindow extends AnimatedWinPane {
     }
 
 
-    //moving platform
-    @Override
-    protected void onMouseMoved(int x, int y, MouseEvent detail) {
-        //if and else if were made for using all spase of GameWindow
+    //boolean for checking if ball released
+    private boolean ball_Released = false;
 
+
+    //making ball
+    Ball ball = new Ball();
+
+
+    //making ball
+    public void add_Ball() {
+        this.add(ball);
+        this.ball.setShape(new ImageShape(getClass().getResource("/ball.png")));
+        this.ball.setY(this.window_Height - 4 * (this.platform.getHeight() - 10));
+    }
+
+
+    //releasing ball
+    @Override
+    protected void onMouseClicked(int x, int y, MouseEvent detail) {
+        if (detail.getButton() == MouseEvent.BUTTON1) {
+            ball_Released = true;
+        }
+    }
+
+
+    //method for moving platform
+    public void moving_Platform(int x, int y) {
         if (x < this.platform.getWidth()) {                                         //if platform near left board
             this.platform.setX(this.platform.getWidth());
         } else if (x > this.window_Width - this.platform.getWidth()) {                 //if platform near right board
@@ -103,5 +128,24 @@ public class GameWindow extends AnimatedWinPane {
         } else {                                                                       //if platform between boards
             this.platform.setX(x);
         }
+
+        if (!ball_Released) {
+            this.ball.setX(this.platform.getX());
+        }
+    }
+
+
+    //moving platform
+    @Override
+    protected void onMouseMoved(int x, int y, MouseEvent detail) {
+        this.moving_Platform(x, y);
+    }
+
+
+    //moving platform and releasing ball (I made it for better experience)
+    @Override
+    protected void onMouseDragged(int x, int y, MouseEvent detail) {
+        this.moving_Platform(x, y);
+        ball_Released = true;
     }
 }
