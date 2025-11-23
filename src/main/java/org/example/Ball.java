@@ -6,8 +6,8 @@ public class Ball extends Turtle {
 
 
     //variable for velocity of ball
-    private int velocityX = 0;
-    private int velocityY = -5;
+    private double velocityX = 0;
+    private double velocityY = -5;
 
 
     //ball radius and previous Y
@@ -93,12 +93,12 @@ public class Ball extends Turtle {
 
         //bounce ball
         if (over_Platform_Right && crossed_Platform) {      //bounce to right
-            this.velocityX = 5;
+            this.velocityX = (platform.getX() + platform.getWidth() / 2.0 -this.getX())/8;
             this.velocityY = -Math.abs(this.velocityY);
         }
 
         if (over_Platform_Left && crossed_Platform) {       //bounce to left
-            this.velocityX = -5;
+            this.velocityX = -(this.getX() - platform.getX() + platform.getWidth() / 2.0)/8;
             this.velocityY = -Math.abs(this.velocityY);
         }
 
