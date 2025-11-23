@@ -1,10 +1,13 @@
 package org.example;
 
 import sk.upjs.jpaz2.AnimatedWinPane;
+import sk.upjs.jpaz2.ImageShape;
 import sk.upjs.jpaz2.ImageTurtleShape;
 import sk.upjs.jpaz2.Turtle;
 
 import java.awt.*;
+import java.awt.event.KeyEvent;
+import java.awt.event.MouseEvent;
 
 public class GameWindow extends AnimatedWinPane {
 
@@ -39,8 +42,13 @@ public class GameWindow extends AnimatedWinPane {
         //setting background color
         this.setBackgroundColor(new Color(183, 169, 74));
 
+
         //drawing Walls
         this.draw_Walls();
+
+
+        //adding platform
+        this.add_Platform();
     }
 
 
@@ -68,5 +76,32 @@ public class GameWindow extends AnimatedWinPane {
             painter.stamp();
         }
         this.remove(painter);                                               ///removing turtle from GameWindow
+    }
+
+
+    //making platform
+    Platform platform = new Platform();
+
+
+    //adding and setting position of platform
+    public void add_Platform() {
+        this.add(this.platform);                                                                                        //adding platform to GameWindow
+        this.platform.setShape(new ImageShape(getClass().getResource("/vaus.png")));                              //setting texture of platform
+        this.platform.setPosition(this.window_Width / 2.0, this.window_Height - this.platform.getHeight() - 10);    //setting coordinates to platform
+    }
+
+
+    //moving platform
+    @Override
+    protected void onMouseMoved(int x, int y, MouseEvent detail) {
+        //if and else if were made for using all spase of GameWindow
+
+        if (x < this.platform.getWidth()) {                                         //if platform near left board
+            this.platform.setX(this.platform.getWidth());
+        } else if (x > this.window_Width - this.platform.getWidth()) {                 //if platform near right board
+            this.platform.setX(this.window_Width - this.platform.getWidth());
+        } else {                                                                       //if platform between boards
+            this.platform.setX(x);
+        }
     }
 }

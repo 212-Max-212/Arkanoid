@@ -22,7 +22,6 @@ public class MainWindow extends WinPane {
         double x = (screenSize.getWidth() - this.window_Width) / 2.0;
         double y = (screenSize.getHeight() - this.window_Height) / 2.0;
 
-
         //changing size of window and setting unresizable
         this.resize(this.window_Width, this.window_Height);
         this.setResizable(false);
@@ -79,6 +78,7 @@ public class MainWindow extends WinPane {
 
         this.remove(painter);                                                                   ////removing turtle
     }
+
 
     //TODO playbutton mechanic
     protected void onMouseClicked(int x, int y, MouseEvent mouseEvent) {
