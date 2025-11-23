@@ -31,11 +31,11 @@ public class MainWindow extends WinPane {
         this.setPosition(x, y);
 
 
-        this.setTitle("Arkanoid");                                   //setting title
+        this.setTitle("Arkanoid - Menu");                            //setting title
         this.setBackgroundColor(new Color(183, 169, 74));   //setting background color
-        this.draw_Logo();                                           //drawing logo of game
-        this.draw_Buttons();                                        //drawing play and quit buttons
-        this.draw_Autor();                                          //drawing autor`s name
+        this.draw_Logo();                                            //drawing logo of game
+        this.draw_Buttons();                                         //drawing play and quit buttons
+        this.draw_Autor();                                           //drawing autor`s name
     }
 
 
