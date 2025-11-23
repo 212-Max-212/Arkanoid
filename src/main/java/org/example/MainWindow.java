@@ -35,6 +35,7 @@ public class MainWindow extends WinPane {
         this.setBackgroundColor(new Color(183, 169, 74));   //setting background color
         this.draw_Logo();                                           //drawing logo of game
         this.draw_Buttons();                                        //drawing play and quit buttons
+        this.draw_Autor();                                          //drawing autor`s name
     }
 
 
@@ -46,10 +47,34 @@ public class MainWindow extends WinPane {
 
 
         painter.setShape(new ImageShape(getClass().getResource("/game_logo.png"))); //setting image of logo
-        painter.setPosition(this.window_Width / 2, this.logo_Y);                            //setting position for logo
+        painter.setPosition(this.window_Width / 2, this.logo_Y);                       //setting position for logo
         painter.stamp();                                                                  //drawing logo
 
         this.remove(painter);                                                             ////removing turtle
+    }
+
+
+    //mechanic for drawing autor`s name
+    public void draw_Autor() {
+        Turtle painter = new Turtle();                                                      //making turtle
+        this.add(painter);                                                                  //adding turtle to MainWindow
+        painter.penUp();                                                                    //upping pen for not drawing lines
+
+
+        painter.setShape(new ImageShape(getClass().getResource("/autor.png")));        //setting image of autor`s name
+        painter.setPosition(this.window_Width / 2, this.window_Height - 32);           //setting position for drawing autor`s name
+        painter.stamp();                                                                     //drawing autor`s name
+
+
+        painter.setShape(new ImageShape(getClass().getResource("/little_dou.png")));   //setting image for drawing dou
+        painter.setPosition(this.window_Width / 2 + 134, this.window_Height - 32);     //setting position for drawing right dou
+        painter.stamp();                                                                     //drawing dou
+
+
+        painter.setPosition(this.window_Width / 2 - 134, this.window_Height - 32);      //setting position for drawing left dou
+        painter.stamp();                                                                      //drawing dou
+
+        this.remove(painter);                                                                 ////removing turtle
     }
 
 
@@ -74,7 +99,6 @@ public class MainWindow extends WinPane {
         painter.setShape(new ImageShape(getClass().getResource("/quit_button.png")));
         painter.setPosition(this.window_Width / 2, this.button_quitY);
         painter.stamp();
-
 
         this.remove(painter);                                                                   ////removing turtle
     }
