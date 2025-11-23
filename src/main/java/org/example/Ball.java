@@ -6,7 +6,7 @@ public class Ball extends Turtle {
 
 
     //variable for velocity of ball
-    private int velocityX = 5;
+    private int velocityX = 0;
     private int velocityY = -5;
 
 
@@ -59,7 +59,7 @@ public class Ball extends Turtle {
 
 
     //TODO
-    public boolean is_lose(){
+    public boolean is_lose() {
         if (this.getY() + this.radius >= this.window_Height) {
             System.out.println("Lose");
         }
@@ -67,11 +67,12 @@ public class Ball extends Turtle {
     }
 
 
-    //collision of platform
+    //collision with platform
     public void check_Platform_Collision(Platform platform) {
         if (platform == null) {
             return;
         }
+
 
         //variables for platform
         double platform_left = platform.getX() - platform.getWidth() / 2.0;
@@ -80,17 +81,30 @@ public class Ball extends Turtle {
 
 
         //+-5 for better user experience
-        boolean over_Platform = (this.getX() + this.radius > platform_left - 5 && this.getX() - this.radius < platform_right + 5);
+        boolean over_Platform_Left = (this.getX() + this.radius > platform_left - 5 && this.getX() - this.radius < platform.getX());
+        boolean over_Platform_Right = (this.getX() + this.radius > platform.getX() && this.getX() - this.radius < platform_right + 5);
+        boolean over_Platform_Middle = (this.getX() == platform.getX());
 
 
         //checking twice because if it hit left of right side it`d be like it path through it
         boolean crossed_Platform = ((this.previousY + this.radius <= platform_top && this.getY() + this.radius >= platform_top) ||
-                                    (this.previousY - this.radius <= platform_top && this.getY() + this.radius >= platform_top));
+                (this.previousY - this.radius <= platform_top && this.getY() + this.radius >= platform_top));
 
 
         //bounce ball
-        if (over_Platform && crossed_Platform) {
-            this.velocityY = -this.velocityY;
+        if (over_Platform_Right && crossed_Platform) {      //bounce to right
+            this.velocityX = 5;
+            this.velocityY = -Math.abs(this.velocityY);
+        }
+
+        if (over_Platform_Left && crossed_Platform) {       //bounce to left
+            this.velocityX = -5;
+            this.velocityY = -Math.abs(this.velocityY);
+        }
+
+        if (over_Platform_Middle && crossed_Platform) {     //bounce to with no direction
+            this.velocityX = 0;
+            this.velocityY = -Math.abs(this.velocityY);
         }
     }
 }

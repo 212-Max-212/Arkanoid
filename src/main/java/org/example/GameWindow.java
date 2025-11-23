@@ -118,7 +118,7 @@ public class GameWindow extends AnimatedWinPane {
     @Override
     protected void onMouseClicked(int x, int y, MouseEvent detail) {
         if (detail.getButton() == MouseEvent.BUTTON1) {
-            ball_Released = true;
+            this.ball_Released = true;
         }
     }
 
@@ -150,7 +150,7 @@ public class GameWindow extends AnimatedWinPane {
     @Override
     protected void onMouseDragged(int x, int y, MouseEvent detail) {
         this.moving_Platform(x, y);
-        ball_Released = true;
+        this.ball_Released = true;
     }
 
 
@@ -158,7 +158,7 @@ public class GameWindow extends AnimatedWinPane {
     @Override
     protected void onTick() {
         //checking if ball is released
-        if(this.ball_Released) {
+        if (this.ball_Released) {
             this.ball.update();                                     //moving ball
             this.ball.check_Platform_Collision(this.platform);      //checking bounds with platform
         }
