@@ -52,6 +52,10 @@ public class GameWindow extends AnimatedWinPane {
 
         //adding ball
         this.add_Ball();
+
+
+        //setting tick period
+        setTickPeriod(8);
     }
 
 
@@ -106,7 +110,7 @@ public class GameWindow extends AnimatedWinPane {
     public void add_Ball() {
         this.add(ball);
         this.ball.setShape(new ImageShape(getClass().getResource("/ball.png")));
-        this.ball.setY(this.window_Height - 4 * (this.platform.getHeight() - 10));
+        this.ball.setY(this.window_Height - 4 * (this.platform.getHeight() - 11));
     }
 
 
@@ -147,5 +151,16 @@ public class GameWindow extends AnimatedWinPane {
     protected void onMouseDragged(int x, int y, MouseEvent detail) {
         this.moving_Platform(x, y);
         ball_Released = true;
+    }
+
+
+    //bouncing every tick
+    @Override
+    protected void onTick() {
+        //checking if ball is released
+        if(this.ball_Released) {
+            this.ball.update();                                     //moving ball
+            this.ball.check_Platform_Collision(this.platform);      //checking bounds with platform
+        }
     }
 }

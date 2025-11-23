@@ -4,8 +4,8 @@ import sk.upjs.jpaz2.Turtle;
 
 public class Platform extends Turtle {
 
-    private int width = 64;
-    private int height = 24;
+    private final static int width = 64;
+    private final static int height = 24;
 
 
     public int getWidth() {
