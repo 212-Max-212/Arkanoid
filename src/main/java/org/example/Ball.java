@@ -91,14 +91,22 @@ public class Ball extends Turtle {
                 (this.previousY - this.radius <= platform_top && this.getY() + this.radius >= platform_top));
 
 
-        //bounce ball
+        //bounce ball (dividing by 8 because I max number before is 40 and max speed `d be 5)
         if (over_Platform_Right && crossed_Platform) {      //bounce to right
-            this.velocityX = (platform.getX() + platform.getWidth() / 2.0 -this.getX())/8;
+            if (velocityX > 0) {
+                this.velocityX = (platform.getX() + platform.getWidth() / 2.0 - this.getX()) / 8;
+            } else {
+                this.velocityX = -(platform.getX() + platform.getWidth() / 2.0 - this.getX()) / 8;
+            }
             this.velocityY = -Math.abs(this.velocityY);
         }
 
         if (over_Platform_Left && crossed_Platform) {       //bounce to left
-            this.velocityX = -(this.getX() - platform.getX() + platform.getWidth() / 2.0)/8;
+            if (this.velocityX < 0) {
+                this.velocityX = -(this.getX() - platform.getX() + platform.getWidth() / 2.0) / 8;
+            } else {
+                this.velocityX = (this.getX() - platform.getX() + platform.getWidth() / 2.0) / 8;
+            }
             this.velocityY = -Math.abs(this.velocityY);
         }
 
