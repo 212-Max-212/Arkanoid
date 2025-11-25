@@ -1,7 +1,6 @@
 package org.example;
 
 import sk.upjs.jpaz2.AnimatedWinPane;
-import sk.upjs.jpaz2.ImageShape;
 import sk.upjs.jpaz2.ImageTurtleShape;
 import sk.upjs.jpaz2.Turtle;
 
@@ -21,12 +20,12 @@ public class GameWindow extends AnimatedWinPane {
 
 
         //coordinates of GameWindow for centering it
-        double x = (screenSize.getWidth() - this.window_Width) / 2.0;
-        double y = (screenSize.getHeight() - this.window_Height) / 2.0;
+        double x = (screenSize.getWidth() - window_Width) / 2.0;
+        double y = (screenSize.getHeight() - window_Height) / 2.0;
 
 
         //changing size of window and setting unresizable
-        this.resize(this.window_Width, this.window_Height);
+        this.resize(window_Width, window_Height);
         this.setResizable(false);
 
 
@@ -65,24 +64,22 @@ public class GameWindow extends AnimatedWinPane {
 
         this.add(painter);                                                                  ////adding turtle to GameWindow
 
-        painter.penUp();                                                                    //upping pen to not draw lines
-
         painter.setShape(new ImageTurtleShape(getClass().getResource("/wall.png")));  /*adding texture to walls*/
 
 
-        //drawing left,right,top walls
-        for (int i = 0; i < this.getHeight() / 32; i++) {                   //this.getHeight() / 32 is count of textures to draw
+        //drawing left,right and top walls
+        for (int i = 0; i < window_Height / 32; i++) {                   //this.getHeight() / 32 is count of textures to draw
 
             painter.setPosition(16, 16 + i * 32);                     /*positions for left wall*/
             painter.stamp();                                                //leave texture of wall
 
-            painter.setPosition(this.getWidth() - 16, 16 + i * 32);   /*positions for right wall*/
+            painter.setPosition(window_Width - 16, 16 + i * 32);   /*positions for right wall*/
             painter.stamp();
 
             painter.setPosition(16 + i * 32, 16);                     /*positions for top wall*/
             painter.stamp();
         }
-        this.remove(painter);                                               ///removing turtle from GameWindow
+        this.remove(painter);                                                               ///removing turtle from GameWindow
     }
 
 
@@ -93,13 +90,8 @@ public class GameWindow extends AnimatedWinPane {
     //adding and setting position of platform
     public void add_Platform() {
         this.add(this.platform);                                                                                        //adding platform to GameWindow
-        this.platform.setShape(new ImageShape(getClass().getResource("/vaus.png")));                              //setting texture of platform
-        this.platform.setPosition(this.window_Width / 2.0, this.window_Height - this.platform.getHeight() - 10);    //setting coordinates to platform
+        this.platform.setPosition(window_Width / 2.0, window_Height - this.platform.getHeight() - 10);            //setting coordinates to platform
     }
-
-
-    //boolean for checking if ball released
-    private boolean ball_Released = false;
 
 
     //making ball
@@ -109,8 +101,7 @@ public class GameWindow extends AnimatedWinPane {
     //making ball
     public void add_Ball() {
         this.add(ball);
-        this.ball.setShape(new ImageShape(getClass().getResource("/ball.png")));
-        this.ball.setY(this.window_Height - 4 * (this.platform.getHeight() - 11));
+        this.ball.setY(window_Height - 4 * (this.platform.getHeight() - 11));
     }
 
 
@@ -118,22 +109,22 @@ public class GameWindow extends AnimatedWinPane {
     @Override
     protected void onMouseClicked(int x, int y, MouseEvent detail) {
         if (detail.getButton() == MouseEvent.BUTTON1) {
-            this.ball_Released = true;
+            this.ball.setBall_Released(true);
         }
     }
 
 
     //method for moving platform
     public void moving_Platform(int x, int y) {
-        if (x < this.platform.getWidth()) {                                         //if platform near left board
+        if (x < this.platform.getWidth()) {                                           //if platform near left board
             this.platform.setX(this.platform.getWidth());
-        } else if (x > this.window_Width - this.platform.getWidth()) {                 //if platform near right board
-            this.platform.setX(this.window_Width - this.platform.getWidth());
-        } else {                                                                       //if platform between boards
+        } else if (x > window_Width - this.platform.getWidth()) {                     //if platform near right board
+            this.platform.setX(window_Width - this.platform.getWidth());
+        } else {                                                                      //if platform between boards
             this.platform.setX(x);
         }
 
-        if (!ball_Released) {
+        if (!this.ball.isBall_Released()) {
             this.ball.setX(this.platform.getX());
         }
     }
@@ -150,7 +141,7 @@ public class GameWindow extends AnimatedWinPane {
     @Override
     protected void onMouseDragged(int x, int y, MouseEvent detail) {
         this.moving_Platform(x, y);
-        this.ball_Released = true;
+        this.ball.setBall_Released(true);
     }
 
 
@@ -158,7 +149,7 @@ public class GameWindow extends AnimatedWinPane {
     @Override
     protected void onTick() {
         //checking if ball is released
-        if (this.ball_Released) {
+        if (this.ball.isBall_Released()) {
             this.ball.update();                                     //moving ball
             this.ball.check_Platform_Collision(this.platform);      //checking bounds with platform
         }

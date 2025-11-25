@@ -1,18 +1,28 @@
 package org.example;
 
+import sk.upjs.jpaz2.ImageShape;
 import sk.upjs.jpaz2.Turtle;
 
 public class Ball extends Turtle {
 
 
-    //variable for velocity of ball
+    //boolean for checking if ball is released
+    private boolean ball_Released = false;
+
+
+
+    public Ball() {
+        this.setShape(new ImageShape(getClass().getResource("/ball.png")));
+    }
+
+
+    //velocity of ball
     private double velocityX = 0;
     private double velocityY = -5;
 
 
-    //ball radius and previous Y
+    //ball radius
     private final static int radius = 8;
-    private double previousY;
 
 
     //size of window and wall
@@ -23,8 +33,6 @@ public class Ball extends Turtle {
 
     //moving ball
     public void update() {
-        //checking previous Y coord
-        this.previousY = this.getY();
 
 
         //finding new coordinates
@@ -80,19 +88,18 @@ public class Ball extends Turtle {
         double platform_top = platform.getY() - platform.getHeight() / 2.0;
 
 
-        //+-5 for better user experience
-        boolean over_Platform_Left = (this.getX() + this.radius > platform_left - 5 && this.getX() - this.radius < platform.getX());
-        boolean over_Platform_Right = (this.getX() + this.radius > platform.getX() && this.getX() - this.radius < platform_right + 5);
+        //+-3 for better user experience
+        boolean over_Platform_Left = (this.getX() + radius > platform_left - 3 && this.getX() - radius < platform.getX());
+        boolean over_Platform_Right = (this.getX() + radius > platform.getX() && this.getX() - radius < platform_right + 3);
         boolean over_Platform_Middle = (this.getX() == platform.getX());
 
 
-        //checking twice because if it hit left of right side it`d be like it path through it
-        boolean crossed_Platform = ((this.previousY + this.radius <= platform_top && this.getY() + this.radius >= platform_top) ||
-                (this.previousY - this.radius <= platform_top && this.getY() + this.radius >= platform_top));
+        //checking if ball hit platform
+        boolean hit_Platform = this.getY() + radius >= platform_top;
 
 
         //bounce ball (dividing by 8 because I max number before is 40 and max speed `d be 5)
-        if (over_Platform_Right && crossed_Platform) {      //bounce to right
+        if (over_Platform_Right && hit_Platform) {                                                  //bounce to right
             if (velocityX > 0) {
                 this.velocityX = (platform.getX() + platform.getWidth() / 2.0 - this.getX()) / 8;
             } else {
@@ -101,7 +108,7 @@ public class Ball extends Turtle {
             this.velocityY = -Math.abs(this.velocityY);
         }
 
-        if (over_Platform_Left && crossed_Platform) {       //bounce to left
+        if (over_Platform_Left && hit_Platform) {                                                   //bounce to left
             if (this.velocityX < 0) {
                 this.velocityX = -(this.getX() - platform.getX() + platform.getWidth() / 2.0) / 8;
             } else {
@@ -110,9 +117,21 @@ public class Ball extends Turtle {
             this.velocityY = -Math.abs(this.velocityY);
         }
 
-        if (over_Platform_Middle && crossed_Platform) {     //bounce to with no direction
+        if (over_Platform_Middle && hit_Platform) {                                                  //bounce to with no direction
             this.velocityX = 0;
             this.velocityY = -Math.abs(this.velocityY);
         }
+    }
+
+
+    //getter of ball_Released
+    public boolean isBall_Released() {
+        return ball_Released;
+    }
+
+
+    //setter of ball_released
+    public void setBall_Released(boolean ball_Released) {
+        this.ball_Released = ball_Released;
     }
 }
