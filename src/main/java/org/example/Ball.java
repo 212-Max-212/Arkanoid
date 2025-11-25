@@ -10,12 +10,6 @@ public class Ball extends Turtle {
     private boolean ball_Released = false;
 
 
-
-    public Ball() {
-        this.setShape(new ImageShape(getClass().getResource("/ball.png")));
-    }
-
-
     //velocity of ball
     private double velocityX = 0;
     private double velocityY = -5;
@@ -29,6 +23,11 @@ public class Ball extends Turtle {
     private final static int window_Width = 640;
     private final static int window_Height = 672;
     private final static int wall_Size = 32;
+
+
+    public Ball() {
+        this.setShape(new ImageShape(getClass().getResource("/ball.png")));                                       //setting image for ball
+    }
 
 
     //moving ball
@@ -52,15 +51,11 @@ public class Ball extends Turtle {
     public void check_Collision() {
 
 
-        if (this.getX() + this.radius >= this.window_Width - this.wall_Size) {  //collision with right wall
-            this.velocityX = -this.velocityX;                                   //bounce ball
-        }
-
-        if (this.getX() - this.radius <= this.wall_Size) {                      //collision with left wall
+        if (this.getX() + radius >= window_Width - wall_Size) {                                                         //collision with right wall
+            this.velocityX = -this.velocityX;                                                                           ////bounce ball
+        } else if (this.getX() - radius <= wall_Size) {                                                                        //collision with left wall
             this.velocityX = -this.velocityX;
-        }
-
-        if (this.getY() - this.radius <= this.wall_Size) {                      //collision with top wall
+        } else if (this.getY() - radius <= wall_Size) {                                                                        //collision with top wall
             this.velocityY = -this.velocityY;
         }
     }
@@ -68,7 +63,7 @@ public class Ball extends Turtle {
 
     //TODO
     public boolean is_lose() {
-        if (this.getY() + this.radius >= this.window_Height) {
+        if (this.getY() + radius >= window_Height) {
             System.out.println("Lose");
         }
         return false;
@@ -77,7 +72,7 @@ public class Ball extends Turtle {
 
     //collision with platform
     public void check_Platform_Collision(Platform platform) {
-        if (platform == null) {
+        if (platform == null || this.velocityY <= 0) {
             return;
         }
 
@@ -98,26 +93,26 @@ public class Ball extends Turtle {
         boolean hit_Platform = this.getY() + radius >= platform_top;
 
 
-        //bounce ball (dividing by 8 because I max number before is 40 and max speed `d be 5)
-        if (over_Platform_Right && hit_Platform) {                                                  //bounce to right
+        //bounce ball (dividing by 8 because I max number before is 40 and max speed`d be 5)
+        if (over_Platform_Right && hit_Platform) {                                                                      //bounce to right
             if (velocityX > 0) {
                 this.velocityX = (platform.getX() + platform.getWidth() / 2.0 - this.getX()) / 8;
             } else {
                 this.velocityX = -(platform.getX() + platform.getWidth() / 2.0 - this.getX()) / 8;
             }
             this.velocityY = -Math.abs(this.velocityY);
-        }
 
-        if (over_Platform_Left && hit_Platform) {                                                   //bounce to left
+
+        } else if (over_Platform_Left && hit_Platform) {                                                                //bounce to left
             if (this.velocityX < 0) {
                 this.velocityX = -(this.getX() - platform.getX() + platform.getWidth() / 2.0) / 8;
             } else {
                 this.velocityX = (this.getX() - platform.getX() + platform.getWidth() / 2.0) / 8;
             }
             this.velocityY = -Math.abs(this.velocityY);
-        }
 
-        if (over_Platform_Middle && hit_Platform) {                                                  //bounce to with no direction
+
+        } else if (over_Platform_Middle && hit_Platform) {                                                              //bounce to top
             this.velocityX = 0;
             this.velocityY = -Math.abs(this.velocityY);
         }
