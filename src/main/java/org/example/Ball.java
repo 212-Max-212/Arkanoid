@@ -51,12 +51,13 @@ public class Ball extends Turtle {
     public void check_Collision() {
 
 
-        if (this.getX() + radius >= window_Width - wall_Size) {                                                         //collision with right wall
+        if (this.getX() + radius >= window_Width - wall_Size || this.getX() - radius <= wall_Size) {                    //collision with right wall and left
             this.velocityX = -this.velocityX;                                                                           ////bounce ball
-        } else if (this.getX() - radius <= wall_Size) {                                                                        //collision with left wall
-            this.velocityX = -this.velocityX;
-        } else if (this.getY() - radius <= wall_Size) {                                                                        //collision with top wall
-            this.velocityY = -this.velocityY;
+        }
+
+
+        if (this.getY() - radius <= wall_Size) {                                                                        //collision with top wall
+            this.velocityY = -this.velocityY;                                                                           ////bounce ball
         }
     }
 
@@ -72,52 +73,36 @@ public class Ball extends Turtle {
 
     //collision with platform
     public void check_Platform_Collision(Platform platform) {
-        if (platform == null || this.velocityY <= 0) {
-            return;
-        }
+        if (platform == null || velocityY <= 0) return;
 
 
-        //variables for platform
-        double platform_left = platform.getX() - platform.getWidth() / 2.0;
-        double platform_right = platform.getX() + platform.getWidth() / 2.0;
-        double platform_top = platform.getY() - platform.getHeight() / 2.0;
+        //platform coordinates
+        double platform_x = platform.getX();
+        double platform_y = platform.getY();
 
 
-        //+-3 for better user experience
-        boolean over_Platform_Left = (this.getX() + radius > platform_left - 3 && this.getX() - radius < platform.getX());
-        boolean over_Platform_Right = (this.getX() + radius > platform.getX() && this.getX() - radius < platform_right + 3);
-        boolean over_Platform_Middle = (this.getX() == platform.getX());
+        //variables for platform positions
+        double platformLeft = platform_x - platform.getWidth() / 2.0;
+        double platformRight = platform_x + platform.getWidth() / 2.0;
+        double platformTop = platform_y - platform.getHeight() / 2.0;
 
 
-        //checking if ball hit platform
-        boolean hit_Platform = this.getY() + radius >= platform_top;
+        //check bounce
+        if (this.getY() + radius >= platformTop && this.getX() >= platformLeft && this.getX() <= platformRight) {
 
 
-        //bounce ball (dividing by 8 because I max number before is 40 and max speed`d be 5)
-        if (over_Platform_Right && hit_Platform) {                                                                      //bounce to right
-            if (velocityX > 0) {
-                this.velocityX = (platform.getX() + platform.getWidth() / 2.0 - this.getX()) / 8;
-            } else {
-                this.velocityX = -(platform.getX() + platform.getWidth() / 2.0 - this.getX()) / 8;
-            }
-            this.velocityY = -Math.abs(this.velocityY);
+            //position of hit(left,middle,right)
+            double hit_Position = (this.getX() - platform_x) / (platform.getWidth() / 2.0);
 
 
-        } else if (over_Platform_Left && hit_Platform) {                                                                //bounce to left
-            if (this.velocityX < 0) {
-                this.velocityX = -(this.getX() - platform.getX() + platform.getWidth() / 2.0) / 8;
-            } else {
-                this.velocityX = (this.getX() - platform.getX() + platform.getWidth() / 2.0) / 8;
-            }
-            this.velocityY = -Math.abs(this.velocityY);
+            //hit position in interval (-1,1) and velocity can be from -5 till 5
+            velocityX = hit_Position * 5;
 
 
-        } else if (over_Platform_Middle && hit_Platform) {                                                              //bounce to top
-            this.velocityX = 0;
-            this.velocityY = -Math.abs(this.velocityY);
+            //ball will go up in every case (and game will have same dynamic)
+            velocityY = -Math.abs(velocityY);
         }
     }
-
 
     //getter of ball_Released
     public boolean isBall_Released() {
