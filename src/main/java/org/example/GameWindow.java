@@ -1,18 +1,12 @@
 package org.example;
 
-import sk.upjs.jpaz2.AnimatedWinPane;
 import sk.upjs.jpaz2.ImageTurtleShape;
 import sk.upjs.jpaz2.Turtle;
 
 import java.awt.*;
 import java.awt.event.MouseEvent;
 
-public class GameWindow extends AnimatedWinPane {
-
-
-    //window width and height
-    private final static int window_Width = 640;
-    private final static int window_Height = 672;
+public class GameWindow extends DefaultPane {
 
 
     //making platform and ball
@@ -21,22 +15,7 @@ public class GameWindow extends AnimatedWinPane {
 
 
     public GameWindow(String title) {
-        Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();                                             //getting size of screen
-
-
-        //coordinates of GameWindow for centering it
-        double x = (screenSize.getWidth() - window_Width) / 2.0;
-        double y = (screenSize.getHeight() - window_Height) / 2.0;
-
-
-        //changing size of window and setting unresizable
-        this.resize(window_Width, window_Height);
-        this.setResizable(false);
-
-
-        this.setPosition(x, y);                                                                                         //centring GameWindow
-        this.setTitle(title);                                                                                           //setting title
-        this.setBackgroundColor(new Color(183, 169, 74));                                                      //setting background color
+        super(title);                                                                                                   //setting title
         this.draw_Walls();                                                                                              //drawing Walls
         this.add_Platform();                                                                                            //adding platform
         this.setTickPeriod(8);                                                                                          //setting tick period
