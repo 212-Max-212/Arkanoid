@@ -12,8 +12,9 @@ public class MainWindow extends DefaultPane {
     //coordinates for height position of buttons and logo
     private final static int button_PlayY = 380;
     private final static int button_QuitY = 516;
+    private final static int button_Width = 80;
+    private final static int button_Height = 40;
     private final static int logo_Y = 164;
-
 
     public MainWindow(String title) {
         super(title);                                                                                                   //setting title
@@ -31,7 +32,7 @@ public class MainWindow extends DefaultPane {
 
 
         painter.setShape(new ImageShape(getClass().getResource("/game_logo.png")));                               //setting image of logo
-        painter.setPosition(window_Width / 2.0, logo_Y);                                                             //setting position for logo
+        painter.setPosition(half_Window_Width, logo_Y);                                                                 //setting position for logo
         painter.stamp();                                                                                                //drawing logo
 
         this.remove(painter);                                                                                           ////removing turtle
@@ -46,16 +47,16 @@ public class MainWindow extends DefaultPane {
 
 
         painter.setShape(new ImageShape(getClass().getResource("/autor.png")));                                   //setting image of autor`s name
-        painter.setPosition(window_Width / 2.0, window_Height - 32);                                              //setting position for drawing autor`s name
+        painter.setPosition(half_Window_Width, window_Height - block_Size);                                          //setting position for drawing autor`s name
         painter.stamp();                                                                                                //drawing autor`s name
 
 
         painter.setShape(new ImageShape(getClass().getResource("/little_dou.png")));                              //setting image for drawing dou
-        painter.setPosition(window_Width / 2.0 + 134, window_Height - 32);                                        //setting position for drawing right dou
+        painter.setPosition(half_Window_Width + 134, window_Height - block_Size);                                 //setting position for drawing right dou (134) is half size of autor + dou width/2
         painter.stamp();                                                                                                //drawing dou
 
 
-        painter.setPosition(window_Width / 2.0 - 134, window_Height - 32);                                        //setting position for drawing left dou
+        painter.setPosition(half_Window_Width - 134, window_Height - block_Size);                                 //setting position for drawing left dou
         painter.stamp();                                                                                                //drawing dou
 
         this.remove(painter);                                                                                           ////removing turtle
@@ -70,12 +71,12 @@ public class MainWindow extends DefaultPane {
 
         //drawing play button
         painter.setShape(new ImageShape(getClass().getResource("/play_button.png")));                             //image for button
-        painter.setPosition(window_Width / 2.0, button_PlayY);                                                       //center of button
+        painter.setPosition(half_Window_Width, button_PlayY);                                                           //center of button
         painter.stamp();                                                                                                //drawing button
 
         //drawing quit button
         painter.setShape(new ImageShape(getClass().getResource("/quit_button.png")));
-        painter.setPosition(window_Width / 2.0, button_QuitY);
+        painter.setPosition(half_Window_Width, button_QuitY);
         painter.stamp();
 
         this.remove(painter);                                                                                           ////removing turtle
@@ -88,14 +89,14 @@ public class MainWindow extends DefaultPane {
         if (mouseEvent.getButton() == MouseEvent.BUTTON1) {
 
             //checking if we pressed on quit button
-            if (x >= window_Width / 2 - 80 && x <= window_Width / 2 + 80 &&
-                    y >= button_QuitY - 40 && y <= button_QuitY + 40) {
+            if (x >= half_Window_Width - button_Width && x <= half_Window_Width + button_Width &&
+                    y >= button_QuitY - button_Height && y <= button_QuitY + button_Height) {
                 System.exit(0);                                                                                   ////quiting
             }
 
             //checking if we pressed on play button
-            else if (x >= window_Width / 2 - 80 && x <= window_Width / 2 + 80 &&
-                    y >= button_PlayY - 40 && y <= button_PlayY + 40) {
+            else if (x >= half_Window_Width - button_Width && x <= half_Window_Width + button_Width &&
+                    y >= button_PlayY - button_Height && y <= button_PlayY + button_Height) {
                 System.out.println("Do it");                                                                            ////TODO
             }
         }

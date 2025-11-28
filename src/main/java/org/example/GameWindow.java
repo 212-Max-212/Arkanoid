@@ -31,18 +31,18 @@ public class GameWindow extends DefaultPane {
 
 
         //drawing left,right and top walls
-        for (int i = 0; i < window_Height / 32; i++) {                                                                  //this.getHeight() / 32 is count of textures to draw
+        for (int i = 0; i < window_Height / block_Size; i++) {                                                          //count of textures to draw
 
 
-            painter.setPosition(16, 16 + i * 32);                                                                 /*positions for left wall*/
+            painter.setPosition(block_Size / 2.0, block_Size / 2.0 + i * block_Size);                                 /*positions for left wall*/
             painter.stamp();                                                                                            //leave texture of wall
 
 
-            painter.setPosition(window_Width - 16, 16 + i * 32);                                                  /*positions for right wall*/
+            painter.setPosition(window_Width - block_Size / 2.0, block_Size / 2.0 + i * block_Size);                  /*positions for right wall*/
             painter.stamp();
 
 
-            painter.setPosition(16 + i * 32, 16);                                                                 /*positions for top wall*/
+            painter.setPosition(block_Size / 2.0 + i * block_Size, block_Size / 2.0);                                 /*positions for top wall*/
             painter.stamp();
         }
 
@@ -54,7 +54,7 @@ public class GameWindow extends DefaultPane {
     //adding and setting position of platform
     public void add_Platform() {
         this.add(this.platform);                                                                                        //adding platform to GameWindow
-        this.platform.setPosition(window_Width / 2.0, window_Height - this.platform.getHeight() - 10);            //setting coordinates to platform
+        this.platform.setPosition(half_Window_Width, window_Height - this.platform.getHeight() - 10);                //setting coordinates to platform 10 is distance of platform to bottom
     }
 
 
