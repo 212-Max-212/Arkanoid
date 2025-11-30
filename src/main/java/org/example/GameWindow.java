@@ -1,25 +1,56 @@
 package org.example;
 
+import sk.upjs.jpaz2.ImageShape;
 import sk.upjs.jpaz2.ImageTurtleShape;
 import sk.upjs.jpaz2.Turtle;
 
-import java.awt.*;
 import java.awt.event.MouseEvent;
 
 public class GameWindow extends DefaultPane {
 
 
-    //making platform and ball
-    Platform platform = new Platform();
-    Ball ball = new Ball();
+    private Platform platform = new Platform();                                                                         //making platform
+    private Ball ball = new Ball();                                                                                     //making ball
+    private Turtle[] lifes = new Turtle[this.ball.getLifes()];                                                          //adding lifes
 
 
     public GameWindow(String title) {
         super(title);                                                                                                   //setting title
         this.draw_Walls();                                                                                              //drawing Walls
+        this.draw_Lifes();                                                                                              //drawing lifes
         this.add_Platform();                                                                                            //adding platform
+        this.add_Ball();                                                                                                //adding ball
         this.setTickPeriod(8);                                                                                          //setting tick period
-        this.add(ball);                                                                                                 //adding ball to GameWindow
+    }
+
+
+    //checking if ball felt under screen
+    public void fall_Check() {
+        if (this.ball.is_fallen()) {
+            this.remove(this.lifes[this.ball.getLifes() - 1]);                                                          //removing life
+            this.ball.setBall_Released(false);                                                                          //setting ball released  false to set it on platform by on Mouse moved
+            this.ball.setLifes(this.ball.getLifes() - 1);                                                               //removing 1 life of ball
+        }
+    }
+
+
+    //mechanic for drawing lifes
+    public void draw_Lifes() {
+        for (int i = 0; i < this.lifes.length; i++) {
+            this.lifes[i] = new Turtle();
+            this.add(this.lifes[i]);                                                                                    //adding lifes
+            this.lifes[i].setShape(new ImageShape(getClass().getResource("/life.png")));                          //setting image for lifes
+            this.lifes[i].setPosition(block_Size + (i + 1) * 9, window_Height - block_Size / 2.0);                //setting position for lifes
+        }
+    }
+
+
+    //TODO restart of level
+    public void life_Check() {
+        if (this.ball.getLifes() == 0) {                                                                                //check if ball has life
+            this.remove(this.ball);                                                                                     //removing ball
+            System.out.println("You lose");
+        }
     }
 
 
@@ -55,6 +86,13 @@ public class GameWindow extends DefaultPane {
     public void add_Platform() {
         this.add(this.platform);                                                                                        //adding platform to GameWindow
         this.platform.setPosition(half_Window_Width, window_Height - this.platform.getHeight() - 10);                //setting coordinates to platform 10 is distance of platform to bottom
+    }
+
+
+    //adding and setting position of Ball
+    public void add_Ball() {
+        this.add(ball);                                                                                                 //adding ball
+        this.ball.setPosition(this.platform.getX(), window_Height - 4 * (this.platform.getHeight() - 11));           //setting ball coordinate before releasing
     }
 
 
@@ -99,9 +137,11 @@ public class GameWindow extends DefaultPane {
     //bouncing every tick
     @Override
     protected void onTick() {
-        if (this.ball.isBall_Released()) {                                                                              //checking if ball is released
+        if (this.ball.isBall_Released() && this.ball.getLifes() != 0) {                                                 //checking if ball is released
             this.ball.update();                                                                                         //moving ball
             this.ball.check_Platform_Collision(this.platform);                                                          //checking bounds with platform
+            this.fall_Check();                                                                                          //checking if ball felt
+            this.life_Check();                                                                                          //checking if ball still has life
         }
     }
 }

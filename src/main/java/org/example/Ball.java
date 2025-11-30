@@ -1,6 +1,7 @@
 package org.example;
 
 import sk.upjs.jpaz2.ImageShape;
+import sk.upjs.jpaz2.Pane;
 import sk.upjs.jpaz2.Turtle;
 
 public class Ball extends Turtle {
@@ -8,6 +9,10 @@ public class Ball extends Turtle {
 
     //boolean for checking if ball is released
     private boolean ball_Released = false;
+
+
+    //count of ball lifes
+    private int lifes = 5;
 
 
     //velocity of ball
@@ -62,10 +67,10 @@ public class Ball extends Turtle {
     }
 
 
-    //TODO
-    public boolean is_lose() {
-        if (this.getY() + radius >= window_Height) {
-            System.out.println("Lose");
+    //Boolean to check if ball felt under screen
+    public boolean is_fallen() {
+        if (this.getY() - radius >= window_Height) {
+            return true;
         }
         return false;
     }
@@ -73,7 +78,7 @@ public class Ball extends Turtle {
 
     //collision with platform
     public void check_Platform_Collision(Platform platform) {
-        if (platform == null || velocityY <= 0) return;
+        if (platform == null || velocityY <= 0 || this.getY() > platform.getY()) return;
 
 
         //platform coordinates
@@ -114,5 +119,17 @@ public class Ball extends Turtle {
     //setter of ball_released
     public void setBall_Released(boolean ball_Released) {
         this.ball_Released = ball_Released;
+    }
+
+
+    //getter of lifes
+    public int getLifes() {
+        return lifes;
+    }
+
+
+    //setter of lifes
+    public void setLifes(int lifes) {
+        this.lifes = lifes;
     }
 }
