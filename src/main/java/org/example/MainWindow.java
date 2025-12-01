@@ -15,6 +15,8 @@ public class MainWindow extends DefaultPane {
     private final static int button_Width = 80;
     private final static int button_Height = 40;
     private final static int logo_Y = 164;
+    private final static int logo_Width = 256;
+    private final static int dou_Width = 32;
 
     public MainWindow(String title) {
         super(title);                                                                                                   //setting title
@@ -52,11 +54,11 @@ public class MainWindow extends DefaultPane {
 
 
         painter.setShape(new ImageShape(getClass().getResource("/little_dou.png")));                              //setting image for drawing dou
-        painter.setPosition(half_Window_Width + 134, window_Height - block_Size);                                 //setting position for drawing right dou (134) is half size of autor + dou width/2
+        painter.setPosition(half_Window_Width + (logo_Width + dou_Width) / 2.0, window_Height - block_Size);          //setting position for drawing right dou (134) is half size of autor + dou width/2
         painter.stamp();                                                                                                //drawing dou
 
 
-        painter.setPosition(half_Window_Width - 134, window_Height - block_Size);                                 //setting position for drawing left dou
+        painter.setPosition(half_Window_Width - (logo_Width + dou_Width) / 2.0, window_Height - block_Size);          //setting position for drawing left dou
         painter.stamp();                                                                                                //drawing dou
 
         this.remove(painter);                                                                                           ////removing turtle

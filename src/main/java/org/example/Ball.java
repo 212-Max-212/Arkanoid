@@ -132,4 +132,10 @@ public class Ball extends Turtle {
     public void setLifes(int lifes) {
         this.lifes = lifes;
     }
+
+
+    //getter of radius
+    public int getRadius() {
+        return radius;
+    }
 }

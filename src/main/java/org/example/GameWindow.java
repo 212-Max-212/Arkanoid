@@ -10,8 +10,10 @@ public class GameWindow extends DefaultPane {
 
 
     private Platform platform = new Platform();                                                                         //making platform
-    private Ball ball = new Ball();                                                                                     //making ball
+    protected Ball ball = new Ball();                                                                                   //making ball
     private Turtle[] lifes = new Turtle[this.ball.getLifes()];                                                          //adding lifes
+    private int life_Size = 9;
+    private int platform_Level = 10;
 
 
     public GameWindow(String title) {
@@ -29,6 +31,8 @@ public class GameWindow extends DefaultPane {
         if (this.ball.is_fallen()) {
             this.remove(this.lifes[this.ball.getLifes() - 1]);                                                          //removing life
             this.ball.setBall_Released(false);                                                                          //setting ball released  false to set it on platform by on Mouse moved
+            this.ball.setPosition(this.platform.getX(),
+                    this.platform.getY() - this.platform.getHeight() / 2.0 - this.ball.getRadius());
             this.ball.setLifes(this.ball.getLifes() - 1);                                                               //removing 1 life of ball
         }
     }
@@ -40,7 +44,7 @@ public class GameWindow extends DefaultPane {
             this.lifes[i] = new Turtle();
             this.add(this.lifes[i]);                                                                                    //adding lifes
             this.lifes[i].setShape(new ImageShape(getClass().getResource("/life.png")));                          //setting image for lifes
-            this.lifes[i].setPosition(block_Size + (i + 1) * 9, window_Height - block_Size / 2.0);                //setting position for lifes
+            this.lifes[i].setPosition(block_Size + (i + 1) * life_Size, window_Height - block_Size / 2.0);        //setting position for lifes
         }
     }
 
@@ -85,14 +89,15 @@ public class GameWindow extends DefaultPane {
     //adding and setting position of platform
     public void add_Platform() {
         this.add(this.platform);                                                                                        //adding platform to GameWindow
-        this.platform.setPosition(half_Window_Width, window_Height - this.platform.getHeight() - 10);                //setting coordinates to platform 10 is distance of platform to bottom
+        this.platform.setPosition(half_Window_Width, window_Height - this.platform.getHeight() - platform_Level);    //setting coordinates to platform 10 is distance of platform to bottom
     }
 
 
     //adding and setting position of Ball
     public void add_Ball() {
         this.add(ball);                                                                                                 //adding ball
-        this.ball.setPosition(this.platform.getX(), window_Height - 4 * (this.platform.getHeight() - 11));           //setting ball coordinate before releasing
+        this.ball.setPosition(this.platform.getX(),
+                this.platform.getY() - this.platform.getHeight() / 2.0 - this.ball.getRadius());                     //setting ball coordinate before releasing
     }
 
 
@@ -105,7 +110,8 @@ public class GameWindow extends DefaultPane {
         }
 
         if (!this.ball.isBall_Released()) {
-            this.ball.setPosition(this.platform.getX(), window_Height - 4 * (this.platform.getHeight() - 11));       //setting ball coordinate before releasing
+            this.ball.setPosition(this.platform.getX(),
+                    this.platform.getY() - this.platform.getHeight() / 2.0 - this.ball.getRadius());                 //setting ball coordinate before releasing
         }
     }
 
