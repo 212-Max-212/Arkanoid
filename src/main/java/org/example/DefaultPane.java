@@ -7,11 +7,9 @@ import java.awt.*;
 public class DefaultPane extends WinPane {
 
 
-    //window width and height
-    protected final static int window_Width = 640;
-    protected final static int window_Height = 672;
-    protected final static int half_Window_Width = window_Width / 2;
-    protected final static int block_Size = 32;
+    protected final static int window_Width = 640;                                                                      //window width
+    protected final static int window_Height = 672;                                                                     //window height
+    protected final static int wall_Block_Size = 32;                                                                    //size of wall_Block
 
 
     public DefaultPane(String title) {

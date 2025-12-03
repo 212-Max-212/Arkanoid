@@ -12,8 +12,6 @@ public class GameWindow extends DefaultPane {
     private Platform platform = new Platform();                                                                         //making platform
     protected Ball ball = new Ball();                                                                                   //making ball
     private Turtle[] lifes = new Turtle[this.ball.getLifes()];                                                          //adding lifes
-    private int life_Size = 9;
-    private int platform_Level = 10;
 
 
     public GameWindow(String title) {
@@ -30,9 +28,9 @@ public class GameWindow extends DefaultPane {
     public void fall_Check() {
         if (this.ball.is_fallen()) {
             this.remove(this.lifes[this.ball.getLifes() - 1]);                                                          //removing life
-            this.ball.setBall_Released(false);                                                                          //setting ball released  false to set it on platform by on Mouse moved
+            this.ball.setBall_Released(false);                                                                          //setting ball released false to set it on platform by on Mouse moved
             this.ball.setPosition(this.platform.getX(),
-                    this.platform.getY() - this.platform.getHeight() / 2.0 - this.ball.getRadius());
+                    this.platform.getY() - this.platform.getHeight() / 2.0 - this.ball.getRadius());                 //returning ball on platform
             this.ball.setLifes(this.ball.getLifes() - 1);                                                               //removing 1 life of ball
         }
     }
@@ -40,11 +38,13 @@ public class GameWindow extends DefaultPane {
 
     //mechanic for drawing lifes
     public void draw_Lifes() {
+        int life_Size = 9;                                                                                              //size of lifes
         for (int i = 0; i < this.lifes.length; i++) {
-            this.lifes[i] = new Turtle();
-            this.add(this.lifes[i]);                                                                                    //adding lifes
+            this.lifes[i] = new Turtle();                                                                               //initialize lifes
+            this.add(this.lifes[i]);                                                                                    //adding lifes to GameWindow
             this.lifes[i].setShape(new ImageShape(getClass().getResource("/life.png")));                          //setting image for lifes
-            this.lifes[i].setPosition(block_Size + (i + 1) * life_Size, window_Height - block_Size / 2.0);        //setting position for lifes
+            this.lifes[i].setPosition(wall_Block_Size + (i + 1) * life_Size,
+                    window_Height - wall_Block_Size / 2.0);                                                          //setting position for lifes
         }
     }
 
@@ -66,18 +66,19 @@ public class GameWindow extends DefaultPane {
 
 
         //drawing left,right and top walls
-        for (int i = 0; i < window_Height / block_Size; i++) {                                                          //count of textures to draw
+        for (int i = 0; i < window_Height / wall_Block_Size; i++) {                                                     //count of textures to draw
 
 
-            painter.setPosition(block_Size / 2.0, block_Size / 2.0 + i * block_Size);                                 /*positions for left wall*/
+            painter.setPosition(wall_Block_Size / 2.0, wall_Block_Size / 2.0 + i * wall_Block_Size);              /*positions for left wall*/
             painter.stamp();                                                                                            //leave texture of wall
 
 
-            painter.setPosition(window_Width - block_Size / 2.0, block_Size / 2.0 + i * block_Size);                  /*positions for right wall*/
+            painter.setPosition(window_Width - wall_Block_Size / 2.0,
+                    wall_Block_Size / 2.0 + i * wall_Block_Size);                                                    /*positions for right wall*/
             painter.stamp();
 
 
-            painter.setPosition(block_Size / 2.0 + i * block_Size, block_Size / 2.0);                                 /*positions for top wall*/
+            painter.setPosition(wall_Block_Size / 2.0 + i * wall_Block_Size, wall_Block_Size / 2.0);              /*positions for top wall*/
             painter.stamp();
         }
 
@@ -88,8 +89,9 @@ public class GameWindow extends DefaultPane {
 
     //adding and setting position of platform
     public void add_Platform() {
+        int platform_Level = 10;                                                                                        //level of platform
         this.add(this.platform);                                                                                        //adding platform to GameWindow
-        this.platform.setPosition(half_Window_Width, window_Height - this.platform.getHeight() - platform_Level);    //setting coordinates to platform 10 is distance of platform to bottom
+        this.platform.setPosition(window_Width / 2.0, window_Height - this.platform.getHeight() - platform_Level);//setting coordinates to platform 10 is distance of platform to bottom
     }
 
 
@@ -144,7 +146,7 @@ public class GameWindow extends DefaultPane {
     @Override
     protected void onTick() {
         if (this.ball.isBall_Released() && this.ball.getLifes() != 0) {                                                 //checking if ball is released
-            this.ball.update();                                                                                         //moving ball
+            this.ball.update(this);                                                                               //moving ball
             this.ball.check_Platform_Collision(this.platform);                                                          //checking bounds with platform
             this.fall_Check();                                                                                          //checking if ball felt
             this.life_Check();                                                                                          //checking if ball still has life
