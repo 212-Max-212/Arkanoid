@@ -16,6 +16,7 @@ public class GameWindow extends DefaultPane {
     private Turtle[] lifes = new Turtle[count_Of_Lifes];                                                                //adding lifes
 
 
+    //GameWindow constructor
     public GameWindow(String title) {
         super(title);                                                                                                   //setting title
         this.draw_Walls();                                                                                              //drawing Walls
@@ -41,7 +42,10 @@ public class GameWindow extends DefaultPane {
 
     //mechanic for drawing lifes
     public void draw_Lifes() {
+
         int life_Size = 9;                                                                                              //size of lifes
+
+
         for (int i = 0; i < this.lifes.length; i++) {
             this.lifes[i] = new Turtle();                                                                               //initialize lifes
             this.add(this.lifes[i]);                                                                                    //adding lifes to GameWindow
@@ -63,6 +67,8 @@ public class GameWindow extends DefaultPane {
 
     //mechanic for drawing walls
     public void draw_Walls() {
+
+
         Turtle painter = new Turtle();                                                                                  ////adding turtle to paint walls
         this.add(painter);                                                                                              ////adding turtle to GameWindow
         painter.setShape(new ImageTurtleShape(getClass().getResource("/wall.png")));                              /*adding texture to walls*/
@@ -150,7 +156,7 @@ public class GameWindow extends DefaultPane {
     protected void onTick() {
         if (this.ball_Released && this.count_Of_Lifes != 0) {                                                           //checking if ball is released and has lifes
             this.ball.update(this);                                                                               //moving ball
-            this.ball.check_Platform_Collision(this.platform);                                                          //checking bounds with platform
+            this.ball.platform_Bounce(this.platform);                                                                   //checking bounds with platform
             this.fall_Check();                                                                                          //checking if ball felt
             this.life_Check();                                                                                          //checking if ball still has life
         }

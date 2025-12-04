@@ -12,6 +12,7 @@ public class DefaultPane extends WinPane {
     protected final static int wall_Block_Size = 32;                                                                    //size of wall_Block
 
 
+    //DefaultPane constructor
     public DefaultPane(String title) {
         Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();                                             //getting size of screen
 

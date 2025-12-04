@@ -9,18 +9,22 @@ public class Aim extends Turtle {
     private int aim_Width = 32;                                                                                         //aim width
     private int aim_Height = 16;                                                                                        //aim height
     private int score = 100;                                                                                            //score for aim
+    private boolean breackable = true;                                                                                  //boolean to chose if ball can break aim
 
 
+    //Aim constructor
     public Aim(boolean breakable) {
 
-        if (!breakable) {
-            this.setShape(new ImageShape(getClass().getResource("/unbreakable_aim.png")));
-            this.score = 0;
-        } else {
-            switch ((int) (Math.random() * 4)) {
+
+        if (!breakable) {                                                                                               //making unbreakable aim
+            this.setShape(new ImageShape(getClass().getResource("/unbreakable_aim.png")));                        //setting aim image
+            this.score = 0;                                                                                             //setting 0 points for unbreakable aim
+            this.breackable = false;                                                                                    //making it unbreakable
+        } else {                                                                                                        //making breakable aim
+            switch ((int) (Math.random() * 4)) {                                                                        //randomly choosing color
                 case 0:
-                    this.setShape(new ImageShape(getClass().getResource("/yellow_aim.png")));
-                    break;
+                    this.setShape(new ImageShape(getClass().getResource("/yellow_aim.png")));                     //setting aim image
+                    break;                                                                                              //ending method
                 case 1:
                     this.setShape(new ImageShape(getClass().getResource("/red_aim.png")));
                     break;
@@ -47,8 +51,14 @@ public class Aim extends Turtle {
     }
 
 
+    //getter of breackable property
+    public boolean isBreackable() {
+        return breackable;
+    }
+
+
     //getter of score for aim
-    public int getAim_Score() {
+    public int getScore() {
         return score;
     }
 }

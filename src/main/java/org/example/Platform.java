@@ -11,6 +11,7 @@ public class Platform extends Turtle {
     private final static int height = 24;
 
 
+    //Platform constructor
     public Platform() {
         this.setShape(new ImageShape(getClass().getResource("/vaus.png")));                                       //setting image of platform
     }

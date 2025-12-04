@@ -15,6 +15,7 @@ public class MainWindow extends DefaultPane {
     private final static int button_Height = 40;
 
 
+    //MainWindow constructor
     public MainWindow(String title) {
         super(title);                                                                                                   //setting title
         this.draw_Logo();                                                                                               //drawing logo of game

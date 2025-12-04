@@ -1,37 +1,62 @@
 package org.example;
 
+import java.util.Iterator;
+import java.util.LinkedList;
 
 public class Level_1 extends GameWindow {
 
 
-    private Aim[] aims = new Aim[17];
+    private LinkedList<Aim> aims = new LinkedList<>();
+
+
+    private int count_On_Row1 = 17;
+    private int count_On_Row2 = 16;
 
 
     public Level_1(String title) {
         super(title);
-        for (int i = 0; i < aims.length; i++) {
-            aims[i] = new Aim(true);
-            this.add(aims[i]);
-            aims[i].setPosition(32*(2+i),window_Height/2.0);
+        for (int i = 0; i < count_On_Row1; i++) {
+            Aim aim = new Aim(true);
+            this.add(aim);
+            aim.setPosition(32 * (2 + i), window_Height / 2.0);
+            this.aims.add(aim);
         }
-    }
-
-    public void remove_Aim(int delete){
-        Aim [] newAims = new Aim[aims.length-1];
-        System.arraycopy(aims,0,newAims,0,delete);
-        System.arraycopy(aims,delete+1,newAims,delete,aims.length-delete-1);
-        aims = newAims;
+        for (int i = 0; i < count_On_Row2; i++) {
+            Aim aim = new Aim(true);
+            this.add(aim);
+            aim.setPosition(16+32 * (2 + i), window_Height / 2.0 -16);
+            this.aims.add(aim);
+        }
     }
 
 
     @Override
     protected void onTick() {
         super.onTick();
-        for (int i = 0; i < aims.length; i++) {
-            this.ball.check_Aim_Collision(aims[i],this);
-            if(ball.isBroke()){
-                this.remove_Aim(i);
-                this.ball.setBroke(false);
+
+
+        boolean bounced = false;
+
+
+        Iterator<Aim> it = aims.iterator();
+
+        while (it.hasNext()) {
+
+            Aim aim = it.next();
+
+            if (this.ball.check_Aim_Collision(aim)) {
+
+
+                if(aim.isBreackable()){
+                it.remove();
+                this.remove(aim);
+                }
+
+
+                if (!bounced) {
+                    this.ball.aim_Bounce(aim);
+                    bounced = true;
+                }
             }
         }
     }
