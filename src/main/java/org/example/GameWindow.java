@@ -9,9 +9,11 @@ import java.awt.event.MouseEvent;
 public class GameWindow extends DefaultPane {
 
 
+    private boolean ball_Released = false;                                                                              //boolean for checking if ball is released
+    private int count_Of_Lifes = 5;                                                                                     //count of ball lifes
     private Platform platform = new Platform();                                                                         //making platform
     protected Ball ball = new Ball();                                                                                   //making ball
-    private Turtle[] lifes = new Turtle[this.ball.getLifes()];                                                          //adding lifes
+    private Turtle[] lifes = new Turtle[count_Of_Lifes];                                                                //adding lifes
 
 
     public GameWindow(String title) {
@@ -20,18 +22,19 @@ public class GameWindow extends DefaultPane {
         this.draw_Lifes();                                                                                              //drawing lifes
         this.add_Platform();                                                                                            //adding platform
         this.add_Ball();                                                                                                //adding ball
-        this.setTickPeriod(8);                                                                                          //setting tick period
+        this.setTickPeriod(1);                                                                                          //setting tick period
     }
 
 
     //checking if ball felt under screen
     public void fall_Check() {
         if (this.ball.is_fallen()) {
-            this.remove(this.lifes[this.ball.getLifes() - 1]);                                                          //removing life
-            this.ball.setBall_Released(false);                                                                          //setting ball released false to set it on platform by on Mouse moved
+            this.remove(this.lifes[count_Of_Lifes - 1]);                                                                //removing life
+            this.ball_Released = false;                                                                                 //setting ball released false to set it on platform by on Mouse moved
             this.ball.setPosition(this.platform.getX(),
                     this.platform.getY() - this.platform.getHeight() / 2.0 - this.ball.getRadius());                 //returning ball on platform
-            this.ball.setLifes(this.ball.getLifes() - 1);                                                               //removing 1 life of ball
+            this.count_Of_Lifes = this.count_Of_Lifes - 1;                                                              //removing 1 life of ball
+            this.ball.setVelocityX(0);                                                                                  //setting velocityX 0 to move it straight to top
         }
     }
 
@@ -51,7 +54,7 @@ public class GameWindow extends DefaultPane {
 
     //TODO restart of level
     public void life_Check() {
-        if (this.ball.getLifes() == 0) {                                                                                //check if ball has life
+        if (this.count_Of_Lifes == 0) {                                                                                 //check if ball has life
             this.remove(this.ball);                                                                                     //removing ball
             System.out.println("You lose");
         }
@@ -111,7 +114,7 @@ public class GameWindow extends DefaultPane {
             this.platform.setX(Math.min(x, window_Width - this.platform.getWidth()));                                   //if platform between boards or near to right board
         }
 
-        if (!this.ball.isBall_Released()) {
+        if (!this.ball_Released) {
             this.ball.setPosition(this.platform.getX(),
                     this.platform.getY() - this.platform.getHeight() / 2.0 - this.ball.getRadius());                 //setting ball coordinate before releasing
         }
@@ -122,7 +125,7 @@ public class GameWindow extends DefaultPane {
     @Override
     protected void onMouseClicked(int x, int y, MouseEvent detail) {
         if (detail.getButton() == MouseEvent.BUTTON1) {
-            this.ball.setBall_Released(true);                                                                           //releasing ball
+            this.ball_Released = true;                                                                                  //releasing ball
         }
     }
 
@@ -138,14 +141,14 @@ public class GameWindow extends DefaultPane {
     @Override
     protected void onMouseDragged(int x, int y, MouseEvent detail) {
         this.moving_Platform(x, y);                                                                                     //moving platform
-        this.ball.setBall_Released(true);                                                                               //releasing ball
+        this.ball_Released = true;                                                                                      //releasing ball
     }
 
 
     //bouncing every tick
     @Override
     protected void onTick() {
-        if (this.ball.isBall_Released() && this.ball.getLifes() != 0) {                                                 //checking if ball is released
+        if (this.ball_Released && this.count_Of_Lifes != 0) {                                                           //checking if ball is released and has lifes
             this.ball.update(this);                                                                               //moving ball
             this.ball.check_Platform_Collision(this.platform);                                                          //checking bounds with platform
             this.fall_Check();                                                                                          //checking if ball felt
