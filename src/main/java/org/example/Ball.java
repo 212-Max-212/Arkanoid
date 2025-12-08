@@ -9,9 +9,9 @@ public class Ball extends Turtle {
 
 
     //velocity of ball
-    private final static double velocity = 5;
+    private final static double VELOCITY = 5;
     private double velocityX = 0;
-    private double velocityY = -velocity;
+    private double velocityY = -VELOCITY;
 
 
     //ball radius
@@ -41,12 +41,12 @@ public class Ball extends Turtle {
     public void wall_Bounce(DefaultPane pane) {
 
 
-        if (this.getX() + radius >= window_Width - wall_Block_Size || this.getX() - radius <= wall_Block_Size) {        //collision with right wall and left
+        if (this.getX() + radius >= WINDOW_WIDTH - WALL_BLOCK_SIZE || this.getX() - radius <= WALL_BLOCK_SIZE) {        //collision with right wall and left
             this.velocityX = -this.velocityX;                                                                           ////bounce ball
         }
 
 
-        if (this.getY() - radius <= wall_Block_Size) {                                                                  //collision with top wall
+        if (this.getY() - radius <= WALL_BLOCK_SIZE) {                                                                  //collision with top wall
             this.velocityY = -this.velocityY;                                                                           ////bounce ball
         }
     }
@@ -54,7 +54,7 @@ public class Ball extends Turtle {
 
     //boolean to check if ball felt under screen
     public boolean is_fallen() {
-        return this.getY() - radius >= window_Height;
+        return this.getY() - radius >= WINDOW_HEIGHT;
     }
 
 
@@ -84,7 +84,7 @@ public class Ball extends Turtle {
 
 
             //hit position in interval (-1,1) and velocity can be from -5 till 5
-            velocityX = hit_Position * velocity;
+            velocityX = hit_Position * VELOCITY;
 
 
             //ball will go up in every case (and game will have same dynamic)
@@ -102,6 +102,11 @@ public class Ball extends Turtle {
         //size of aim
         int aim_Width = aim.getAim_Width();
         int aim_Height = aim.getAim_Height();
+
+
+        //if aim is too far we don`t need to check collision
+        if (this.distanceTo(aim.getX(), aim.getY()) > Math.sqrt(Math.pow(aim_Width, 2) + Math.pow(aim_Height, 2)) + radius)
+            return false;
 
 
         boolean collision = this.getX() + radius > aim.getX() - aim_Width / 2.0 &&                                      //boolean for check collision

@@ -5,8 +5,13 @@ import sk.upjs.jpaz2.ImageTurtleShape;
 import sk.upjs.jpaz2.Turtle;
 
 import java.awt.event.MouseEvent;
+import java.util.Iterator;
+import java.util.LinkedList;
 
-public class GameWindow extends DefaultPane {
+abstract class GameWindow extends DefaultPane {
+
+
+    protected LinkedList<Aim> aims = new LinkedList<>();
 
 
     private boolean ball_Released = false;                                                                              //boolean for checking if ball is released
@@ -50,8 +55,8 @@ public class GameWindow extends DefaultPane {
             this.lifes[i] = new Turtle();                                                                               //initialize lifes
             this.add(this.lifes[i]);                                                                                    //adding lifes to GameWindow
             this.lifes[i].setShape(new ImageShape(getClass().getResource("/life.png")));                          //setting image for lifes
-            this.lifes[i].setPosition(wall_Block_Size + (i + 1) * life_Size,
-                    window_Height - wall_Block_Size / 2.0);                                                          //setting position for lifes
+            this.lifes[i].setPosition(WALL_BLOCK_SIZE + (i + 1) * life_Size,
+                    WINDOW_HEIGHT - WALL_BLOCK_SIZE / 2.0);                                                          //setting position for lifes
         }
     }
 
@@ -61,6 +66,14 @@ public class GameWindow extends DefaultPane {
         if (this.count_Of_Lifes == 0) {                                                                                 //check if ball has life
             this.remove(this.ball);                                                                                     //removing ball
             System.out.println("You lose");
+        }
+    }
+
+
+    //TODO winning mechanic
+    public void win_Check() {
+        if (this.aims.isEmpty()) {
+            System.out.println("You win");
         }
     }
 
@@ -75,19 +88,19 @@ public class GameWindow extends DefaultPane {
 
 
         //drawing left,right and top walls
-        for (int i = 0; i < window_Height / wall_Block_Size; i++) {                                                     //count of textures to draw
+        for (int i = 0; i < WINDOW_HEIGHT / WALL_BLOCK_SIZE; i++) {                                                     //count of textures to draw
 
 
-            painter.setPosition(wall_Block_Size / 2.0, wall_Block_Size / 2.0 + i * wall_Block_Size);              /*positions for left wall*/
+            painter.setPosition(WALL_BLOCK_SIZE / 2.0, WALL_BLOCK_SIZE / 2.0 + i * WALL_BLOCK_SIZE);              /*positions for left wall*/
             painter.stamp();                                                                                            //leave texture of wall
 
 
-            painter.setPosition(window_Width - wall_Block_Size / 2.0,
-                    wall_Block_Size / 2.0 + i * wall_Block_Size);                                                    /*positions for right wall*/
+            painter.setPosition(WINDOW_WIDTH - WALL_BLOCK_SIZE / 2.0,
+                    WALL_BLOCK_SIZE / 2.0 + i * WALL_BLOCK_SIZE);                                                    /*positions for right wall*/
             painter.stamp();
 
 
-            painter.setPosition(wall_Block_Size / 2.0 + i * wall_Block_Size, wall_Block_Size / 2.0);              /*positions for top wall*/
+            painter.setPosition(WALL_BLOCK_SIZE / 2.0 + i * WALL_BLOCK_SIZE, WALL_BLOCK_SIZE / 2.0);              /*positions for top wall*/
             painter.stamp();
         }
 
@@ -100,7 +113,7 @@ public class GameWindow extends DefaultPane {
     public void add_Platform() {
         int platform_Level = 10;                                                                                        //level of platform
         this.add(this.platform);                                                                                        //adding platform to GameWindow
-        this.platform.setPosition(window_Width / 2.0, window_Height - this.platform.getHeight() - platform_Level);//setting coordinates to platform 10 is distance of platform to bottom
+        this.platform.setPosition(WINDOW_WIDTH / 2.0, WINDOW_HEIGHT - this.platform.getHeight() - platform_Level);//setting coordinates to platform 10 is distance of platform to bottom
     }
 
 
@@ -117,7 +130,7 @@ public class GameWindow extends DefaultPane {
         if (x < this.platform.getWidth()) {                                                                             //if platform near left board
             this.platform.setX(this.platform.getWidth());
         } else {
-            this.platform.setX(Math.min(x, window_Width - this.platform.getWidth()));                                   //if platform between boards or near to right board
+            this.platform.setX(Math.min(x, WINDOW_WIDTH - this.platform.getWidth()));                                   //if platform between boards or near to right board
         }
 
         if (!this.ball_Released) {
@@ -151,14 +164,31 @@ public class GameWindow extends DefaultPane {
     }
 
 
-    //bouncing every tick
+    //game loop
     @Override
     protected void onTick() {
         if (this.ball_Released && this.count_Of_Lifes != 0) {                                                           //checking if ball is released and has lifes
+            this.win_Check();                                                                                           //check win
             this.ball.update(this);                                                                               //moving ball
             this.ball.platform_Bounce(this.platform);                                                                   //checking bounds with platform
             this.fall_Check();                                                                                          //checking if ball felt
             this.life_Check();                                                                                          //checking if ball still has life
+
+            Iterator<Aim> it = aims.iterator();                                                                         //iterations through aims
+
+            while (it.hasNext()) {                                                                                      //check if we have aims to check
+
+                Aim aim = it.next();                                                                                    //initialize aim
+
+                if (this.ball.check_Aim_Collision(aim)) {                                                               //check if there was collision with aim
+
+                    if (aim.isBreackable()) {                                                                           //check is aim breakable
+                        it.remove();                                                                                    //delete aim from ArrayList
+                        this.remove(aim);                                                                               //delete aim from Pane
+                    }
+                    this.ball.aim_Bounce(aim);                                                                          //bounce from aim
+                }
+            }
         }
     }
 }
