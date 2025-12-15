@@ -6,8 +6,8 @@ import sk.upjs.jpaz2.Turtle;
 public class Aim extends Turtle {
 
 
-    private int aim_Width = 32;                                                                                         //aim width
-    private int aim_Height = 16;                                                                                        //aim height
+    private final static int aim_Width = 64;                                                                            //aim width
+    private final static int aim_Height = 32;                                                                           //aim height
     private int score = 100;                                                                                            //score for aim
     private boolean breackable = true;                                                                                  //boolean to chose if ball can break aim
 
@@ -40,13 +40,13 @@ public class Aim extends Turtle {
 
 
     //getter of aim width
-    public int getAim_Width() {
+    static int getAim_Width() {
         return aim_Width;
     }
 
 
     //getter of aim height
-    public int getAim_Height() {
+    static int getAim_Height() {
         return aim_Height;
     }
 
