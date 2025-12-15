@@ -5,7 +5,7 @@ import sk.upjs.jpaz2.Turtle;
 
 import java.awt.event.MouseEvent;
 
-public class MainWindow extends DefaultPane {
+public class MenuPane extends DefaultPane {
 
 
     //coordinates for height position of buttons and logo
@@ -15,12 +15,11 @@ public class MainWindow extends DefaultPane {
     private final static int BUTTON_HEIGHT = 40;
 
 
-    //MainWindow constructor
-    public MainWindow(String title) {
-        super(title);                                                                                                   //setting title
+    //MenuPane constructor
+    public MenuPane() {
+        super();                                                                                                        //setting title
         this.draw_Logo();                                                                                               //drawing logo of game
         this.draw_Buttons();                                                                                            //drawing play and quit buttons
-        this.draw_Autor();                                                                                              //drawing autor`s name
     }
 
 
@@ -30,7 +29,7 @@ public class MainWindow extends DefaultPane {
 
 
         Turtle painter = new Turtle();                                                                                  //making turtle
-        this.add(painter);                                                                                              //adding turtle to MainWindow
+        this.add(painter);                                                                                              //adding turtle to MenuPane
         painter.penUp();                                                                                                //upping pen for not drawing lines
 
 
@@ -43,39 +42,10 @@ public class MainWindow extends DefaultPane {
     }
 
 
-    //mechanic for drawing autor`s name
-    public void draw_Autor() {
-        int logo_Width = 256;
-        int dou_Width = 32;
-
-
-        Turtle painter = new Turtle();                                                                                  //making turtle
-        this.add(painter);                                                                                              //adding turtle to MainWindow
-        painter.penUp();                                                                                                //upping pen for not drawing lines
-
-
-        painter.setShape(new ImageShape(getClass().getResource("/autor.png")));                                   //setting image of autor`s name
-        painter.setPosition(WINDOW_WIDTH / 2.0, WINDOW_HEIGHT - WALL_BLOCK_SIZE);                                 //setting position for drawing autor`s name
-        painter.stamp();                                                                                                //drawing autor`s name
-
-
-        painter.setShape(new ImageShape(getClass().getResource("/little_dou.png")));                              //setting image for drawing dou
-        painter.setPosition(WINDOW_WIDTH / 2.0 + (logo_Width + dou_Width) / 2.0, WINDOW_HEIGHT - WALL_BLOCK_SIZE);//setting position for drawing right dou (134) is half size of autor + dou width/2
-        painter.stamp();                                                                                                //drawing dou
-
-
-        painter.setPosition(WINDOW_WIDTH / 2.0 - (logo_Width + dou_Width) / 2.0, WINDOW_HEIGHT - WALL_BLOCK_SIZE);//setting position for drawing left dou
-        painter.stamp();                                                                                                //drawing dou
-
-
-        this.remove(painter);                                                                                           ////removing turtle
-    }
-
-
     //mechanic for drawing buttons
     public void draw_Buttons() {
         Turtle painter = new Turtle();                                                                                  //making turtle
-        this.add(painter);                                                                                              //adding turtle to MainWindow
+        this.add(painter);                                                                                              //adding turtle to MenuPane
         painter.penUp();                                                                                                //upping pen for not drawing lines
 
 

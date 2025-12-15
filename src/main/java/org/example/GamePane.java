@@ -8,7 +8,7 @@ import java.awt.event.MouseEvent;
 import java.util.Iterator;
 import java.util.LinkedList;
 
-abstract class GameWindow extends DefaultPane {
+public class GamePane extends DefaultPane {
 
 
     protected LinkedList<Aim> aims = new LinkedList<>();
@@ -21,9 +21,9 @@ abstract class GameWindow extends DefaultPane {
     private Turtle[] lifes = new Turtle[count_Of_Lifes];                                                                //adding lifes
 
 
-    //GameWindow constructor
-    public GameWindow(String title) {
-        super(title);                                                                                                   //setting title
+    //GamePane constructor
+    public GamePane() {
+        super();                                                                                                        //setting title
         this.draw_Walls();                                                                                              //drawing Walls
         this.draw_Lifes();                                                                                              //drawing lifes
         this.add_Platform();                                                                                            //adding platform
@@ -53,7 +53,7 @@ abstract class GameWindow extends DefaultPane {
 
         for (int i = 0; i < this.lifes.length; i++) {
             this.lifes[i] = new Turtle();                                                                               //initialize lifes
-            this.add(this.lifes[i]);                                                                                    //adding lifes to GameWindow
+            this.add(this.lifes[i]);                                                                                    //adding lifes to GamePane
             this.lifes[i].setShape(new ImageShape(getClass().getResource("/life.png")));                          //setting image for lifes
             this.lifes[i].setPosition(WALL_BLOCK_SIZE + (i + 1) * life_Size,
                     WINDOW_HEIGHT - WALL_BLOCK_SIZE / 2.0);                                                          //setting position for lifes
@@ -83,7 +83,7 @@ abstract class GameWindow extends DefaultPane {
 
 
         Turtle painter = new Turtle();                                                                                  ////adding turtle to paint walls
-        this.add(painter);                                                                                              ////adding turtle to GameWindow
+        this.add(painter);                                                                                              ////adding turtle to GamePane
         painter.setShape(new ImageTurtleShape(getClass().getResource("/wall.png")));                              /*adding texture to walls*/
 
 
@@ -105,14 +105,14 @@ abstract class GameWindow extends DefaultPane {
         }
 
 
-        this.remove(painter);                                                                                           ///removing turtle from GameWindow
+        this.remove(painter);                                                                                           ///removing turtle from GamePane
     }
 
 
     //adding and setting position of platform
     public void add_Platform() {
         int platform_Level = 10;                                                                                        //level of platform
-        this.add(this.platform);                                                                                        //adding platform to GameWindow
+        this.add(this.platform);                                                                                        //adding platform to GamePane
         this.platform.setPosition(WINDOW_WIDTH / 2.0, WINDOW_HEIGHT - this.platform.getHeight() - platform_Level);//setting coordinates to platform 10 is distance of platform to bottom
     }
 
