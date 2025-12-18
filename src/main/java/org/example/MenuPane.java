@@ -1,11 +1,9 @@
 package org.example;
 
-
 import sk.upjs.jpaz2.ImageShape;
 import sk.upjs.jpaz2.Turtle;
 
 import java.awt.event.MouseEvent;
-
 
 public class MenuPane extends DefaultPane {
 
@@ -15,6 +13,12 @@ public class MenuPane extends DefaultPane {
     private final static int BUTTON_QUIT_Y = 516;
     private final static int BUTTON_WIDTH = 80;
     private final static int BUTTON_HEIGHT = 40;
+
+
+    //game logo, play and quit buttons images
+    private final static ImageShape GAME_LOGO_IMAGE = new ImageShape(MenuPane.class.getResource("/game_logo.png"));
+    private final static ImageShape PLAY_BUTTON_IMAGE = new ImageShape(MenuPane.class.getResource("/play_button.png"));
+    private final static ImageShape QUIT_LOGO_IMAGE = new ImageShape(MenuPane.class.getResource("/quit_button.png"));
 
 
     //boolean for check if we pressed on play
@@ -39,7 +43,7 @@ public class MenuPane extends DefaultPane {
         painter.penUp();                                                                                                //upping pen for not drawing lines
 
 
-        painter.setShape(new ImageShape(getClass().getResource("/game_logo.png")));                               //setting image of logo
+        painter.setShape(GAME_LOGO_IMAGE);                                                                              //setting image of logo
         painter.setPosition(WINDOW_WIDTH / 2.0, logo_Y);                                                             //setting position for logo
         painter.stamp();                                                                                                //drawing logo
 
@@ -56,13 +60,13 @@ public class MenuPane extends DefaultPane {
 
 
         //drawing play button
-        painter.setShape(new ImageShape(getClass().getResource("/play_button.png")));                             //image for button
-        painter.setPosition(WINDOW_WIDTH / 2.0, BUTTON_PLAY_Y);                                                       //center of button
+        painter.setShape(PLAY_BUTTON_IMAGE);                                                                            //image for button
+        painter.setPosition(WINDOW_WIDTH / 2.0, BUTTON_PLAY_Y);                                                      //center of button
         painter.stamp();                                                                                                //drawing button
 
 
         //drawing quit button
-        painter.setShape(new ImageShape(getClass().getResource("/quit_button.png")));
+        painter.setShape(QUIT_LOGO_IMAGE);
         painter.setPosition(WINDOW_WIDTH / 2.0, BUTTON_QUIT_Y);
         painter.stamp();
 
@@ -83,17 +87,19 @@ public class MenuPane extends DefaultPane {
 
     //check pressed button
     public void checkPressedButton(int x, int y) {
+
+
         //checking if we pressed on quit button
         if (x >= WINDOW_WIDTH / 2.0 - BUTTON_WIDTH && x <= WINDOW_WIDTH / 2.0 + BUTTON_WIDTH &&
                 y >= BUTTON_QUIT_Y - BUTTON_HEIGHT && y <= BUTTON_QUIT_Y + BUTTON_HEIGHT) {
-            System.exit(0);                                                                                   ////quiting
+            System.exit(0);                                                                                       ////quiting
         }
 
 
         //checking if we pressed on play button
         else if (x >= WINDOW_WIDTH / 2.0 - BUTTON_WIDTH && x <= WINDOW_WIDTH / 2.0 + BUTTON_WIDTH &&
                 y >= BUTTON_PLAY_Y - BUTTON_HEIGHT && y <= BUTTON_PLAY_Y + BUTTON_HEIGHT) {
-            setPlay(true);                                                                                          ////playing
+            setPlay(true);                                                                                              ////playing
         }
     }
 

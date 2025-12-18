@@ -1,5 +1,6 @@
 package org.example;
 
+import org.jetbrains.annotations.NotNull;
 import sk.upjs.jpaz2.ImageShape;
 import sk.upjs.jpaz2.ImageTurtleShape;
 import sk.upjs.jpaz2.Turtle;
@@ -16,9 +17,14 @@ public class GamePane extends DefaultPane {
 
     private boolean ball_Released = false;                                                                              //boolean for checking if ball is released
     private int count_Of_Lifes = 5;                                                                                     //count of ball lifes
-    private Platform platform = new Platform();                                                                         //making platform
+    private final Platform platform = new Platform();                                                                   //making platform
     protected Ball ball = new Ball();                                                                                   //making ball
-    private Turtle[] lifes = new Turtle[count_Of_Lifes];                                                                //adding lifes
+    private final Turtle[] lifes = new Turtle[count_Of_Lifes];                                                          //adding lifes
+
+
+    //life and wall images
+    private static final ImageShape LIFE_SHAPE = new ImageShape(GamePane.class.getResource("/life.png"));
+    private static final ImageShape WALL_SHAPE = new ImageTurtleShape(GamePane.class.getResource("/wall.png"));
 
 
     //GamePane constructor
@@ -28,20 +34,22 @@ public class GamePane extends DefaultPane {
         this.draw_Lifes();                                                                                              //drawing lifes
         this.add_Platform();                                                                                            //adding platform
         this.add_Ball();                                                                                                //adding ball
-        this.setTickPeriod(1);                                                                                          //setting tick period
+        this.setTickPeriod(4);                                                                                          //setting tick period
     }
 
 
     //checking if ball felt under screen
     public void fall_Check() {
-        if (this.ball.is_fallen()) {
-            this.remove(this.lifes[count_Of_Lifes - 1]);                                                                //removing life
-            this.ball_Released = false;                                                                                 //setting ball released false to set it on platform by on Mouse moved
-            this.ball.setPosition(this.platform.getX(),
-                    this.platform.getY() - this.platform.getHeight() / 2.0 - this.ball.getRadius());                 //returning ball on platform
-            this.count_Of_Lifes = this.count_Of_Lifes - 1;                                                              //removing 1 life of ball
-            this.ball.setVelocityX(0);                                                                                  //setting velocityX 0 to move it straight to top
-        }
+        if (!this.ball.is_fallen()) {
+            return;
+        }                                                                                                               //check if ball is fallen
+        this.remove(this.lifes[count_Of_Lifes - 1]);                                                                    //removing life
+        this.ball_Released = false;                                                                                     //setting ball released false to set it on platform by on Mouse moved
+        this.ball.setPosition(this.platform.getX(),
+                this.platform.getY() - this.platform.getHeight() / 2.0 - this.ball.getRadius());                     //returning ball on platform
+        this.count_Of_Lifes = this.count_Of_Lifes - 1;                                                                  //removing 1 life of ball
+        this.ball.setVelocityX(0);                                                                                      //setting velocityX 0 to move it straight to top
+        this.lose_Check();                                                                                              //check lose
     }
 
 
@@ -54,7 +62,7 @@ public class GamePane extends DefaultPane {
         for (int i = 0; i < this.lifes.length; i++) {
             this.lifes[i] = new Turtle();                                                                               //initialize lifes
             this.add(this.lifes[i]);                                                                                    //adding lifes to GamePane
-            this.lifes[i].setShape(new ImageShape(getClass().getResource("/life.png")));                          //setting image for lifes
+            this.lifes[i].setShape(LIFE_SHAPE);                                                                         //setting image for lifes
             this.lifes[i].setPosition(WALL_BLOCK_SIZE + (i + 1) * life_Size,
                     WINDOW_HEIGHT - WALL_BLOCK_SIZE / 2.0);                                                          //setting position for lifes
         }
@@ -62,7 +70,7 @@ public class GamePane extends DefaultPane {
 
 
     //TODO restart of level
-    public void life_Check() {
+    public void lose_Check() {
         if (this.count_Of_Lifes == 0) {                                                                                 //check if ball has life
             this.remove(this.ball);                                                                                     //removing ball
             System.out.println("You lose");
@@ -84,7 +92,7 @@ public class GamePane extends DefaultPane {
 
         Turtle painter = new Turtle();                                                                                  ////adding turtle to paint walls
         this.add(painter);                                                                                              ////adding turtle to GamePane
-        painter.setShape(new ImageTurtleShape(getClass().getResource("/wall.png")));                              /*adding texture to walls*/
+        painter.setShape(WALL_SHAPE);                                                                                   /*adding texture to walls*/
 
 
         //drawing left,right and top walls
@@ -140,9 +148,31 @@ public class GamePane extends DefaultPane {
     }
 
 
+    //checking collisions with aims
+    public void aimCollision() {
+
+        Iterator<Aim> it = aims.iterator();                                                                             //iterations through aims
+
+        while (it.hasNext()) {                                                                                          //check if we have aims to check
+
+            Aim aim = it.next();                                                                                        //initialize aim
+
+            if (this.ball.check_Aim_Collision(aim)) {                                                                   //check if there was collision with aim
+
+                if (aim.isBreackable()) {                                                                               //check is aim breakable
+                    it.remove();                                                                                        //delete aim from ArrayList
+                    this.remove(aim);                                                                                   //delete aim from Pane
+                }
+                this.ball.aim_Bounce(aim);                                                                              //bounce from aim
+                this.win_Check();                                                                                       //check win
+            }
+        }
+    }
+
+
     //releasing ball
     @Override
-    protected void onMouseClicked(int x, int y, MouseEvent detail) {
+    protected void onMouseClicked(int x, int y, @NotNull MouseEvent detail) {
         if (detail.getButton() == MouseEvent.BUTTON1) {
             this.ball_Released = true;                                                                                  //releasing ball
         }
@@ -167,28 +197,14 @@ public class GamePane extends DefaultPane {
     //game loop
     @Override
     protected void onTick() {
-        if (this.ball_Released && this.count_Of_Lifes != 0) {                                                           //checking if ball is released and has lifes
-            this.win_Check();                                                                                           //check win
-            this.ball.update(this);                                                                               //moving ball
-            this.ball.platform_Bounce(this.platform);                                                                   //checking bounds with platform
-            this.fall_Check();                                                                                          //checking if ball felt
-            this.life_Check();                                                                                          //checking if ball still has life
+        if (!this.ball_Released || this.count_Of_Lifes == 0) {
+            return;
+        }                                                      //checking if ball is released and has lifes
 
-            Iterator<Aim> it = aims.iterator();                                                                         //iterations through aims
 
-            while (it.hasNext()) {                                                                                      //check if we have aims to check
-
-                Aim aim = it.next();                                                                                    //initialize aim
-
-                if (this.ball.check_Aim_Collision(aim)) {                                                               //check if there was collision with aim
-
-                    if (aim.isBreackable()) {                                                                           //check is aim breakable
-                        it.remove();                                                                                    //delete aim from ArrayList
-                        this.remove(aim);                                                                               //delete aim from Pane
-                    }
-                    this.ball.aim_Bounce(aim);                                                                          //bounce from aim
-                }
-            }
-        }
+        this.ball.update();                                                                                             //moving ball
+        this.ball.platform_Bounce(this.platform);                                                                       //checking bounds with platform
+        this.fall_Check();                                                                                              //checking if ball felt
+        this.aimCollision();                                                                                            //check collisions with aims
     }
 }

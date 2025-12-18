@@ -9,23 +9,31 @@ public class Ball extends Turtle {
 
 
     //velocity of ball
-    private final static double VELOCITY = 5;
+    private static final double VELOCITY = 5;
     private double velocityX = 0;
     private double velocityY = -VELOCITY;
 
 
     //ball radius
-    private final static int radius = 8;
+    private static final int radius = 8;
+
+
+    //distance to aim
+    private static final double AIM_DIAHONAL_DISTANCE = Math.sqrt(Math.pow(Aim.getAim_Width(), 2) + Math.pow(Aim.getAim_Height(), 2)) + radius;
+
+
+    //ball image
+    private static final ImageShape BALL_IMAGE = new ImageShape(Ball.class.getResource("/ball.png"));
 
 
     //Ball constructor
     public Ball() {
-        this.setShape(new ImageShape(getClass().getResource("/ball.png")));                                       //setting image for ball
+        this.setShape(BALL_IMAGE);                                                                                      //setting image for ball
     }
 
 
     //moving ball
-    public void update(DefaultPane pane) {
+    public void update() {
 
 
         //setting new position
@@ -33,15 +41,15 @@ public class Ball extends Turtle {
 
 
         //checking collision
-        this.wall_Bounce(pane);
+        this.wall_Bounce();
     }
 
 
     //collisions with walls
-    public void wall_Bounce(DefaultPane pane) {
+    public void wall_Bounce() {
 
 
-        if (this.getX() + radius >= WINDOW_WIDTH - WALL_BLOCK_SIZE || this.getX() - radius <= WALL_BLOCK_SIZE) {        //collision with right wall and left
+        if (this.getX() + radius + 1 >= WINDOW_WIDTH - WALL_BLOCK_SIZE || this.getX() - radius - 1 <= WALL_BLOCK_SIZE) {//collision with right and left walls
             this.velocityX = -this.velocityX;                                                                           ////bounce ball
         }
 
@@ -95,27 +103,21 @@ public class Ball extends Turtle {
 
     //collision with aims
     public boolean check_Aim_Collision(Aim aim) {
-        if (aim == null)
-            return false;                                                                                               //checking if aim is null
+        //if aim is null or if aim is too far we don`t need to check collision
+        if (aim == null || this.distanceTo(aim.getX(), aim.getY()) > AIM_DIAHONAL_DISTANCE) {
+            return false;
+        }                                                                                               //checking if aim is null
 
 
         //size of aim
-        int aim_Width = aim.getAim_Width();
-        int aim_Height = aim.getAim_Height();
+        int aim_Width = Aim.getAim_Width();
+        int aim_Height = Aim.getAim_Height();
 
 
-        //if aim is too far we don`t need to check collision
-        if (this.distanceTo(aim.getX(), aim.getY()) > Math.sqrt(Math.pow(aim_Width, 2) + Math.pow(aim_Height, 2)) + radius)
-            return false;
-
-
-        boolean collision = this.getX() + radius > aim.getX() - aim_Width / 2.0 &&                                      //boolean for check collision
+        return this.getX() + radius > aim.getX() - aim_Width / 2.0 &&
                 this.getX() - radius < aim.getX() + aim_Width / 2.0 &&
                 this.getY() + radius > aim.getY() - aim_Height / 2.0 &&
-                this.getY() - radius < aim.getY() + aim_Height / 2.0;
-
-
-        return collision;                                                                                               //if there was collision returns true
+                this.getY() - radius < aim.getY() + aim_Height / 2.0;                                                   //return true if was collision
     }
 
 
