@@ -19,7 +19,7 @@ public class Window extends JPAZWindow {
 
 
         this.setPane(menu);
-        while (!menu.isPlay()) {
+        while (!menu.play) {
             JPAZUtilities.delay(0);
         }
         Turtle loading = new Turtle();
@@ -50,7 +50,7 @@ public class Window extends JPAZWindow {
 
 
     public void checkToPlay(MenuPane menu) {
-        if (menu == null || !menu.isPlay()) return;
+        if (menu == null || !menu.play) return;
         pressedPlay = true;
         Turtle loading = new Turtle();
         loading.setShape(new ImageShape("/loading.png"));

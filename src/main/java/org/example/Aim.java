@@ -9,7 +9,7 @@ public class Aim extends Turtle {
     private static final int aim_Width = 64;                                                                            //aim width
     private static final int aim_Height = 32;                                                                           //aim height
     private int score = 100;                                                                                            //score for aim
-    private boolean breackable = true;                                                                                  //boolean to chose if ball can break aim
+    private boolean breakable = true;                                                                                   //boolean to chose if ball can break aim
 
 
     //aims images
@@ -27,7 +27,7 @@ public class Aim extends Turtle {
         if (!breakable) {                                                                                               //making unbreakable aim
             this.setShape(UNBREAKABLE_SHAPE);                                                                           //setting aim image
             this.score = 0;                                                                                             //setting 0 points for unbreakable aim
-            this.breackable = false;                                                                                    //making it unbreakable
+            this.breakable = false;                                                                                     //making it unbreakable
         } else {                                                                                                        //making breakable aim
             switch (n % 4) {                                                                                            //choosing color of aim
                 case 0:
@@ -48,20 +48,20 @@ public class Aim extends Turtle {
 
 
     //getter of aim width
-    static int getAim_Width() {
+    static int getAimWidth() {
         return aim_Width;
     }
 
 
     //getter of aim height
-    static int getAim_Height() {
+    static int getAimHeight() {
         return aim_Height;
     }
 
 
-    //getter of breackable property
-    public boolean isBreackable() {
-        return breackable;
+    //getter of breakable property
+    public boolean isBreakable() {
+        return breakable;
     }
 
 

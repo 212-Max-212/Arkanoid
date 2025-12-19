@@ -19,16 +19,12 @@ public class Ball extends Turtle {
 
 
     //distance to aim
-    private static final double AIM_DIAHONAL_DISTANCE = Math.sqrt(Math.pow(Aim.getAim_Width(), 2) + Math.pow(Aim.getAim_Height(), 2)) + radius;
-
-
-    //ball image
-    private static final ImageShape BALL_IMAGE = new ImageShape(Ball.class.getResource("/ball.png"));
+    private static final double AIM_DIAGONAL_DISTANCE = Math.sqrt(Math.pow(Aim.getAimWidth(), 2) + Math.pow(Aim.getAimHeight(), 2)) + radius;
 
 
     //Ball constructor
     public Ball() {
-        this.setShape(BALL_IMAGE);                                                                                      //setting image for ball
+        this.setShape(new ImageShape(this.getClass().getResource("/ball.png")));                                  //setting image for ball
     }
 
 
@@ -38,49 +34,53 @@ public class Ball extends Turtle {
 
         //setting new position
         this.setPosition(this.getX() + this.velocityX, this.getY() + this.velocityY);
-
-
-        //checking collision
-        this.wall_Bounce();
     }
 
 
     //collisions with walls
-    public void wall_Bounce() {
+    public void wallBounce() {
 
 
-        if (this.getX() + radius + 1 >= WINDOW_WIDTH - WALL_BLOCK_SIZE || this.getX() - radius - 1 <= WALL_BLOCK_SIZE) {//collision with right and left walls
-            this.velocityX = -this.velocityX;                                                                           ////bounce ball
-        }
-
-
-        if (this.getY() - radius <= WALL_BLOCK_SIZE) {                                                                  //collision with top wall
-            this.velocityY = -this.velocityY;                                                                           ////bounce ball
+        if (this.getX() + radius >= WINDOW_WIDTH - WALL_BLOCK_SIZE) {                                                   //collision with right wall
+            this.velocityX = -Math.abs(this.velocityX);                                                                 ////bounce ball
+        } else if (this.getX() - radius <= WALL_BLOCK_SIZE) {                                                           //collision with left wall
+            this.velocityX = Math.abs(this.velocityX);
+        } else if (this.getY() - radius <= WALL_BLOCK_SIZE) {                                                           //collision with top wall
+            this.velocityY = Math.abs(this.velocityY);                                                                  ////bounce ball
         }
     }
 
 
     //boolean to check if ball felt under screen
-    public boolean is_fallen() {
+    public boolean isFelt() {
         return this.getY() - radius >= WINDOW_HEIGHT;
     }
 
 
     //bounce from platform
-    public void platform_Bounce(Platform platform) {
-        //we don`t need to check collision if platform null or if ball moving upper or if ball don`t touch platform
-        if (platform == null || velocityY <= 0 || this.getY() > platform.getY()) return;
+    public void platformBounce(Platform platform) {
+
+
+        //we don`t need to check collision if platform is null or if ball moving upper
+        if (platform == null || velocityY <= 0) return;
+
+
+        //platform top coordinate
+        double platformTop = platform.getY() - Platform.getHeight() / 2.0;
+
+
+        //if ball don`t touch platform we don`t need to check collision
+        if (this.getY() + radius < platformTop ||
+                this.getY() - radius > platform.getY()) return;
 
 
         //platform coordinates
         double platform_X = platform.getX();
-        double platform_Y = platform.getY();
 
 
         //variables for platform positions
-        double platformLeft = platform_X - platform.getWidth() / 2.0;
-        double platformRight = platform_X + platform.getWidth() / 2.0;
-        double platformTop = platform_Y - platform.getHeight() / 2.0;
+        double platformLeft = platform_X - Platform.getWidth() / 2.0;
+        double platformRight = platform_X + Platform.getWidth() / 2.0;
 
 
         //check bounce
@@ -88,7 +88,7 @@ public class Ball extends Turtle {
 
 
             //position of hit(left,middle,right)
-            double hit_Position = (this.getX() - platform_X) / (platform.getWidth() / 2.0);
+            double hit_Position = (this.getX() - platform_X) / (Platform.getWidth() / 2.0);
 
 
             //hit position in interval (-1,1) and velocity can be from -5 till 5
@@ -102,16 +102,18 @@ public class Ball extends Turtle {
 
 
     //collision with aims
-    public boolean check_Aim_Collision(Aim aim) {
+    public boolean checkAimCollision(Aim aim) {
+
+
         //if aim is null or if aim is too far we don`t need to check collision
-        if (aim == null || this.distanceTo(aim.getX(), aim.getY()) > AIM_DIAHONAL_DISTANCE) {
+        if (aim == null || this.distanceTo(aim.getX(), aim.getY()) > AIM_DIAGONAL_DISTANCE) {
             return false;
-        }                                                                                               //checking if aim is null
+        }                       //checking if aim is null or if ball is close to aim
 
 
         //size of aim
-        int aim_Width = Aim.getAim_Width();
-        int aim_Height = Aim.getAim_Height();
+        int aim_Width = Aim.getAimWidth();
+        int aim_Height = Aim.getAimHeight();
 
 
         return this.getX() + radius > aim.getX() - aim_Width / 2.0 &&
@@ -122,7 +124,7 @@ public class Ball extends Turtle {
 
 
     //bounce from aim
-    public void aim_Bounce(Aim aim) {
+    public void aimBounce(Aim aim) {
         if (aim == null)
             return;                                                                                                     //check if aim is null
 

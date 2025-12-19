@@ -14,10 +14,6 @@ abstract class DefaultPane extends Pane {
     protected final static int WALL_BLOCK_SIZE = 32;                                                                    //size of wall_Block
 
 
-    //background image
-    private final static ImageShape BACKGROUND_IMAGE = new ImageShape(DefaultPane.class.getResource("/background.png"));
-
-
     //DefaultPane constructor
     public DefaultPane() {
         this.resize(WINDOW_WIDTH, WINDOW_HEIGHT);                                                                       //changing size of window
@@ -28,7 +24,7 @@ abstract class DefaultPane extends Pane {
     //setting background
     public void setBackground() {
         Turtle painter = new Turtle();                                                                                  //making turtle
-        painter.setShape(BACKGROUND_IMAGE);                                                                             //setting image of background
+        painter.setShape(new ImageShape(getClass().getResource("/background.png")));                              //setting image of background
         this.add(painter);                                                                                              //adding turtle to DefaultPane
         painter.stamp();                                                                                                //drawing background
         this.remove(painter);                                                                                           //removing turtle
