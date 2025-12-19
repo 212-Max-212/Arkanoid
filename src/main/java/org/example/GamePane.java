@@ -10,17 +10,21 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
+import static org.example.Ball.BALL_RADIUS;
+import static org.example.Platform.PLATFORM_HEIGHT;
+import static org.example.Platform.PLATFORM_WIDTH;
+
 public class GamePane extends DefaultPane {
 
 
     protected List<Aim> aims;
 
 
-    private boolean ball_Released = false;                                                                              //boolean for checking if ball is released
-    private int count_Of_Lifes = 5;                                                                                     //count of ball lifes
+    private boolean ballReleased = false;                                                                               //boolean for checking if ball is released
+    private int countOfLives = 5;                                                                                       //count of ball lives
     private final Platform platform = new Platform();                                                                   //making platform
     protected Ball ball = new Ball();                                                                                   //making ball
-    private final Turtle[] lifes = new Turtle[count_Of_Lifes];                                                          //adding lifes
+    private final Turtle[] lives = new Turtle[countOfLives];                                                            //adding lives
 
 
     //GamePane constructor
@@ -28,9 +32,10 @@ public class GamePane extends DefaultPane {
         super();
         aims = new ArrayList<>();                                                                                       //initialize aims
         this.drawWalls();                                                                                               //drawing Walls
-        this.drawLives();                                                                                               //drawing lifes
+        this.drawLives();                                                                                               //drawing lives
         this.addPlatform();                                                                                             //adding platform
         this.addBall();                                                                                                 //adding ball
+        this.addingAims();                                                                                              //adding and drawing aims
         this.setTickPeriod(4);                                                                                          //setting tick period
     }
 
@@ -40,39 +45,39 @@ public class GamePane extends DefaultPane {
         if (!this.ball.isFelt()) {
             return;
         }                                                                                                               //check if ball felt
-        this.ball_Released = false;                                                                                     //setting ball released false to set it chained with platform
+        this.ballReleased = false;                                                                                      //setting ball released false to set it chained with platform
         this.ball.setPosition(this.platform.getX(),
-                this.platform.getY() - Platform.getHeight() / 2.0 - this.ball.getRadius());                          //returning ball on platform
+                this.platform.getY() - (PLATFORM_HEIGHT / 2.0) - BALL_RADIUS);                                       //returning ball on platform
         this.ball.setVelocityX(0);                                                                                      //setting velocityX 0 to move it straight to top
-        this.remove(this.lifes[count_Of_Lifes - 1]);                                                                    //removing life
-        this.count_Of_Lifes = this.count_Of_Lifes - 1;                                                                  //removing 1 life of ball
+        this.remove(this.lives[countOfLives - 1]);                                                                      //removing life
+        this.countOfLives = this.countOfLives - 1;                                                                      //removing 1 life of ball
         this.loseCheck();                                                                                               //check lose
     }
 
 
-    //mechanic for drawing lifes
+    //mechanic for drawing lives
     public void drawLives() {
 
 
         final ImageShape LIFE_SHAPE = new ImageShape(GamePane.class.getResource("/life.png"));                    //lives texture
 
 
-        int life_Size = 9;                                                                                              //size of lives
+        int lifeSize = 9;                                                                                              //size of lives
 
 
-        for (int i = 0; i < this.lifes.length; i++) {
-            this.lifes[i] = new Turtle();                                                                               //initialize lives
-            this.add(this.lifes[i]);                                                                                    //adding lives to GamePane
-            this.lifes[i].setShape(LIFE_SHAPE);                                                                         //setting image for lives
-            this.lifes[i].setPosition(WALL_BLOCK_SIZE + (i + 1) * life_Size,
-                    WINDOW_HEIGHT - WALL_BLOCK_SIZE / 2.0);                                                          //setting position for lives
+        for (int i = 0; i < this.lives.length; i++) {
+            this.lives[i] = new Turtle();                                                                               //initialize lives
+            this.add(this.lives[i]);                                                                                    //adding lives to GamePane
+            this.lives[i].setShape(LIFE_SHAPE);                                                                         //setting image for lives
+            this.lives[i].setPosition(WALL_BLOCK_SIZE + (i + 1) * lifeSize,
+                    PANE_HEIGHT - WALL_BLOCK_SIZE / 2.0);                                                            //setting position for lives
         }
     }
 
 
     //TODO restart of level
     public void loseCheck() {
-        if (this.count_Of_Lifes == 0) {                                                                                 //check if ball has life
+        if (this.countOfLives == 0) {                                                                                   //check if ball has life
             this.remove(this.ball);                                                                                     //removing ball
             System.out.println("You lose");
         }
@@ -100,14 +105,14 @@ public class GamePane extends DefaultPane {
 
 
         //drawing left,right and top walls
-        for (int i = 0; i < WINDOW_HEIGHT / WALL_BLOCK_SIZE; i++) {                                                     //count of textures to draw
+        for (int i = 0; i < PANE_HEIGHT / WALL_BLOCK_SIZE; i++) {                                                       //count of textures to draw
 
 
             painter.setPosition(WALL_BLOCK_SIZE / 2.0, WALL_BLOCK_SIZE / 2.0 + i * WALL_BLOCK_SIZE);              /*positions for left wall*/
             painter.stamp();                                                                                            //leave texture of wall
 
 
-            painter.setPosition(WINDOW_WIDTH - WALL_BLOCK_SIZE / 2.0,
+            painter.setPosition(PANE_WIDTH - WALL_BLOCK_SIZE / 2.0,
                     WALL_BLOCK_SIZE / 2.0 + i * WALL_BLOCK_SIZE);                                                    /*positions for right wall*/
             painter.stamp();
 
@@ -123,9 +128,9 @@ public class GamePane extends DefaultPane {
 
     //adding and setting position of platform
     public void addPlatform() {
-        int platform_Level = 10;                                                                                        //level of platform
+        int platformLevel = 10;                                                                                         //level of platform
         this.add(this.platform);                                                                                        //adding platform to GamePane
-        this.platform.setPosition(WINDOW_WIDTH / 2.0, WINDOW_HEIGHT - Platform.getHeight() - platform_Level);     //setting coordinates platform to bottom
+        this.platform.setPosition(PANE_WIDTH / 2.0, PANE_HEIGHT - PLATFORM_HEIGHT - platformLevel);               //setting coordinates platform to bottom
     }
 
 
@@ -133,7 +138,7 @@ public class GamePane extends DefaultPane {
     public void addBall() {
         this.add(ball);                                                                                                 //adding ball
         this.ball.setPosition(this.platform.getX(),
-                this.platform.getY() - Platform.getHeight() / 2.0 - this.ball.getRadius());                          //setting ball coordinate before releasing
+                this.platform.getY() - (PLATFORM_HEIGHT / 2.0) - BALL_RADIUS);                                       //setting ball coordinate before releasing
     }
 
 
@@ -141,18 +146,18 @@ public class GamePane extends DefaultPane {
     public void movingPlatform(int x) {
 
 
-        int platformWidth = Platform.getWidth();
+        int platformWidth = PLATFORM_WIDTH;
 
 
         if (x < platformWidth) {                                                                                        //if platform near left board
             this.platform.setX(platformWidth);
         } else {
-            this.platform.setX(Math.min(x, WINDOW_WIDTH - platformWidth));                                              //if platform between boards or near to right board
+            this.platform.setX(Math.min(x, PANE_WIDTH - platformWidth));                                                //if platform between boards or near to right board
         }
 
-        if (!this.ball_Released) {
+        if (!this.ballReleased) {
             this.ball.setPosition(this.platform.getX(),
-                    this.platform.getY() - Platform.getHeight() / 2.0 - this.ball.getRadius());                      //setting ball coordinate before releasing
+                    this.platform.getY() - (PLATFORM_HEIGHT / 2.0) - BALL_RADIUS);                                   //setting ball coordinate before releasing
         }
     }
 
@@ -179,11 +184,25 @@ public class GamePane extends DefaultPane {
     }
 
 
+    //adding and drawing aims
+    public void addingAims() {
+    }
+
+
+    //creating aim on position x y
+    public void createAim(double x, double y, int n, boolean isBreakable) {
+        Aim aim = new Aim(isBreakable, n);                                                                              //creating aim
+        this.add(aim);                                                                                                  //adding aim
+        aim.setPosition(x, y);                                                                                          //setting position
+        this.aims.add(aim);                                                                                             //adding aim to pane
+    }
+
+
     //releasing ball
     @Override
     protected void onMouseClicked(int x, int y, @NotNull MouseEvent detail) {
         if (detail.getButton() == MouseEvent.BUTTON1) {
-            this.ball_Released = true;                                                                                  //releasing ball
+            this.ballReleased = true;                                                                                  //releasing ball
         }
     }
 
@@ -199,16 +218,16 @@ public class GamePane extends DefaultPane {
     @Override
     protected void onMouseDragged(int x, int y, MouseEvent detail) {
         this.movingPlatform(x);                                                                                         //moving platform
-        this.ball_Released = true;                                                                                      //releasing ball
+        this.ballReleased = true;                                                                                       //releasing ball
     }
 
 
     //game loop
     @Override
     protected void onTick() {
-        if (!this.ball_Released || this.count_Of_Lifes == 0) {
+        if (!this.ballReleased || this.countOfLives == 0) {
             return;
-        }                                                      //checking if ball is released and has lifes
+        }                                                       //checking if ball is released and has lifes
 
 
         this.ball.update();                                                                                             //moving ball

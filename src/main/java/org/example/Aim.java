@@ -6,8 +6,8 @@ import sk.upjs.jpaz2.Turtle;
 public class Aim extends Turtle {
 
 
-    private static final int aim_Width = 64;                                                                            //aim width
-    private static final int aim_Height = 32;                                                                           //aim height
+    public static final int AIM_WIDTH = 64;                                                                             //aim width
+    public static final int AIM_HEIGHT = 32;                                                                            //aim height
     private int score = 100;                                                                                            //score for aim
     private boolean breakable = true;                                                                                   //boolean to chose if ball can break aim
 
@@ -21,7 +21,7 @@ public class Aim extends Turtle {
 
 
     //Aim constructor
-    public Aim(boolean breakable, int n) {
+    public Aim(boolean breakable, int yrgb) {
 
 
         if (!breakable) {                                                                                               //making unbreakable aim
@@ -29,7 +29,7 @@ public class Aim extends Turtle {
             this.score = 0;                                                                                             //setting 0 points for unbreakable aim
             this.breakable = false;                                                                                     //making it unbreakable
         } else {                                                                                                        //making breakable aim
-            switch (n % 4) {                                                                                            //choosing color of aim
+            switch (yrgb % 4) {                                                                                         //choosing color of aim
                 case 0:
                     this.setShape(YELLOW_SHAPE);                                                                        //setting aim image
                     break;                                                                                              //ending method
@@ -44,18 +44,6 @@ public class Aim extends Turtle {
                     break;
             }
         }
-    }
-
-
-    //getter of aim width
-    static int getAimWidth() {
-        return aim_Width;
-    }
-
-
-    //getter of aim height
-    static int getAimHeight() {
-        return aim_Height;
     }
 
 

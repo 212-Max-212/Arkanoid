@@ -1,5 +1,6 @@
 package org.example;
 
+import org.jetbrains.annotations.NotNull;
 import sk.upjs.jpaz2.ImageShape;
 import sk.upjs.jpaz2.Turtle;
 
@@ -22,14 +23,14 @@ public class MenuPane extends DefaultPane {
     //MenuPane constructor
     public MenuPane() {
         super();                                                                                                        //setting title
-        this.draw_Logo();                                                                                               //drawing logo of game
-        this.draw_Buttons();                                                                                            //drawing play and quit buttons
+        this.drawLogo();                                                                                                //drawing logo of game
+        this.drawButtons();                                                                                             //drawing play and quit buttons
     }
 
 
     //mechanic for drawing logo
-    public void draw_Logo() {
-        int logo_Y = 164;                                                                                               //logo y coordinate
+    public void drawLogo() {
+        int logoY = 164;                                                                                               //logo y coordinate
 
 
         Turtle painter = new Turtle();                                                                                  //making turtle
@@ -38,7 +39,7 @@ public class MenuPane extends DefaultPane {
 
 
         painter.setShape(new ImageShape(getClass().getResource("/game_logo.png")));                               //setting image of logo
-        painter.setPosition(WINDOW_WIDTH / 2.0, logo_Y);                                                             //setting position for logo
+        painter.setPosition(PANE_WIDTH / 2.0, logoY);                                                                //setting position for logo
         painter.stamp();                                                                                                //drawing logo
 
 
@@ -47,7 +48,7 @@ public class MenuPane extends DefaultPane {
 
 
     //mechanic for drawing buttons
-    public void draw_Buttons() {
+    public void drawButtons() {
         Turtle painter = new Turtle();                                                                                  //making turtle
         this.add(painter);                                                                                              //adding turtle to MenuPane
         painter.penUp();                                                                                                //upping pen for not drawing lines
@@ -55,13 +56,13 @@ public class MenuPane extends DefaultPane {
 
         //drawing play button
         painter.setShape(new ImageShape(getClass().getResource("/play_button.png")));                             //image for button
-        painter.setPosition(WINDOW_WIDTH / 2.0, BUTTON_PLAY_Y);                                                      //center of button
+        painter.setPosition(PANE_WIDTH / 2.0, BUTTON_PLAY_Y);                                                        //center of button
         painter.stamp();                                                                                                //drawing button
 
 
         //drawing quit button
         painter.setShape(new ImageShape(getClass().getResource("/quit_button.png")));
-        painter.setPosition(WINDOW_WIDTH / 2.0, BUTTON_QUIT_Y);
+        painter.setPosition(PANE_WIDTH / 2.0, BUTTON_QUIT_Y);
         painter.stamp();
 
 
@@ -70,11 +71,10 @@ public class MenuPane extends DefaultPane {
 
 
     //pressing buttons play or quit
-    protected void onMouseClicked(int x, int y, MouseEvent mouseEvent) {
-
+    @Override
+    protected void onMouseClicked(int x, int y, @NotNull MouseEvent mouseEvent) {
         if (mouseEvent.getButton() == MouseEvent.BUTTON1) {
-
-            this.checkPressedButton(x, y);
+            this.checkPressedButton(x, y);                                                                              //check which button we pressed
         }
     }
 
@@ -84,14 +84,14 @@ public class MenuPane extends DefaultPane {
 
 
         //checking if we pressed on quit button
-        if (x >= WINDOW_WIDTH / 2.0 - BUTTON_WIDTH && x <= WINDOW_WIDTH / 2.0 + BUTTON_WIDTH &&
+        if (x >= PANE_WIDTH / 2.0 - BUTTON_WIDTH && x <= PANE_WIDTH / 2.0 + BUTTON_WIDTH &&
                 y >= BUTTON_QUIT_Y - BUTTON_HEIGHT && y <= BUTTON_QUIT_Y + BUTTON_HEIGHT) {
             System.exit(0);                                                                                       ////quiting
         }
 
 
         //checking if we pressed on play button
-        else if (x >= WINDOW_WIDTH / 2.0 - BUTTON_WIDTH && x <= WINDOW_WIDTH / 2.0 + BUTTON_WIDTH &&
+        else if (x >= PANE_WIDTH / 2.0 - BUTTON_WIDTH && x <= PANE_WIDTH / 2.0 + BUTTON_WIDTH &&
                 y >= BUTTON_PLAY_Y - BUTTON_HEIGHT && y <= BUTTON_PLAY_Y + BUTTON_HEIGHT) {
             this.play = true;                                                                                           ////playing
         }

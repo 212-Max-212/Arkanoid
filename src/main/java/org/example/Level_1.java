@@ -1,45 +1,33 @@
 package org.example;
 
+import static org.example.Aim.AIM_HEIGHT;
+import static org.example.Aim.AIM_WIDTH;
+
 public class Level_1 extends GamePane {
 
 
-    //constructor for Level_1
-    public Level_1() {
-        super();
-        addingAims();                                                                                                   //adding aims
-    }
-
-
     //adding and drawing aims
+    @Override
     public void addingAims() {
 
 
         //drawing not even rows
-        for (int i = 0; i < 8; i++) {                                                                                   //for aims on not even
+        for (int aim = 0; aim < 8; aim++) {                                                                             //for aims on not even rows
             for (int row = 0; row < 4; row++) {                                                                         //for not even rows
-                createAim(Aim.getAimWidth() * (2 + i) - WALL_BLOCK_SIZE,
-                        WINDOW_HEIGHT / 2.0 - Aim.getAimHeight() * row * 2,
-                        row);
+                createAim(AIM_WIDTH * (2 + aim) - WALL_BLOCK_SIZE,
+                        PANE_HEIGHT / 2.0 - AIM_HEIGHT * row * 2,
+                        row, true);
             }
         }
 
 
         //drawing even rows
-        for (int i = 0; i < 7; i++) {                                                                                   //for aims on even
+        for (int aim = 0; aim < 7; aim++) {                                                                             //for aims on even rows
             for (int row = 0; row < 4; row++) {                                                                         //for even rows
-                createAim(Aim.getAimWidth() * (2 + i),
-                        WINDOW_HEIGHT / 2.0 - Aim.getAimHeight() * (row * 2 + 1),
-                        row);
+                createAim(AIM_WIDTH * (2 + aim),
+                        PANE_HEIGHT / 2.0 - AIM_HEIGHT * (row * 2 + 1),
+                        row, true);
             }
         }
-    }
-
-
-    //creating aim on position x y
-    public void createAim(double x, double y, int n) {
-        Aim aim = new Aim(true, n);                                                                            //creating aim
-        this.add(aim);                                                                                                  //adding aim
-        aim.setPosition(x, y);                                                                                          //setting position
-        this.aims.add(aim);                                                                                             //adding aim to pane
     }
 }
