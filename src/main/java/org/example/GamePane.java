@@ -5,7 +5,6 @@ import sk.upjs.jpaz2.ImageTurtleShape;
 import sk.upjs.jpaz2.Turtle;
 
 import java.awt.event.MouseEvent;
-import java.io.BufferedOutputStream;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.PrintWriter;
@@ -265,6 +264,19 @@ public class GamePane extends DefaultPane {
     }
 
 
+    //removing all aims from Pane
+    public void removeAllAims() {
+        Iterator<Aim> it = aims.iterator();
+        while (it.hasNext()) {
+            Aim aim = it.next();
+            if (aim.isBreakable()) {
+                it.remove();
+                this.remove(aim);
+            }
+        }
+    }
+
+
     //getter of restartLevel
     public boolean isRestartLevel() {
         return restartLevel;
@@ -301,19 +313,6 @@ public class GamePane extends DefaultPane {
             this.countOfLives = 0;
             this.loseCheck();
         }                                   //lose
-    }
-
-
-    //removing all aims from Pane
-    public void removeAllAims() {
-        Iterator<Aim> it = aims.iterator();
-        while (it.hasNext()) {
-            Aim aim = it.next();
-            if (aim.isBreakable()) {
-                it.remove();
-                this.remove(aim);
-            }
-        }
     }
 
 

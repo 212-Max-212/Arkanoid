@@ -6,11 +6,14 @@ import sk.upjs.jpaz2.Turtle;
 
 import java.awt.event.KeyEvent;
 import java.awt.event.MouseEvent;
+import java.io.IOException;
+import java.io.PrintWriter;
 
 public class PlotPane extends DefaultPane {
 
 
-    Turtle plot;
+    Turtle plot;                                                                                                        //object to show text
+    private boolean goToLevel;                                                                                          //boolean to go to level
 
 
     //plot moving
@@ -25,6 +28,35 @@ public class PlotPane extends DefaultPane {
             JPAZUtilities.delay(50);
             this.plot.setY(plot.getY() - 1);
         }
+    }
+
+
+    //go to level
+    public void goToLevel() {
+        if (this.plot.getY() <= PANE_HEIGHT / 2.0) {
+
+
+            //writing level 1 to file with levels
+            try (PrintWriter pw = new PrintWriter("Levels.txt");) {
+                pw.flush();                                                                                             //deleting old data
+                pw.println(1);                                                                                          //setting first level
+            } catch (IOException e) {
+                throw new RuntimeException();
+            }
+            this.goToLevel = true;
+        }
+    }
+
+
+    //getter of goToLevel
+    public boolean isGoToLevel() {
+        return goToLevel;
+    }
+
+
+    //setter of goToLevel
+    public void setGoToLevel(boolean goToLevel) {
+        this.goToLevel = goToLevel;
     }
 
 
@@ -51,14 +83,6 @@ public class PlotPane extends DefaultPane {
     protected void onMouseDragged(int x, int y, MouseEvent detail) {
         if (detail.getButton() == MouseEvent.BUTTON1) {
             this.goToLevel();
-        }
-    }
-
-
-    //TODO go to level
-    public void goToLevel() {
-        if (plot.getY() <= PANE_HEIGHT / 2.0) {
-            System.out.println("GO TO LEVEL");
         }
     }
 

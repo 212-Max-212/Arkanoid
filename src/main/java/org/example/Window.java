@@ -61,7 +61,7 @@ public class Window extends JPAZWindow {
 
         //switching levels
         switch (levelNumber) {
-            case 0:                                                                                                     //case for PlotPane
+            case 0:
                 level = new PlotPane();                                                                                 //initialize level
 
 
