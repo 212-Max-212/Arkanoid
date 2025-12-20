@@ -1,14 +1,18 @@
 package org.example;
 
-import org.jetbrains.annotations.NotNull;
 import sk.upjs.jpaz2.ImageShape;
 import sk.upjs.jpaz2.ImageTurtleShape;
 import sk.upjs.jpaz2.Turtle;
 
 import java.awt.event.MouseEvent;
+import java.io.BufferedOutputStream;
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.PrintWriter;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Scanner;
 
 import static org.example.Ball.BALL_RADIUS;
 import static org.example.Platform.PLATFORM_HEIGHT;
@@ -17,15 +21,15 @@ import static org.example.Platform.PLATFORM_WIDTH;
 public class GamePane extends DefaultPane {
 
 
-    protected List<Aim> aims;
-
-
-    private boolean ballReleased = false;                                                                               //boolean for checking if ball is released
+    protected List<Aim> aims;                                                                                           //List of aims
+    private boolean restartLevel;                                                                                       //boolean for checking if we need to restart level
+    private boolean levelCompleted;                                                                                     //boolean for checking if we completed level
+    private boolean ballReleased;                                                                                       //boolean for checking if ball is released
     private int countOfLives = 5;                                                                                       //count of ball lives
-    private final Platform platform = new Platform();                                                                   //making platform
-    protected Ball ball = new Ball();                                                                                   //making ball
-    private final Turtle[] lives = new Turtle[countOfLives];                                                            //adding lives
-    private int aimCount = 0;                                                                                           //count of breakable aims
+    private Platform platform;                                                                                          //making platform
+    protected Ball ball;                                                                                                //making ball
+    private final Turtle[] lives = new Turtle[this.countOfLives];                                                       //adding lives
+    private int aimCount;                                                                                               //count of breakable aims
 
 
     //GamePane constructor
@@ -64,7 +68,7 @@ public class GamePane extends DefaultPane {
         final ImageShape LIFE_SHAPE = new ImageShape(GamePane.class.getResource("/life.png"));                    //lives texture
 
 
-        int lifeSize = 9;                                                                                              //size of lives
+        int lifeSize = 9;                                                                                               //size of lives
 
 
         for (int i = 0; i < this.lives.length; i++) {
@@ -77,19 +81,64 @@ public class GamePane extends DefaultPane {
     }
 
 
-    //TODO restart of level
+    //restart of level
     public void loseCheck() {
         if (this.countOfLives == 0) {                                                                                   //check if ball has life
             this.remove(this.ball);                                                                                     //removing ball
-            System.out.println("You lose");
+            this.remove(this.platform);                                                                                 //removing platform
+            this.removeAllAims();
+
+            Turtle turtle = new Turtle();
+            this.add(turtle);
+            turtle.setShape(new ImageShape(getClass().getResource("/lose_text.png")));
+            turtle.stamp();
+            this.remove(turtle);
+
+
+            this.restartLevel = true;                                                                                   //restart level
         }
     }
 
 
-    //TODO winning mechanic
+    //winning mechanic
     public void winCheck() {
         if (aimCount == 0) {
-            System.out.println("You win");
+            this.remove(this.ball);                                                                                     //removing ball
+            this.remove(this.platform);                                                                                 //removing platform
+
+
+            Turtle turtle = new Turtle();
+            this.add(turtle);
+            turtle.setShape(new ImageShape(getClass().getResource("/win_text.png")));
+            turtle.stamp();
+            this.remove(turtle);
+
+
+            this.levelCompleted = true;                                                                                 //level completed
+
+
+            //writing current level number + 1 to file with levels
+            try {
+                Scanner sc = new Scanner(new File("Levels.txt"));                                              //adding scanner
+                int level = sc.nextInt();                                                                               //reading level number
+                sc.close();                                                                                             //closing scanner
+
+
+                PrintWriter pw = new PrintWriter("Levels.txt");                                                 //adding print writer
+                pw.flush();                                                                                             //deleting old data
+
+
+                if (level == 5) {                                                                                       //if last level resetting all
+                    pw.println(0);
+                } else {                                                                                                //else writing next level number
+                    pw.println(level + 1);
+                }
+
+
+                pw.close();                                                                                             //closing print writing
+            } catch (FileNotFoundException e) {
+                throw new RuntimeException();
+            }
         }
     }
 
@@ -130,6 +179,7 @@ public class GamePane extends DefaultPane {
 
     //adding and setting position of platform
     public void addPlatform() {
+        this.platform = new Platform();                                                                                 //initialize platform
         int platformLevel = 10;                                                                                         //level of platform
         this.add(this.platform);                                                                                        //adding platform to GamePane
         this.platform.setPosition(PANE_WIDTH / 2.0, PANE_HEIGHT - PLATFORM_HEIGHT - platformLevel);               //setting coordinates platform to bottom
@@ -138,6 +188,7 @@ public class GamePane extends DefaultPane {
 
     //adding and setting position of Ball
     public void addBall() {
+        this.ball = new Ball();                                                                                         //initialize ball
         this.add(ball);                                                                                                 //adding ball
         this.ball.setPosition(this.platform.getX(),
                 this.platform.getY() - (PLATFORM_HEIGHT / 2.0) - BALL_RADIUS);                                       //setting ball coordinate before releasing
@@ -214,11 +265,54 @@ public class GamePane extends DefaultPane {
     }
 
 
+    //getter of restartLevel
+    public boolean isRestartLevel() {
+        return restartLevel;
+    }
+
+
+    //getter of levelCompleted
+    public boolean isLevelCompleted() {
+        return levelCompleted;
+    }
+
+
     //releasing ball
     @Override
-    protected void onMouseClicked(int x, int y, @NotNull MouseEvent detail) {
-        if (detail.getButton() == MouseEvent.BUTTON1) {
-            this.ballReleased = true;                                                                                  //releasing ball
+    protected void onMouseClicked(int x, int y, MouseEvent detail) {
+        if (detail.getButton() == MouseEvent.BUTTON1 && !(this.isLevelCompleted() || this.isRestartLevel())) {
+            this.ballReleased = true;                                                                                   //releasing ball
+        }
+
+
+        //debugging tools
+        else if (detail.getButton() == MouseEvent.BUTTON3 && detail.isAltDown()) {
+            if (aimCount == 0) return;
+            this.removeAllAims();
+            this.aimCount = 0;
+            this.winCheck();
+            return;
+        }                                  //win
+        if (detail.getButton() == MouseEvent.BUTTON3 && detail.isControlDown()) {
+            if (countOfLives == 0) return;
+            for (int i = 0; i < this.countOfLives; i++) {
+                this.remove(this.lives[i]);
+            }
+            this.countOfLives = 0;
+            this.loseCheck();
+        }                                   //lose
+    }
+
+
+    //removing all aims from Pane
+    public void removeAllAims() {
+        Iterator<Aim> it = aims.iterator();
+        while (it.hasNext()) {
+            Aim aim = it.next();
+            if (aim.isBreakable()) {
+                it.remove();
+                this.remove(aim);
+            }
         }
     }
 
@@ -233,6 +327,7 @@ public class GamePane extends DefaultPane {
     //moving platform and releasing ball (for better experience)
     @Override
     protected void onMouseDragged(int x, int y, MouseEvent detail) {
+        if (this.isLevelCompleted() || this.isRestartLevel()) return;
         this.movingPlatform(x);                                                                                         //moving platform
         this.ballReleased = true;                                                                                       //releasing ball
     }
@@ -243,7 +338,7 @@ public class GamePane extends DefaultPane {
     protected void onTick() {
         if (!this.ballReleased || this.countOfLives == 0) {
             return;
-        }                                                       //checking if ball is released and has lifes
+        }                                                         //checking if ball is released and has lives
 
 
         this.ball.update();                                                                                             //moving ball

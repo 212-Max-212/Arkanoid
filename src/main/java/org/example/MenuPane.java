@@ -1,6 +1,5 @@
 package org.example;
 
-import org.jetbrains.annotations.NotNull;
 import sk.upjs.jpaz2.ImageShape;
 import sk.upjs.jpaz2.Turtle;
 
@@ -72,7 +71,7 @@ public class MenuPane extends DefaultPane {
 
     //pressing buttons play or quit
     @Override
-    protected void onMouseClicked(int x, int y, @NotNull MouseEvent mouseEvent) {
+    protected void onMouseClicked(int x, int y, MouseEvent mouseEvent) {
         if (mouseEvent.getButton() == MouseEvent.BUTTON1) {
             this.checkPressedButton(x, y);                                                                              //check which button we pressed
         }
