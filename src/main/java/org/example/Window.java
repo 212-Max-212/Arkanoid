@@ -41,5 +41,10 @@ public class Window extends JPAZWindow {
         JPAZUtilities.delay(150);
         this.setTitle("Level 1");
         this.setPane(lvl);
+
+//        Level_3 lvl = new Level_3();
+//        JPAZUtilities.delay(150);
+//        this.setTitle("Level 3");
+//        this.setPane(lvl);
     }
 }
