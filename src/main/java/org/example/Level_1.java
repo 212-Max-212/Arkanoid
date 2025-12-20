@@ -6,7 +6,7 @@ import static org.example.Aim.AIM_WIDTH;
 public class Level_1 extends GamePane {
 
 
-    //adding and drawing aims
+    //drawing lines
     @Override
     public void addingAims() {
 

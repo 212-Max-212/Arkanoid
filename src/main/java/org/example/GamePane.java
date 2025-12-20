@@ -190,8 +190,8 @@ public class GamePane extends DefaultPane {
 
 
     //creating aim on position x y
-    public void createAim(double x, double y, int n, boolean isBreakable) {
-        Aim aim = new Aim(isBreakable, n);                                                                              //creating aim
+    public void createAim(double x, double y, int yrgb, boolean isBreakable) {
+        Aim aim = new Aim(isBreakable, yrgb);                                                                           //creating aim
         this.add(aim);                                                                                                  //adding aim
         aim.setPosition(x, y);                                                                                          //setting position
         this.aims.add(aim);                                                                                             //adding aim to pane
