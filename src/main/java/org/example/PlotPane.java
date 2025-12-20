@@ -37,19 +37,27 @@ public class PlotPane extends DefaultPane {
     }
 
 
-    //TODO go to level
+    //go to level
     @Override
     protected void onMouseClicked(int x, int y, MouseEvent detail) {
-        if (detail.getButton() == MouseEvent.BUTTON1 && plot.getY() <= PANE_HEIGHT / 2.0) {
-            System.out.println("GO TO LEVEL");
+        if (detail.getButton() == MouseEvent.BUTTON1) {
+            this.goToLevel();
+        }
+    }
+
+
+    //go to level (for better experience)
+    @Override
+    protected void onMouseDragged(int x, int y, MouseEvent detail) {
+        if (detail.getButton() == MouseEvent.BUTTON1) {
+            this.goToLevel();
         }
     }
 
 
     //TODO go to level
-    @Override
-    protected void onMouseDragged(int x, int y, MouseEvent detail) {
-        if (detail.getButton() == MouseEvent.BUTTON1 && plot.getY() <= PANE_HEIGHT / 2.0) {
+    public void goToLevel() {
+        if (plot.getY() <= PANE_HEIGHT / 2.0) {
             System.out.println("GO TO LEVEL");
         }
     }

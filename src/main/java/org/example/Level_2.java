@@ -16,12 +16,12 @@ public class Level_2 extends GamePane {
         double centerY = PANE_HEIGHT / 1.5;
 
 
-        //height for upper things of heart
-        int height = 10;
-
-
         //rows for adding aims to draw heart
         int[] rows = {1, 2, 3, 4, 5, 6, 7, 8, 8, 8};
+
+
+        //height for upper things of heart
+        int height = rows.length;
 
 
         //drawing rows before upper things of heart

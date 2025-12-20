@@ -22,8 +22,6 @@ public class Aim extends Turtle {
 
     //Aim constructor
     public Aim(boolean breakable, int yrgb) {
-
-
         if (!breakable) {                                                                                               //making unbreakable aim
             this.setShape(UNBREAKABLE_SHAPE);                                                                           //setting aim image
             this.score = 0;                                                                                             //setting 0 points for unbreakable aim

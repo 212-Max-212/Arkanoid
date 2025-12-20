@@ -25,6 +25,7 @@ public class GamePane extends DefaultPane {
     private final Platform platform = new Platform();                                                                   //making platform
     protected Ball ball = new Ball();                                                                                   //making ball
     private final Turtle[] lives = new Turtle[countOfLives];                                                            //adding lives
+    private int aimCount = 0;                                                                                           //count of breakable aims
 
 
     //GamePane constructor
@@ -37,6 +38,7 @@ public class GamePane extends DefaultPane {
         this.addBall();                                                                                                 //adding ball
         this.addingAims();                                                                                              //adding and drawing aims
         this.setTickPeriod(4);                                                                                          //setting tick period
+        this.aimCount();
     }
 
 
@@ -86,7 +88,7 @@ public class GamePane extends DefaultPane {
 
     //TODO winning mechanic
     public void winCheck() {
-        if (this.aims.isEmpty()) {
+        if (aimCount == 0) {
             System.out.println("You win");
         }
     }
@@ -176,11 +178,25 @@ public class GamePane extends DefaultPane {
                 if (aim.isBreakable()) {                                                                                //check is aim breakable
                     it.remove();                                                                                        //delete aim from ArrayList
                     this.remove(aim);                                                                                   //delete aim from Pane
+                    this.aimCount = this.aimCount - 1;                                                                  //removing aim from aimCount
                 }
                 this.ball.aimBounce(aim);                                                                               //bounce from aim
                 this.winCheck();                                                                                        //check win
             }
         }
+    }
+
+
+    //counting breakable aims
+    public void aimCount() {
+        int aimCount = 0;
+
+        for (Aim aim : aims) {
+            if (aim.isBreakable()) {
+                aimCount++;
+            }
+        }
+        this.aimCount = aimCount;
     }
 
 
