@@ -22,6 +22,10 @@ public class Window extends JPAZWindow {
             JPAZUtilities.delay(0);
         }
 
+//        PlotPane p = new PlotPane();
+//        this.setPane(p);
+//        p.movingText();
+
 
         Turtle loading = new Turtle();
         loading.setShape(new ImageShape("/loading.png"));
