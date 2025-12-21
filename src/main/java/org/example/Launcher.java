@@ -8,8 +8,11 @@ import java.io.PrintWriter;
 
 public class Launcher {
 
+
     public static void main(String[] args) {
-        //making file to changing levels
+
+
+        //making file for changing levels
         File file = new File("Levels.txt");
         if (!file.exists()) {
             try (PrintWriter pw = new PrintWriter(file)) {
@@ -18,8 +21,6 @@ public class Launcher {
                 throw new RuntimeException(e);
             }
         }
-
-        MenuPane menu = new MenuPane();
-        Window window = new Window(menu);
+        new Window(new MenuPane());
     }
 }

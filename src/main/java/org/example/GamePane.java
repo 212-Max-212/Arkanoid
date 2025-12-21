@@ -165,6 +165,8 @@ public class GamePane extends DefaultPane {
                     this.remove(aim);                                                                                   //delete aim from Pane
                     this.aimCount = this.aimCount - 1;                                                                  //removing aim from aimCount
                     this.checkWin();                                                                                    //check win
+                    this.ball.aimBounce(aim);                                                                           //bounce from aim
+                    break;
                 }
                 this.ball.aimBounce(aim);                                                                               //bounce from aim
             }

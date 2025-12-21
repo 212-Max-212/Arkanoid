@@ -12,10 +12,12 @@ import java.io.PrintWriter;
 public class PlotPane extends DefaultPane {
 
 
+    private static final ImageShape BACKGROUND = new ImageShape(PlotPane.class.getResource("/arkanoid_with_dou_darker.png"));
     private static final ImageShape PLOT = new ImageShape(PlotPane.class.getResource("/plot.png"));               //image of plot
-    private static final ImageShape HINT = new ImageShape(PlotPane.class.getResource("/skip_hint.png"));          //image of Hint
-    Turtle plot;                                                                                                        //making turtle to show text
+    private static final ImageShape HINT = new ImageShape(PlotPane.class.getResource("/skip_hint.png"));          //image of hint
     private boolean goToLevel;                                                                                          //boolean to go to level
+    private static final int FIRST_LEVEL = 1;                                                                           //index of first level
+    Turtle plot;                                                                                                        //making turtle to show text
 
 
     //hint to move to level
@@ -58,9 +60,9 @@ public class PlotPane extends DefaultPane {
 
 
         //writing level 1 to file with levels
-        try (PrintWriter pw = new PrintWriter("Levels.txt");) {
+        try (PrintWriter pw = new PrintWriter("Levels.txt")) {
             pw.flush();                                                                                                 //deleting old data
-            pw.println(1);                                                                                              //setting first level
+            pw.println(FIRST_LEVEL);                                                                                    //setting first level
         } catch (IOException e) {
             throw new RuntimeException();
         }
@@ -74,14 +76,10 @@ public class PlotPane extends DefaultPane {
     }
 
 
-    //setting background
+    //set background
     @Override
-    public void setBackground() {
-        Turtle painter = new Turtle();                                                                                  //making turtle
-        painter.setShape(new ImageShape(getClass().getResource("/arkanoid_with_dou_darker.png")));                //setting image of background
-        this.add(painter);                                                                                              //adding turtle to PlotPane
-        painter.stamp();                                                                                                //drawing background
-        this.remove(painter);                                                                                           //removing turtle
+    protected ImageShape getBackgroundShape() {
+        return BACKGROUND;
     }
 
 

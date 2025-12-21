@@ -82,20 +82,21 @@ public class MenuPane extends DefaultPane {
     }
 
 
-    //setter for play pressed
-    public void setPlayPressed(boolean playPressed) {
-        isPlayPressed = playPressed;
+    //check if inside button
+    private boolean isInsideButton(int x, int y, int centerY) {
+        return x >= PANE_WIDTH / 2.0 - BUTTON_WIDTH &&
+                x <= PANE_WIDTH / 2.0 + BUTTON_WIDTH &&
+                y >= centerY - BUTTON_HEIGHT &&
+                y <= centerY + BUTTON_HEIGHT;
     }
 
 
     //check pressed button
     public void checkPressedButton(int x, int y) {
-        if (x >= PANE_WIDTH / 2.0 - BUTTON_WIDTH && x <= PANE_WIDTH / 2.0 + BUTTON_WIDTH &&
-                y >= BUTTON_QUIT_Y - BUTTON_HEIGHT && y <= BUTTON_QUIT_Y + BUTTON_HEIGHT) {                             //checking if we pressed on quit button
+        if (isInsideButton(x, y, BUTTON_QUIT_Y)) {                                                                      //checking if we pressed on quit button
             System.exit(0);                                                                                       ////quiting
-        } else if (x >= PANE_WIDTH / 2.0 - BUTTON_WIDTH && x <= PANE_WIDTH / 2.0 + BUTTON_WIDTH &&
-                y >= BUTTON_PLAY_Y - BUTTON_HEIGHT && y <= BUTTON_PLAY_Y + BUTTON_HEIGHT) {                             //checking if we pressed on play button
-            this.setPlayPressed(true);                                                                                  ////playing
+        } else if (isInsideButton(x, y, BUTTON_PLAY_Y)) {                                                               //checking if we pressed on play button
+            this.isPlayPressed = true;                                                                                  ////playing
         }
     }
 

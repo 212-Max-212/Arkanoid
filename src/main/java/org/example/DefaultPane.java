@@ -23,9 +23,15 @@ abstract class DefaultPane extends Pane {
     //setting background
     public void setBackground() {
         Turtle painter = new Turtle();                                                                                  //making turtle
-        painter.setShape(BACKGROUND);                                                                                   //setting image of background
+        painter.setShape(getBackgroundShape());                                                                         //setting image of background
         this.add(painter);                                                                                              //adding turtle to DefaultPane
         painter.stamp();                                                                                                //drawing background
         this.remove(painter);                                                                                           //removing turtle
+    }
+
+
+    //for changing background
+    protected ImageShape getBackgroundShape() {
+        return BACKGROUND;
     }
 }
