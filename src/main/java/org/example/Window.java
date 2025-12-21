@@ -4,6 +4,7 @@ import sk.upjs.jpaz2.*;
 
 import java.io.File;
 import java.io.FileNotFoundException;
+import java.io.PrintWriter;
 import java.util.Scanner;
 
 public class Window extends JPAZWindow {
@@ -25,19 +26,23 @@ public class Window extends JPAZWindow {
         this.setResizable(false);
         this.setTitle("Menu");
 
-
-        while (!menu.play) {
-            JPAZUtilities.delay(0);
+        while (levelNumber < 5) {
+            if (this.getPane() instanceof MenuPane && (((MenuPane) this.getPane()).play)) {
+                changeLevel();
+            }
+            if (this.getPane() instanceof PlotPane && ((PlotPane) this.getPane()).isGoToLevel()) {
+                changeLevel();
+            }
+            if (this.getPane() instanceof GamePane && (((GamePane) this.getPane()).isLevelCompleted() || ((GamePane) this.getPane()).isRestartLevel())) {
+                changeLevel();
+            }
         }
-
-
-        changeLevel();
     }
 
 
     //change level
     public void changeLevel() {
-        DefaultPane level = null;                                                                                       //pane to change
+        DefaultPane level;                                                                                              //pane to change
 
 
         //reading file to get level number
@@ -82,6 +87,21 @@ public class Window extends JPAZWindow {
             case 3:
                 level = new Level_3();
                 break;
+            case 4:
+                level = new Level_4();
+                break;
+            default:
+                level = new MenuPane();
+                JPAZUtilities.delay(150);
+                this.setTitle("Menu");
+                this.getPane().remove(loading);
+                this.setPane(level);
+                try (PrintWriter pw = new PrintWriter("Levels.txt")) {
+                    pw.println(0);
+                } catch (FileNotFoundException e) {
+                    throw new RuntimeException(e);
+                }
+                return;
         }
 
 
