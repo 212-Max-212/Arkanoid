@@ -12,16 +12,16 @@ import static org.example.Platform.PLATFORM_WIDTH;
 public class Ball extends Turtle {
 
 
-    private static final int VELOCITY = 5;                                                                              //velocity of ball
+    private static final ImageShape BALL_SHAPE = new ImageShape(Ball.class.getResource("/ball.png"));             //image of ball
     public static final int BALL_RADIUS = 8;                                                                            //ball radius
-    private static final double AIM_DISTANCE = Math.sqrt(Math.pow(AIM_WIDTH, 2) + Math.pow(AIM_HEIGHT, 2)) + BALL_RADIUS;//distance to aim
+    private static final int VELOCITY = 5;                                                                              //velocity of ball
     private double velocityX = 0;                                                                                       //X velocity
     private double velocityY = -VELOCITY;                                                                               //Y velocity
 
 
     //Ball constructor
     public Ball() {
-        this.setShape(new ImageShape(this.getClass().getResource("/ball.png")));
+        this.setShape(BALL_SHAPE);
     }
 
 
@@ -33,9 +33,8 @@ public class Ball extends Turtle {
 
     //collision with aims
     public boolean checkAimCollision(Aim aim) {
-        if (aim == null || this.distanceTo(aim.getX(), aim.getY()) > AIM_DISTANCE) {
-            return false;
-        }                                //checking if aim is null or if ball is close to aim
+        if (aim == null)
+            return false;                                                                                               //checking if aim is null
 
 
         return this.getX() + BALL_RADIUS > aim.getX() - AIM_WIDTH / 2.0 &&

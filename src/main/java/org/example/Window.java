@@ -12,16 +12,19 @@ public class Window extends JPAZWindow {
 
     private static final ImageShape LOADING_IMAGE = new ImageShape(Window.class.getResource("/loading.png"));     //loading image
     private int levelNumber;                                                                                            //number of level
+    private Turtle loading;
 
 
     //Window constructor
     public Window(MenuPane menu) {
         this.setSize(640, 672);                                                                             //setting size of window
         this.center();                                                                                                  //centring level
-        this.setPane(menu);                                                                                             //setting menu
+        this.bindTo(menu);                                                                                              //setting menu
         this.setIconImage(new ImageShape("/icon.png"));                                                     //setting icon of window
         this.setResizable(false);                                                                                       //setting window unresizable
         this.setTitle("Menu");                                                                                          //setting title for menu
+        this.loading = new Turtle();                                                                                    //making turtle for loadings
+        loading.setShape(LOADING_IMAGE);                                                                                //drawing loading image
         this.gameLoop();                                                                                                //gameLoop
     }
 
@@ -43,10 +46,7 @@ public class Window extends JPAZWindow {
         }
 
 
-        //turtle to set loading image
-        Turtle loading = new Turtle();
-        loading.setShape(LOADING_IMAGE);
-        this.getPane().add(loading);
+        this.getPane().add(loading);                                                                                    //adding loading to this pane
 
 
         //switching levels
@@ -55,8 +55,8 @@ public class Window extends JPAZWindow {
                 level = new PlotPane();                                                                                 //initialize level as PlotPane
                 JPAZUtilities.delay(150);                                                                          //delay to longer loading on screen
                 this.setTitle("Plot");                                                                                  //setting title
-                this.getPane().remove(loading);                                                                         //removing loading
-                this.setPane(level);                                                                                    //setting PlotPane
+                this.getPane().clear();                                                                                 //clear last pane
+                this.bindTo(level);                                                                                     //setting PlotPane
                 ((PlotPane) level).movingText();                                                                        //moving plot text
                 return;                                                                                                 //ending method
             case 1:
@@ -75,8 +75,8 @@ public class Window extends JPAZWindow {
                 level = new MenuPane();                                                                                 //initialize level as MenuPane
                 JPAZUtilities.delay(150);                                                                          //delay to longer loading on screen
                 this.setTitle("Menu");                                                                                  //setting title
-                this.getPane().remove(loading);                                                                         //removing loading
-                this.setPane(level);                                                                                    //setting MenuPane
+                this.getPane().clear();                                                                                 //clear last pane
+                this.bindTo(level);                                                                                     //setting MenuPane
 
 
                 //rewrite for normal input
@@ -92,8 +92,8 @@ public class Window extends JPAZWindow {
 
         JPAZUtilities.delay(150);                                                                                  //delay to longer loading on screen
         this.setTitle("Level " + levelNumber);                                                                          //setting title
-        this.getPane().remove(loading);                                                                                 //removing loading
-        this.setPane(level);                                                                                            //setting level
+        this.getPane().clear();                                                                                         //clear last pane
+        this.bindTo(level);                                                                                             //setting Level
     }
 
 

@@ -7,9 +7,10 @@ import sk.upjs.jpaz2.Turtle;
 abstract class DefaultPane extends Pane {
 
 
-    protected final static int PANE_WIDTH = 640;                                                                        //pane width
-    protected final static int PANE_HEIGHT = 672;                                                                       //pane height
-    protected final static int WALL_BLOCK_SIZE = 32;                                                                    //size of wall_Block
+    private static final ImageShape BACKGROUND = new ImageShape(DefaultPane.class.getResource("/background.png"));//background image
+    protected static final int PANE_WIDTH = 640;                                                                        //pane width
+    protected static final int PANE_HEIGHT = 672;                                                                       //pane height
+    protected static final int WALL_BLOCK_SIZE = 32;                                                                    //size of wall_Block
 
 
     //DefaultPane constructor
@@ -22,7 +23,7 @@ abstract class DefaultPane extends Pane {
     //setting background
     public void setBackground() {
         Turtle painter = new Turtle();                                                                                  //making turtle
-        painter.setShape(new ImageShape(getClass().getResource("/background.png")));                              //setting image of background
+        painter.setShape(BACKGROUND);                                                                                   //setting image of background
         this.add(painter);                                                                                              //adding turtle to DefaultPane
         painter.stamp();                                                                                                //drawing background
         this.remove(painter);                                                                                           //removing turtle

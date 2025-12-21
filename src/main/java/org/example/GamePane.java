@@ -21,6 +21,9 @@ import static org.example.Platform.PLATFORM_WIDTH;
 public class GamePane extends DefaultPane {
 
 
+    private static final ImageShape LIFE_SHAPE = new ImageShape(GamePane.class.getResource("/life.png"));         //lives image
+    private static final ImageShape WALL_SHAPE = new ImageTurtleShape(GamePane.class.getResource("/wall.png"));   //wall image
+    private static final ImageShape HINT_SHAPE = new ImageTurtleShape(GamePane.class.getResource("/hint.png"));   //hint image
     private static final int TICK_PERIOD_MS = 4;                                                                        //tick period
     private static final int LIFE_SPRITE_SIZE = 9;                                                                      //size of life
     private static final int PLATFORM_LEVEL_HEIGHT = 10;                                                                //height of platform from bottom
@@ -51,9 +54,6 @@ public class GamePane extends DefaultPane {
 
     //drawing lives
     public void drawLives() {
-        final ImageShape LIFE_SHAPE = new ImageShape(GamePane.class.getResource("/life.png"));                    //lives texture
-
-
         for (int i = 0; i < this.lives.length; i++) {
             this.lives[i] = new Turtle();                                                                               //initialize lives
             this.add(this.lives[i]);                                                                                    //adding lives to GamePane
@@ -66,7 +66,6 @@ public class GamePane extends DefaultPane {
 
     //drawing walls
     public void drawWalls() {
-        final ImageShape WALL_SHAPE = new ImageTurtleShape(GamePane.class.getResource("/wall.png"));              //wall image
         int countOfWalls = PANE_HEIGHT / WALL_BLOCK_SIZE;                                                               //count of textures to draw
 
 
@@ -94,7 +93,7 @@ public class GamePane extends DefaultPane {
     //drawing hint
     public void drawHint() {
         Turtle painter = new Turtle();                                                                                  //making turtle
-        painter.setShape(new ImageTurtleShape(getClass().getResource("/spase_hint.png")));                        //setting image of hint
+        painter.setShape(HINT_SHAPE);                                                                                   //setting image of hint
         this.add(painter);                                                                                              //adding turtle to GamePane
         painter.setY(PANE_HEIGHT / 1.25);                                                                               //setting hint height
         painter.stamp();                                                                                                //drawing hint
@@ -144,12 +143,10 @@ public class GamePane extends DefaultPane {
 
     //removing all aims from Pane
     public void removeAllAims() {
-        Iterator<Aim> it = aims.iterator();
-        while (it.hasNext()) {
-            Aim aim = it.next();
-            it.remove();
+        for (Aim aim : aims) {
             this.remove(aim);
         }
+        aims.clear();
     }
 
 
@@ -167,9 +164,9 @@ public class GamePane extends DefaultPane {
                     it.remove();                                                                                        //delete aim from ArrayList
                     this.remove(aim);                                                                                   //delete aim from Pane
                     this.aimCount = this.aimCount - 1;                                                                  //removing aim from aimCount
+                    this.checkWin();                                                                                    //check win
                 }
                 this.ball.aimBounce(aim);                                                                               //bounce from aim
-                this.checkWin();                                                                                        //check win
             }
         }
     }

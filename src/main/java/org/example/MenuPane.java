@@ -8,10 +8,14 @@ import java.awt.event.MouseEvent;
 public class MenuPane extends DefaultPane {
 
 
-    private final static int BUTTON_WIDTH = 80;                                                                         //button width
-    private final static int BUTTON_HEIGHT = 40;                                                                        //button height
-    private final static int BUTTON_PLAY_Y = 380;                                                                       //y coordinate for height position of button play
-    private final static int BUTTON_QUIT_Y = BUTTON_PLAY_Y + 4 * BUTTON_HEIGHT;                                         //y coordinate for height position of button quit
+    private static final ImageShape LOGO = new ImageShape(MenuPane.class.getResource("/game_logo.png"));          //image of logo
+    private static final ImageShape PLAY_BUTTON = new ImageShape(MenuPane.class.getResource("/play_button.png")); //image of play button
+    private static final ImageShape QUIT_BUTTON = new ImageShape(MenuPane.class.getResource("/quit_button.png")); //image of quit button
+    private static final ImageShape HINT = new ImageShape(MenuPane.class.getResource("/mouse_hint.png"));         //image of hint
+    private static final int BUTTON_WIDTH = 80;                                                                         //button width
+    private static final int BUTTON_HEIGHT = 40;                                                                        //button height
+    private static final int BUTTON_PLAY_Y = 380;                                                                       //y coordinate for height position of button play
+    private static final int BUTTON_QUIT_Y = BUTTON_PLAY_Y + 4 * BUTTON_HEIGHT;                                         //y coordinate for height position of button quit
     private boolean isPlayPressed = false;                                                                              //boolean for check if we pressed on play
 
 
@@ -30,7 +34,7 @@ public class MenuPane extends DefaultPane {
 
 
         Turtle painter = new Turtle();                                                                                  //making turtle
-        painter.setShape(new ImageShape(getClass().getResource("/game_logo.png")));                               //setting image of logo
+        painter.setShape(LOGO);                                                                                         //setting image of logo
         this.add(painter);                                                                                              //adding turtle to MenuPane
         painter.setPosition(PANE_WIDTH / 2.0, logoY);                                                                //setting position for logo
         painter.stamp();                                                                                                //drawing logo
@@ -45,13 +49,13 @@ public class MenuPane extends DefaultPane {
 
 
         //drawing play button
-        painter.setShape(new ImageShape(getClass().getResource("/play_button.png")));                             //image for button
+        painter.setShape(PLAY_BUTTON);                                                                                  //image for button
         painter.setPosition(PANE_WIDTH / 2.0, BUTTON_PLAY_Y);                                                        //setting position for logo
         painter.stamp();                                                                                                //drawing button
 
 
         //drawing quit button
-        painter.setShape(new ImageShape(getClass().getResource("/quit_button.png")));
+        painter.setShape(QUIT_BUTTON);
         painter.setPosition(PANE_WIDTH / 2.0, BUTTON_QUIT_Y);
         painter.stamp();
 
@@ -64,7 +68,7 @@ public class MenuPane extends DefaultPane {
     public void drawHint() {
         int hintHeight = 16;
         Turtle painter = new Turtle();                                                                                  //making turtle
-        painter.setShape(new ImageShape(getClass().getResource("/mouse_hint.png")));                              //setting hint image
+        painter.setShape(HINT);                                                                                         //setting hint image
         this.add(painter);                                                                                              //adding turtle to MenuPane
         painter.setPosition(PANE_WIDTH / 2.0, PANE_HEIGHT - hintHeight);                                          //setting position for hint
         painter.stamp();                                                                                                //drawing hint

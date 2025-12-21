@@ -12,6 +12,8 @@ import java.io.PrintWriter;
 public class PlotPane extends DefaultPane {
 
 
+    private static final ImageShape PLOT = new ImageShape(PlotPane.class.getResource("/plot.png"));               //image of plot
+    private static final ImageShape HINT = new ImageShape(PlotPane.class.getResource("/skip_hint.png"));          //image of Hint
     Turtle plot;                                                                                                        //making turtle to show text
     private boolean goToLevel;                                                                                          //boolean to go to level
 
@@ -21,7 +23,7 @@ public class PlotPane extends DefaultPane {
         int hintHeight = 16;
         int hintWidth = 66;
         Turtle painter = new Turtle();                                                                                  //making turtle
-        painter.setShape(new ImageShape(getClass().getResource("/skip_hint.png")));                               //setting image of skip hint
+        painter.setShape(HINT);                                                                                         //setting image of skip hint
         this.add(painter);                                                                                              //adding turtle to PlotPane
         painter.setPosition(PANE_WIDTH - hintWidth, PANE_HEIGHT - hintHeight);                                    //setting position of hint
         painter.stamp();                                                                                                //drawing hint
@@ -32,7 +34,7 @@ public class PlotPane extends DefaultPane {
     //plot moving
     public void movingText() {
         this.plot = new Turtle();                                                                                       //initialize turtle
-        this.plot.setShape(new ImageShape(getClass().getResource("/plot.png")));                                  //setting image of plot
+        this.plot.setShape(PLOT);                                                                                       //setting image of plot
         this.add(this.plot);                                                                                            //adding turtle to PlotPane
         this.plot.setY(PANE_HEIGHT + PANE_HEIGHT / 2.0);                                                                //setting plot under window to move it upper
 
@@ -41,6 +43,8 @@ public class PlotPane extends DefaultPane {
             JPAZUtilities.delay(50);
             this.plot.setY(plot.getY() - 1);
         }
+        this.plot.stamp();                                                                                              //drawing plot image
+        this.remove(this.plot);                                                                                         //removing turtle
 
 
         this.addHint();                                                                                                 //add hint to move to level
