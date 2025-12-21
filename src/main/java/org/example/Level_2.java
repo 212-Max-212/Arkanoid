@@ -8,7 +8,7 @@ public class Level_2 extends GamePane {
 
     //drawing heart
     @Override
-    public void addingAims() {
+    public void addAims() {
         double centerX = PANE_WIDTH / 2.0;                                                                              //center of x coordinate for adding aims
         double centerY = PANE_HEIGHT / 1.5;                                                                             //center of y coordinate for adding aims
 

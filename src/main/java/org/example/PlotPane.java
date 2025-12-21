@@ -16,6 +16,19 @@ public class PlotPane extends DefaultPane {
     private boolean goToLevel;                                                                                          //boolean to go to level
 
 
+    //hint to move to level
+    public void addHint() {
+        int hintHeight = 16;
+        int hintWidth = 66;
+        Turtle painter = new Turtle();                                                                                  //making turtle
+        painter.setShape(new ImageShape(getClass().getResource("/skip_hint.png")));                               //setting image of skip hint
+        this.add(painter);                                                                                              //adding turtle to PlotPane
+        painter.setPosition(PANE_WIDTH - hintWidth, PANE_HEIGHT - hintHeight);                                    //setting position of hint
+        painter.stamp();                                                                                                //drawing hint
+        this.remove(painter);                                                                                           //removing turtle
+    }
+
+
     //plot moving
     public void movingText() {
         this.plot = new Turtle();                                                                                       //initialize turtle
@@ -31,19 +44,6 @@ public class PlotPane extends DefaultPane {
 
 
         this.addHint();                                                                                                 //add hint to move to level
-    }
-
-
-    //hint to move to level
-    public void addHint() {
-        int hintHeight = 16;
-        int hintWidth = 66;
-        Turtle painter = new Turtle();                                                                                  //making turtle
-        painter.setShape(new ImageShape(getClass().getResource("/skip_hint.png")));                               //setting image of skip hint
-        this.add(painter);                                                                                              //adding turtle to PlotPane
-        painter.setPosition(PANE_WIDTH - hintWidth, PANE_HEIGHT - hintHeight);                                    //setting position of hint
-        painter.stamp();                                                                                                //drawing hint
-        this.remove(painter);                                                                                           //removing turtle
     }
 
 
@@ -81,6 +81,15 @@ public class PlotPane extends DefaultPane {
     }
 
 
+    //debugging tool for skip plot animation
+    @Override
+    protected void onKeyPressed(KeyEvent e) {
+        if (e.getKeyCode() == KeyEvent.VK_SPACE) {
+            plot.setY(PANE_HEIGHT / 2.0);
+        }
+    }
+
+
     //going to level
     @Override
     protected void onMouseClicked(int x, int y, MouseEvent detail) {
@@ -95,15 +104,6 @@ public class PlotPane extends DefaultPane {
     protected void onMouseDragged(int x, int y, MouseEvent detail) {
         if (detail.getButton() == MouseEvent.BUTTON1) {
             goToLevel();
-        }
-    }
-
-
-    //debugging tool for skip plot animation
-    @Override
-    protected void onKeyPressed(KeyEvent e) {
-        if (e.getKeyCode() == KeyEvent.VK_SPACE) {
-            plot.setY(PANE_HEIGHT / 2.0);
         }
     }
 }

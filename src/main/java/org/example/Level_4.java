@@ -6,9 +6,28 @@ import static org.example.Aim.AIM_WIDTH;
 public class Level_4 extends GamePane {
 
 
+    //drawing row
+    public void drawRow(double centerX, double centerY, int rowIndex, int blocksCount, int yrgb, boolean hasUnbreakableEdges) {
+        double baseY = centerY - rowIndex * AIM_HEIGHT;                                                                 //base of y coordinate for adding aims
+        double startX = centerX - (blocksCount - 1) * AIM_WIDTH / 2.0;                                                  //start of x coordinate for adding aims
+
+
+        for (int i = 0; i < blocksCount; i++) {                                                                         //making aims
+            boolean isEdge = (i == 0 || i == blocksCount - 1);                                                          //check for edge aims
+
+
+            if (hasUnbreakableEdges && isEdge) {                                                                           //making unbreakable aims on edge
+                this.createAim(startX + i * AIM_WIDTH, baseY, -1, false);
+            } else {                                                                                                    //making other aims
+                this.createAim(startX + i * AIM_WIDTH, baseY, yrgb, true);
+            }
+        }
+    }
+
+
     //drawing pyramid
     @Override
-    public void addingAims() {
+    public void addAims() {
         double centerX = PANE_WIDTH / 2.0;                                                                              //center of x coordinate for adding aims
         double centerY = PANE_HEIGHT / 2.0;                                                                             //center of y coordinate for adding aims
 
@@ -22,24 +41,5 @@ public class Level_4 extends GamePane {
         drawRow(centerX, centerY, 5, 3, 1, false);
         drawRow(centerX, centerY, 6, 2, 0, false);
         this.createAim(centerX, centerY - 7 * AIM_HEIGHT, -1, false);
-    }
-
-
-    //drawing row
-    public void drawRow(double centerX, double centerY, int rowIndex, int blocksCount, int yrgb, boolean edgesUnbreakable) {
-        double baseY = centerY - rowIndex * AIM_HEIGHT;                                                                 //base of y coordinate for adding aims
-        double startX = centerX - (blocksCount - 1) * AIM_WIDTH / 2.0;                                                  //start of x coordinate for adding aims
-
-
-        for (int i = 0; i < blocksCount; i++) {                                                                         //making aims
-            boolean isEdge = (i == 0 || i == blocksCount - 1);                                                          //check for edge aims
-
-
-            if (edgesUnbreakable && isEdge) {                                                                           //making unbreakable aims on edge
-                this.createAim(startX + i * AIM_WIDTH, baseY, -1, false);
-            } else {                                                                                                    //making other aims
-                this.createAim(startX + i * AIM_WIDTH, baseY, yrgb, true);
-            }
-        }
     }
 }

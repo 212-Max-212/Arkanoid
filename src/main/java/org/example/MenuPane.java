@@ -8,11 +8,11 @@ import java.awt.event.MouseEvent;
 public class MenuPane extends DefaultPane {
 
 
-    private final static int BUTTON_PLAY_Y = 380;                                                                       //y coordinate for height position of button play
-    private final static int BUTTON_QUIT_Y = 516;                                                                       //y coordinate for height position of button quit
     private final static int BUTTON_WIDTH = 80;                                                                         //button width
     private final static int BUTTON_HEIGHT = 40;                                                                        //button height
-    public boolean play = false;                                                                                        //boolean for check if we pressed on play
+    private final static int BUTTON_PLAY_Y = 380;                                                                       //y coordinate for height position of button play
+    private final static int BUTTON_QUIT_Y = BUTTON_PLAY_Y + 4 * BUTTON_HEIGHT;                                         //y coordinate for height position of button quit
+    private boolean isPlayPressed = false;                                                                              //boolean for check if we pressed on play
 
 
     //MenuPane constructor
@@ -72,6 +72,18 @@ public class MenuPane extends DefaultPane {
     }
 
 
+    //getter for play pressed
+    public boolean isPlayPressed() {
+        return isPlayPressed;
+    }
+
+
+    //setter for play pressed
+    public void setPlayPressed(boolean playPressed) {
+        isPlayPressed = playPressed;
+    }
+
+
     //check pressed button
     public void checkPressedButton(int x, int y) {
         if (x >= PANE_WIDTH / 2.0 - BUTTON_WIDTH && x <= PANE_WIDTH / 2.0 + BUTTON_WIDTH &&
@@ -79,7 +91,7 @@ public class MenuPane extends DefaultPane {
             System.exit(0);                                                                                       ////quiting
         } else if (x >= PANE_WIDTH / 2.0 - BUTTON_WIDTH && x <= PANE_WIDTH / 2.0 + BUTTON_WIDTH &&
                 y >= BUTTON_PLAY_Y - BUTTON_HEIGHT && y <= BUTTON_PLAY_Y + BUTTON_HEIGHT) {                             //checking if we pressed on play button
-            this.play = true;                                                                                           ////playing
+            this.setPlayPressed(true);                                                                                  ////playing
         }
     }
 
@@ -90,5 +102,12 @@ public class MenuPane extends DefaultPane {
         if (mouseEvent.getButton() == MouseEvent.BUTTON1) {
             this.checkPressedButton(x, y);                                                                              //check which button we pressed
         }
+    }
+
+
+    //pressing buttons play or quit (for better experience)
+    @Override
+    protected void onMouseDragged(int x, int y, MouseEvent detail) {
+        this.checkPressedButton(x, y);                                                                                  //check which button we pressed
     }
 }
