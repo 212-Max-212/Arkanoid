@@ -28,6 +28,22 @@ public class PlotPane extends DefaultPane {
             JPAZUtilities.delay(50);
             this.plot.setY(plot.getY() - 1);
         }
+
+
+        this.addHint();                                                                                                 //add hint to move to level
+    }
+
+
+    //hint to move to level
+    public void addHint() {
+        int hintHeight = 16;
+        int hintWidth = 66;
+        Turtle painter = new Turtle();                                                                                  //making turtle
+        painter.setShape(new ImageShape(getClass().getResource("/skip_hint.png")));                               //setting image of skip hint
+        this.add(painter);                                                                                              //adding turtle to PlotPane
+        painter.setPosition(PANE_WIDTH - hintWidth, PANE_HEIGHT - hintHeight);                                    //setting position of hint
+        painter.stamp();                                                                                                //drawing hint
+        this.remove(painter);                                                                                           //removing turtle
     }
 
 
@@ -65,29 +81,29 @@ public class PlotPane extends DefaultPane {
     }
 
 
-    //skip plot animation
+    //going to level
     @Override
     protected void onMouseClicked(int x, int y, MouseEvent detail) {
         if (detail.getButton() == MouseEvent.BUTTON1) {
-            plot.setY(PANE_HEIGHT / 2.0);
+            goToLevel();
         }
     }
 
 
-    //skip plot animation (for better experience)
+    //going to level (for better experience)
     @Override
     protected void onMouseDragged(int x, int y, MouseEvent detail) {
         if (detail.getButton() == MouseEvent.BUTTON1) {
-            plot.setY(PANE_HEIGHT / 2.0);
+            goToLevel();
         }
     }
 
 
-    //going to level
+    //debugging tool for skip plot animation
     @Override
     protected void onKeyPressed(KeyEvent e) {
-        if (e.getKeyCode() == KeyEvent.VK_SPACE) {                                                                      //if we pressed spase moving to first level
-            this.goToLevel();
+        if (e.getKeyCode() == KeyEvent.VK_SPACE) {
+            plot.setY(PANE_HEIGHT / 2.0);
         }
     }
 }

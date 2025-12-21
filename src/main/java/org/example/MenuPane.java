@@ -20,6 +20,7 @@ public class MenuPane extends DefaultPane {
         super();
         this.drawLogo();                                                                                                //drawing logo
         this.drawButtons();                                                                                             //drawing play and quit buttons
+        this.drawHint();                                                                                                //drawing control hint
     }
 
 
@@ -55,6 +56,18 @@ public class MenuPane extends DefaultPane {
         painter.stamp();
 
 
+        this.remove(painter);                                                                                           //removing turtle
+    }
+
+
+    //drawing control hint
+    public void drawHint() {
+        int hintHeight = 16;
+        Turtle painter = new Turtle();                                                                                  //making turtle
+        painter.setShape(new ImageShape(getClass().getResource("/mouse_hint.png")));                              //setting hint image
+        this.add(painter);                                                                                              //adding turtle to MenuPane
+        painter.setPosition(PANE_WIDTH / 2.0, PANE_HEIGHT - hintHeight);                                          //setting position for hint
+        painter.stamp();                                                                                                //drawing hint
         this.remove(painter);                                                                                           //removing turtle
     }
 

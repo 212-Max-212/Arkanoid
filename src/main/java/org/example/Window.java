@@ -26,16 +26,19 @@ public class Window extends JPAZWindow {
         this.setResizable(false);
         this.setTitle("Menu");
 
-        while (levelNumber < 5) {
+        while (levelNumber >= 0) {
             if (this.getPane() instanceof MenuPane && (((MenuPane) this.getPane()).play)) {
                 changeLevel();
             }
+            JPAZUtilities.delay(50);
             if (this.getPane() instanceof PlotPane && ((PlotPane) this.getPane()).isGoToLevel()) {
                 changeLevel();
             }
+            JPAZUtilities.delay(50);
             if (this.getPane() instanceof GamePane && (((GamePane) this.getPane()).isLevelCompleted() || ((GamePane) this.getPane()).isRestartLevel())) {
                 changeLevel();
             }
+            JPAZUtilities.delay(50);
         }
     }
 
@@ -50,11 +53,6 @@ public class Window extends JPAZWindow {
             levelNumber = sc.nextInt();
         } catch (FileNotFoundException e) {
             throw new RuntimeException();
-        }
-
-
-        if (levelNumber < 0 || levelNumber > 5) {                                                                       //for wrong input
-            return;
         }
 
 

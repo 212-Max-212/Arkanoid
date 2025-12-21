@@ -84,6 +84,7 @@ public class GamePane extends DefaultPane {
         this.remove(this.ball);                                                                                         //removing ball
         this.remove(this.platform);                                                                                     //removing platform
         this.removeAllAims();                                                                                           //removing all aims to see full image of lose
+        this.drawHint();                                                                                                //drawing hint
 
 
         Turtle painter = new Turtle();                                                                                  //making turtle
@@ -100,7 +101,7 @@ public class GamePane extends DefaultPane {
             return;                                                                                                     //check if there are aims
         this.remove(this.ball);                                                                                         //removing ball
         this.remove(this.platform);                                                                                     //removing platform
-
+        this.drawHint();                                                                                                //drawing hint
 
         Turtle painter = new Turtle();                                                                                  //making turtle
         painter.setShape(new ImageShape(getClass().getResource("/win_text.png")));                                //setting win image
@@ -118,15 +119,7 @@ public class GamePane extends DefaultPane {
 
             PrintWriter pw = new PrintWriter("Levels.txt");                                                     //making print writer
             pw.flush();                                                                                                 //deleting old data
-
-
-            if (level > 0 && level < 5) {                                                                               //writing next level number
-                pw.println(level + 1);
-            } else {                                                                                                    //if wrong input resetting all
-                pw.println(0);
-            }
-
-
+            pw.println(level + 1);                                                                                      //writing current level number + 1
             pw.close();                                                                                                 //closing print writer
         } catch (FileNotFoundException e) {
             throw new RuntimeException();
@@ -157,6 +150,17 @@ public class GamePane extends DefaultPane {
             painter.setPosition(WALL_BLOCK_SIZE / 2.0 + i * WALL_BLOCK_SIZE, WALL_BLOCK_SIZE / 2.0);              /*positions for top wall*/
             painter.stamp();                                                                                            //draw wall
         }
+        this.remove(painter);                                                                                           //removing turtle
+    }
+
+
+    //drawing hint
+    public void drawHint() {
+        Turtle painter = new Turtle();                                                                                  //making turtle
+        painter.setShape(new ImageTurtleShape(getClass().getResource("/spase_hint.png")));                        //setting image of hint
+        this.add(painter);                                                                                              //adding turtle to GamePane
+        painter.setY(PANE_HEIGHT / 1.25);                                                                               //setting hint height
+        painter.stamp();                                                                                                //drawing hint
         this.remove(painter);                                                                                           //removing turtle
     }
 
