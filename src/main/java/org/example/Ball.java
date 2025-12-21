@@ -14,15 +14,12 @@ public class Ball extends Turtle {
 
     private static final double VELOCITY = 5;                                                                           //velocity of ball
     public static final int BALL_RADIUS = 8;                                                                            //ball radius
+    private double velocityX = 0;                                                                                       //X velocity
+    private double velocityY = -VELOCITY;                                                                               //Y velocity
 
 
     //distance to aim
     private static final double AIM_DIAGONAL_DISTANCE = Math.sqrt(Math.pow(AIM_WIDTH, 2) + Math.pow(AIM_HEIGHT, 2)) + BALL_RADIUS;
-
-
-    //X and Y velocities
-    private double velocityX = 0;
-    private double velocityY = -VELOCITY;
 
 
     //Ball constructor
@@ -61,16 +58,15 @@ public class Ball extends Turtle {
             return;                                                                                                     //if ball moving upper we don`t need to check collision
 
 
-        //platform top coordinate
-        double platformTop = platform.getY() - PLATFORM_HEIGHT / 2.0;
+        double platformTop = platform.getY() - PLATFORM_HEIGHT / 2.0;                                                   //platform top coordinate
 
 
-        //if ball don`t touch platform we don`t need to check collision
         if (this.getY() + BALL_RADIUS < platformTop ||
-                this.getY() - BALL_RADIUS > platform.getY()) return;
+                this.getY() - BALL_RADIUS > platform.getY())
+            return;                                                                                                     //if ball don`t touch platform we don`t need to check collision
 
 
-        double platformX = platform.getX();                                                                            //platform x coordinate
+        double platformX = platform.getX();                                                                             //platform x coordinate
 
 
         //variables for platform positions
@@ -78,29 +74,16 @@ public class Ball extends Turtle {
         double platformRight = platformX + (PLATFORM_WIDTH / 2.0);
 
 
-        //check collision and bouncing
-        if (this.getY() + BALL_RADIUS >= platformTop && this.getX() >= platformLeft && this.getX() <= platformRight) {
-
-
-            //position of hit(left,middle,right)
-            double hit_Position = (this.getX() - platformX) / (PLATFORM_WIDTH / 2.0);
-
-
-            //hit position in interval (-1,1) and velocity can be from -5 till 5
-            velocityX = hit_Position * VELOCITY;
-
-
-            //ball will go up in every case (and game will have same dynamic)
-            velocityY = -Math.abs(velocityY);
+        if (this.getY() + BALL_RADIUS >= platformTop && this.getX() >= platformLeft && this.getX() <= platformRight) {  //check collision and bouncing
+            double hit_Position = (this.getX() - platformX) / (PLATFORM_WIDTH / 2.0);                                   //position of hit(left,middle,right)
+            velocityX = hit_Position * VELOCITY;                                                                        //hit position in interval (-1,1) and velocity can be from -5 till 5
+            velocityY = -Math.abs(velocityY);                                                                           //ball will go up in every case (and game will have same dynamic)
         }
     }
 
 
     //collision with aims
     public boolean checkAimCollision(Aim aim) {
-
-
-        //if aim is null or if aim is too far we don`t need to check collision
         if (aim == null || this.distanceTo(aim.getX(), aim.getY()) > AIM_DIAGONAL_DISTANCE) {
             return false;
         }                       //checking if aim is null or if ball is close to aim
@@ -119,11 +102,8 @@ public class Ball extends Turtle {
             return;                                                                                                     //check if aim is null
 
 
-        //aim center coordinate
-        double aimX = aim.getX();
-        double aimY = aim.getY();
-
-
+        double aimX = aim.getX();                                                                                       //aim X center coordinate
+        double aimY = aim.getY();                                                                                       //aim Y center coordinate
         double dx = Math.abs(this.getX() - aimX) - BALL_RADIUS;                                                         //distance to center on x coordinate
         double dy = Math.abs(this.getY() - aimY) + BALL_RADIUS;                                                         //distance to center on y coordinate
 

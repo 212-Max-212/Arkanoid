@@ -8,41 +8,32 @@ import java.awt.event.MouseEvent;
 public class MenuPane extends DefaultPane {
 
 
-    //coordinates for height position of buttons and logo
-    private final static int BUTTON_PLAY_Y = 380;
-    private final static int BUTTON_QUIT_Y = 516;
-    private final static int BUTTON_WIDTH = 80;
-    private final static int BUTTON_HEIGHT = 40;
-
-
-    //boolean for check if we pressed on play
-    public boolean play = false;
+    private final static int BUTTON_PLAY_Y = 380;                                                                       //y coordinate for height position of button play
+    private final static int BUTTON_QUIT_Y = 516;                                                                       //y coordinate for height position of button quit
+    private final static int BUTTON_WIDTH = 80;                                                                         //button width
+    private final static int BUTTON_HEIGHT = 40;                                                                        //button height
+    public boolean play = false;                                                                                        //boolean for check if we pressed on play
 
 
     //MenuPane constructor
     public MenuPane() {
-        super();                                                                                                        //setting title
-        this.drawLogo();                                                                                                //drawing logo of game
+        super();
+        this.drawLogo();                                                                                                //drawing logo
         this.drawButtons();                                                                                             //drawing play and quit buttons
     }
 
 
-    //mechanic for drawing logo
+    //drawing logo
     public void drawLogo() {
-        int logoY = 164;                                                                                               //logo y coordinate
+        int logoY = 164;                                                                                                //y coordinate for height position of logo
 
 
         Turtle painter = new Turtle();                                                                                  //making turtle
-        this.add(painter);                                                                                              //adding turtle to MenuPane
-        painter.penUp();                                                                                                //upping pen for not drawing lines
-
-
         painter.setShape(new ImageShape(getClass().getResource("/game_logo.png")));                               //setting image of logo
+        this.add(painter);                                                                                              //adding turtle to MenuPane
         painter.setPosition(PANE_WIDTH / 2.0, logoY);                                                                //setting position for logo
         painter.stamp();                                                                                                //drawing logo
-
-
-        this.remove(painter);                                                                                           ////removing turtle
+        this.remove(painter);                                                                                           //removing turtle
     }
 
 
@@ -50,12 +41,11 @@ public class MenuPane extends DefaultPane {
     public void drawButtons() {
         Turtle painter = new Turtle();                                                                                  //making turtle
         this.add(painter);                                                                                              //adding turtle to MenuPane
-        painter.penUp();                                                                                                //upping pen for not drawing lines
 
 
         //drawing play button
         painter.setShape(new ImageShape(getClass().getResource("/play_button.png")));                             //image for button
-        painter.setPosition(PANE_WIDTH / 2.0, BUTTON_PLAY_Y);                                                        //center of button
+        painter.setPosition(PANE_WIDTH / 2.0, BUTTON_PLAY_Y);                                                        //setting position for logo
         painter.stamp();                                                                                                //drawing button
 
 
@@ -65,7 +55,19 @@ public class MenuPane extends DefaultPane {
         painter.stamp();
 
 
-        this.remove(painter);                                                                                           ////removing turtle
+        this.remove(painter);                                                                                           //removing turtle
+    }
+
+
+    //check pressed button
+    public void checkPressedButton(int x, int y) {
+        if (x >= PANE_WIDTH / 2.0 - BUTTON_WIDTH && x <= PANE_WIDTH / 2.0 + BUTTON_WIDTH &&
+                y >= BUTTON_QUIT_Y - BUTTON_HEIGHT && y <= BUTTON_QUIT_Y + BUTTON_HEIGHT) {                             //checking if we pressed on quit button
+            System.exit(0);                                                                                       ////quiting
+        } else if (x >= PANE_WIDTH / 2.0 - BUTTON_WIDTH && x <= PANE_WIDTH / 2.0 + BUTTON_WIDTH &&
+                y >= BUTTON_PLAY_Y - BUTTON_HEIGHT && y <= BUTTON_PLAY_Y + BUTTON_HEIGHT) {                             //checking if we pressed on play button
+            this.play = true;                                                                                           ////playing
+        }
     }
 
 
@@ -74,25 +76,6 @@ public class MenuPane extends DefaultPane {
     protected void onMouseClicked(int x, int y, MouseEvent mouseEvent) {
         if (mouseEvent.getButton() == MouseEvent.BUTTON1) {
             this.checkPressedButton(x, y);                                                                              //check which button we pressed
-        }
-    }
-
-
-    //check pressed button
-    public void checkPressedButton(int x, int y) {
-
-
-        //checking if we pressed on quit button
-        if (x >= PANE_WIDTH / 2.0 - BUTTON_WIDTH && x <= PANE_WIDTH / 2.0 + BUTTON_WIDTH &&
-                y >= BUTTON_QUIT_Y - BUTTON_HEIGHT && y <= BUTTON_QUIT_Y + BUTTON_HEIGHT) {
-            System.exit(0);                                                                                       ////quiting
-        }
-
-
-        //checking if we pressed on play button
-        else if (x >= PANE_WIDTH / 2.0 - BUTTON_WIDTH && x <= PANE_WIDTH / 2.0 + BUTTON_WIDTH &&
-                y >= BUTTON_PLAY_Y - BUTTON_HEIGHT && y <= BUTTON_PLAY_Y + BUTTON_HEIGHT) {
-            this.play = true;                                                                                           ////playing
         }
     }
 }

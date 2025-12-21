@@ -6,9 +6,8 @@ import sk.upjs.jpaz2.Turtle;
 public class Platform extends Turtle {
 
 
-    //size of width and height
-    public final static int PLATFORM_WIDTH = 64;
-    public final static int PLATFORM_HEIGHT = 24;
+    public final static int PLATFORM_WIDTH = 64;                                                                        //size of platform width
+    public final static int PLATFORM_HEIGHT = 24;                                                                       //size of platform height
 
 
     //Platform constructor

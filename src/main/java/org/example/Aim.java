@@ -9,7 +9,7 @@ public class Aim extends Turtle {
     public static final int AIM_WIDTH = 64;                                                                             //aim width
     public static final int AIM_HEIGHT = 32;                                                                            //aim height
     private int score = 100;                                                                                            //score for aim
-    private boolean breakable = true;                                                                                   //boolean to chose if ball can break aim
+    private boolean breakable = true;                                                                                   //boolean to check if ball can break aim
 
 
     //aims images
@@ -45,7 +45,7 @@ public class Aim extends Turtle {
     }
 
 
-    //getter of breakable property
+    //getter of breakable
     public boolean isBreakable() {
         return breakable;
     }

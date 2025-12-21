@@ -12,13 +12,13 @@ import java.io.PrintWriter;
 public class PlotPane extends DefaultPane {
 
 
-    Turtle plot;                                                                                                        //object to show text
+    Turtle plot;                                                                                                        //making turtle to show text
     private boolean goToLevel;                                                                                          //boolean to go to level
 
 
     //plot moving
     public void movingText() {
-        this.plot = new Turtle();                                                                                       //making turtle to show plot
+        this.plot = new Turtle();                                                                                       //initialize turtle
         this.plot.setShape(new ImageShape(getClass().getResource("/plot.png")));                                  //setting image of plot
         this.add(this.plot);                                                                                            //adding turtle to PlotPane
         this.plot.setY(PANE_HEIGHT + PANE_HEIGHT / 2.0);                                                                //setting plot under window to move it upper
@@ -33,18 +33,18 @@ public class PlotPane extends DefaultPane {
 
     //go to level
     public void goToLevel() {
-        if (this.plot.getY() <= PANE_HEIGHT / 2.0) {
+        if (this.plot.getY() > PANE_HEIGHT / 2.0)
+            return;                                                                                                     //check if plot is full on screen
 
 
-            //writing level 1 to file with levels
-            try (PrintWriter pw = new PrintWriter("Levels.txt");) {
-                pw.flush();                                                                                             //deleting old data
-                pw.println(1);                                                                                          //setting first level
-            } catch (IOException e) {
-                throw new RuntimeException();
-            }
-            this.goToLevel = true;
+        //writing level 1 to file with levels
+        try (PrintWriter pw = new PrintWriter("Levels.txt");) {
+            pw.flush();                                                                                                 //deleting old data
+            pw.println(1);                                                                                              //setting first level
+        } catch (IOException e) {
+            throw new RuntimeException();
         }
+        this.goToLevel = true;
     }
 
 
@@ -54,43 +54,40 @@ public class PlotPane extends DefaultPane {
     }
 
 
-    //setter of goToLevel
-    public void setGoToLevel(boolean goToLevel) {
-        this.goToLevel = goToLevel;
+    //setting background
+    @Override
+    public void setBackground() {
+        Turtle painter = new Turtle();                                                                                  //making turtle
+        painter.setShape(new ImageShape(getClass().getResource("/arkanoid_with_dou_darker.png")));                //setting image of background
+        this.add(painter);                                                                                              //adding turtle to PlotPane
+        painter.stamp();                                                                                                //drawing background
+        this.remove(painter);                                                                                           //removing turtle
     }
 
 
-    //skipping plot animation
+    //skip plot animation
     @Override
-    protected void onKeyPressed(KeyEvent e) {
-        if (e.getKeyCode() == KeyEvent.VK_SPACE) {
+    protected void onMouseClicked(int x, int y, MouseEvent detail) {
+        if (detail.getButton() == MouseEvent.BUTTON1) {
             plot.setY(PANE_HEIGHT / 2.0);
         }
     }
 
 
-    //go to level
-    @Override
-    protected void onMouseClicked(int x, int y, MouseEvent detail) {
-        if (detail.getButton() == MouseEvent.BUTTON1) {
-            this.goToLevel();
-        }
-    }
-
-
-    //go to level (for better experience)
+    //skip plot animation (for better experience)
     @Override
     protected void onMouseDragged(int x, int y, MouseEvent detail) {
         if (detail.getButton() == MouseEvent.BUTTON1) {
-            this.goToLevel();
+            plot.setY(PANE_HEIGHT / 2.0);
         }
     }
 
 
+    //going to level
     @Override
-    public void setBackground() {
-        Turtle painter = new Turtle();                                                                                  //initialize painter
-        painter.setShape(new ImageShape(getClass().getResource("/arkanoid_with_dou_darker.png")));                //setting image of background
-        this.add(painter);                                                                                              //adding turtle to DefaultPane
+    protected void onKeyPressed(KeyEvent e) {
+        if (e.getKeyCode() == KeyEvent.VK_SPACE) {                                                                      //if we pressed spase moving to first level
+            this.goToLevel();
+        }
     }
 }

@@ -9,23 +9,17 @@ public class Level_2 extends GamePane {
     //drawing heart
     @Override
     public void addingAims() {
+        double centerX = PANE_WIDTH / 2.0;                                                                              //center of x coordinate for adding aims
+        double centerY = PANE_HEIGHT / 1.5;                                                                             //center of y coordinate for adding aims
 
 
-        //center of x and y coordinates for adding aims
-        double centerX = PANE_WIDTH / 2.0;
-        double centerY = PANE_HEIGHT / 1.5;
+        int[] rows = {1, 2, 3, 4, 5, 6, 7, 8, 8, 8};                                                                    //rows for adding aims to draw heart
 
 
-        //rows for adding aims to draw heart
-        int[] rows = {1, 2, 3, 4, 5, 6, 7, 8, 8, 8};
+        int height = rows.length;                                                                                       //height for upper things of heart
 
 
-        //height for upper things of heart
-        int height = rows.length;
-
-
-        //drawing rows before upper things of heart
-        for (int row = 0; row < rows.length; row++) {
+        for (int row = 0; row < rows.length; row++) {                                                                   //drawing rows before upper things of heart
 
 
             int countOfAimInRow = rows[row];                                                                            //count of aim in a single row
@@ -33,7 +27,7 @@ public class Level_2 extends GamePane {
 
 
             for (int i = 0; i < countOfAimInRow; i++) {                                                                 //drawing row
-                this.createAim(startX + i * AIM_WIDTH, centerY - row * AIM_HEIGHT, 1, true);       //creating breakable aims on x and y coordinates with color red
+                this.createAim(startX + i * AIM_WIDTH, centerY - row * AIM_HEIGHT, 1, true);      //creating breakable aims on x and y coordinates with color red
             }
         }
 
