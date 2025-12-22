@@ -6,17 +6,17 @@ import sk.upjs.jpaz2.Turtle;
 public class Aim extends Turtle {
 
 
-    public static final int AIM_WIDTH = 64;                                                                             //aim width
-    public static final int AIM_HEIGHT = 32;                                                                            //aim height
-    private boolean isBreakable = true;                                                                                 //boolean to check if ball can break aim
-
-
     //aims images
     private static final ImageShape YELLOW_SHAPE = new ImageShape(Aim.class.getResource("/yellow_aim.png"));
     private static final ImageShape RED_SHAPE = new ImageShape(Aim.class.getResource("/red_aim.png"));
     private static final ImageShape GREEN_SHAPE = new ImageShape(Aim.class.getResource("/green_aim.png"));
     private static final ImageShape BLUE_SHAPE = new ImageShape(Aim.class.getResource("/blue_aim.png"));
     private static final ImageShape UNBREAKABLE_SHAPE = new ImageShape(Aim.class.getResource("/unbreakable_aim.png"));
+
+
+    public static final int AIM_WIDTH = UNBREAKABLE_SHAPE.getWidth();                                                   //aim width
+    public static final int AIM_HEIGHT = UNBREAKABLE_SHAPE.getHeight();                                                 //aim height
+    private boolean isBreakable = true;                                                                                 //boolean to check if ball can break aim
 
 
     //Aim constructor

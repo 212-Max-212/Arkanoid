@@ -24,9 +24,9 @@ public class GamePane extends DefaultPane {
     private static final ImageShape HINT_SHAPE = new ImageTurtleShape(GamePane.class.getResource("/hint.png"));   //image of hint
     private static final ImageShape LOSE_SHAPE = new ImageShape(GamePane.class.getResource("/lose_text.png"));    //image of lose text
     private static final ImageShape WIN_SHAPE = new ImageShape(GamePane.class.getResource("/win_text.png"));      //image of win text
-    private static final int TICK_PERIOD_MS = 4;                                                                        //tick period
-    private static final int LIFE_SPRITE_SIZE = 9;                                                                      //size of life
-    private static final int PADDLE_LEVEL_HEIGHT = 10;                                                                  //height of paddle from bottom
+    private static final int TICK_PERIOD_MS = 8;                                                                        //tick period
+    private static final int LIFE_SPRITE_SIZE = LIFE_SHAPE.getWidth();                                                  //size of life
+    private static final int PADDLE_LEVEL_HEIGHT = LIFE_SPRITE_SIZE + 1;                                                //height of paddle from bottom
     private boolean restartLevel;                                                                                       //boolean for checking if we need to restart level
     private boolean levelCompleted;                                                                                     //boolean for checking if we completed level
     private boolean ballReleased;                                                                                       //boolean for checking if ball is released
@@ -36,6 +36,7 @@ public class GamePane extends DefaultPane {
     private final List<Aim> aims;                                                                                       //List of aims
     private Paddle paddle;                                                                                              //making paddle
     private Ball ball;                                                                                                  //making ball
+    private Boss boss;
 
 
     //GamePane constructor
@@ -43,6 +44,7 @@ public class GamePane extends DefaultPane {
         super();
         aims = new ArrayList<>();                                                                                       //initialize aims
         this.drawLives();                                                                                               //drawing lives
+        this.addBoss();                                                                                                 //adding boss
         this.addPaddle();                                                                                               //adding paddle
         this.addBall();                                                                                                 //adding ball
         this.addAims();                                                                                                 //adding and drawing aims
@@ -71,6 +73,11 @@ public class GamePane extends DefaultPane {
         painter.setY(PANE_HEIGHT / 1.25);                                                                               //setting hint height
         painter.stamp();                                                                                                //drawing hint
         this.remove(painter);                                                                                           //removing turtle
+    }
+
+
+    //adding boss (in GamePane for correct layers in Level_5)
+    public void addBoss() {
     }
 
 
@@ -115,7 +122,12 @@ public class GamePane extends DefaultPane {
 
 
     //removing all aims from Pane
-    public void removeAllAims() {
+    public void removeAll() {
+        if (this.boss != null) {
+            this.remove(this.boss);
+        }                                                                                                               //if there is boss remove him
+
+
         for (Aim aim : aims) {
             this.remove(aim);
         }
@@ -172,8 +184,11 @@ public class GamePane extends DefaultPane {
 
     //winning mechanic
     public void checkWin() {
-        if (aimCount != 0)
+        if (aimCount != 0) {
             return;                                                                                                     //check if there are aims
+        }
+
+
         endOfLevel(WIN_SHAPE);                                                                                          //showing win image
 
 
@@ -201,7 +216,7 @@ public class GamePane extends DefaultPane {
             //reading level number
             if (sc.hasNextInt()) {                                                                                      //if int input
                 levelNumber = sc.nextInt();
-                if (levelNumber < 0 || levelNumber > 4) {                                                               //if wrong int input
+                if (levelNumber < 0 || levelNumber > 5) {                                                               //if wrong int input
                     levelNumber = -2;
                 }
             } else {                                                                                                    //if wrong input
@@ -224,7 +239,7 @@ public class GamePane extends DefaultPane {
     public void endOfLevel(ImageShape image) {
         this.remove(this.ball);                                                                                         //removing ball
         this.remove(this.paddle);                                                                                       //removing paddle
-        this.removeAllAims();                                                                                           //removing all aims to see full image
+        this.removeAll();                                                                                               //removing all to see full image
         this.drawHint();
 
 
@@ -246,6 +261,18 @@ public class GamePane extends DefaultPane {
     //getter of levelCompleted
     public boolean isLevelCompleted() {
         return levelCompleted;
+    }
+
+
+    //setter of aimCount
+    public void setAimCount(int aimCount) {
+        this.aimCount = aimCount;
+    }
+
+
+    //setter of boss
+    public void setBoss(Boss boss) {
+        this.boss = boss;
     }
 
 
@@ -292,7 +319,7 @@ public class GamePane extends DefaultPane {
         //debugging tools
         else if (detail.getButton() == MouseEvent.BUTTON3 && detail.isAltDown()) {
             if (aimCount == 0) return;
-            this.removeAllAims();
+            this.removeAll();
             this.aimCount = 0;
             this.checkWin();
             return;
@@ -321,24 +348,18 @@ public class GamePane extends DefaultPane {
     }
 
 
-    //don`t set backgrounds
-    @Override
-    protected ImageShape setBackgroundShape() {
-        return null;
-    }
-
-
     //game loop
     @Override
     protected void onTick() {
-        if (!this.ballReleased || this.countOfLives == 0 || aimCount == 0) {
+        if (!this.ballReleased || this.countOfLives == 0 || aimCount == 0) {                                            //checking if ball is released has lives and if there are aims
             return;
-        }                                                                                                               //checking if ball is released has lives and if there are aims
+        }
 
 
         this.ball.move();
         this.ball.wallBounce();
         this.ball.paddleBounce(this.paddle);
+        this.ball.bossBounce(this.boss);
         this.checkFall();
         this.AimCollision();
     }

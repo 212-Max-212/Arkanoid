@@ -7,7 +7,6 @@ import sk.upjs.jpaz2.Turtle;
 abstract class DefaultPane extends Pane {
 
 
-    private static final ImageShape BACKGROUND = new ImageShape(DefaultPane.class.getResource("/background.png"));//background image
     protected static final int PANE_WIDTH = 640;                                                                        //pane width
     protected static final int PANE_HEIGHT = 672;                                                                       //pane height
     protected static final int WALL_SIZE = 22;                                                                          //size of wall_Block
@@ -36,6 +35,6 @@ abstract class DefaultPane extends Pane {
 
     //changing background
     protected ImageShape setBackgroundShape() {
-        return BACKGROUND;
+        return null;
     }
 }

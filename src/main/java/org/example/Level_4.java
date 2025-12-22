@@ -7,9 +7,9 @@ import static org.example.Aim.AIM_WIDTH;
 
 public class Level_4 extends GamePane {
 
-    //TODO
+
     //background
-    private static final ImageShape BACKGROUND = new ImageShape(Level_4.class.getResource("/level_3.png"));       //background for Level_3
+    private static final ImageShape BACKGROUND = new ImageShape(Level_4.class.getResource("/level_4.png"));       //background for Level_4
 
 
     //drawing row

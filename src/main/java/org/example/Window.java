@@ -60,7 +60,7 @@ public class Window extends JPAZWindow {
         try (Scanner sc = new Scanner(new File("Levels.txt"))) {
             if (sc.hasNextInt()) {                                                                                      //if int input
                 levelNumber = sc.nextInt();
-                if (levelNumber < 0 || levelNumber > 4) {                                                               //if wrong number input
+                if (levelNumber < 0 || levelNumber > 5) {                                                               //if wrong number input
                     levelNumber = -1;
                 }
             } else {                                                                                                    //if wrong input
@@ -103,6 +103,8 @@ public class Window extends JPAZWindow {
                 return new Level_3();
             case 4:
                 return new Level_4();
+            case 5:
+                return new Level_5();
             default:
 
 
@@ -129,7 +131,7 @@ public class Window extends JPAZWindow {
                             ((GamePane) this.getPane()).isRestartLevel()))) {
                 changeLevel();                                                                                          //changing level
             }
-            JPAZUtilities.delay(50);
+            JPAZUtilities.delay(200);
         }
     }
 }

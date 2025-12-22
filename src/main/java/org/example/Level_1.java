@@ -15,7 +15,7 @@ public class Level_1 extends GamePane {
     //drawing lines
     @Override
     public void addAims() {
-        int aims = (PANE_WIDTH - 2 * WALL_SIZE - AIM_WIDTH) / AIM_WIDTH;                                          //count of aims in row
+        int aims = (PANE_WIDTH - 2 * WALL_SIZE - AIM_WIDTH) / AIM_WIDTH;                                                //count of aims in row
 
 
         for (int aim = 0; aim < aims; aim++) {                                                                          //drawing aims on not even rows
