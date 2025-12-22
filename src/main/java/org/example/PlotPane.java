@@ -12,9 +12,9 @@ import java.io.PrintWriter;
 public class PlotPane extends DefaultPane {
 
 
-    private static final ImageShape BACKGROUND = new ImageShape(PlotPane.class.getResource("/arkanoid_with_dou_darker.png"));
-    private static final ImageShape PLOT = new ImageShape(PlotPane.class.getResource("/plot.png"));               //image of plot
-    private static final ImageShape HINT = new ImageShape(PlotPane.class.getResource("/skip_hint.png"));          //image of hint
+    private static final ImageShape BACKGROUND = new ImageShape(PlotPane.class.getResource("/arkanoid.png"));     //image of background
+    private static final ImageShape PLOT_SHAPE = new ImageShape(PlotPane.class.getResource("/plot.png"));         //image of plot
+    private static final ImageShape SKIP_HINT = new ImageShape(PlotPane.class.getResource("/skip_hint.png"));     //image of skip hint
     private boolean goToLevel;                                                                                          //boolean to go to level
     private static final int FIRST_LEVEL = 1;                                                                           //index of first level
     Turtle plot;                                                                                                        //making turtle to show text
@@ -24,20 +24,22 @@ public class PlotPane extends DefaultPane {
     public void addHint() {
         int hintHeight = 16;
         int hintWidth = 66;
-        Turtle painter = new Turtle();                                                                                  //making turtle
-        painter.setShape(HINT);                                                                                         //setting image of skip hint
-        this.add(painter);                                                                                              //adding turtle to PlotPane
+
+
+        Turtle painter = new Turtle();
+        painter.setShape(SKIP_HINT);
+        this.add(painter);
         painter.setPosition(PANE_WIDTH - hintWidth, PANE_HEIGHT - hintHeight);                                    //setting position of hint
         painter.stamp();                                                                                                //drawing hint
-        this.remove(painter);                                                                                           //removing turtle
+        this.remove(painter);
     }
 
 
     //plot moving
     public void movingText() {
-        this.plot = new Turtle();                                                                                       //initialize turtle
-        this.plot.setShape(PLOT);                                                                                       //setting image of plot
-        this.add(this.plot);                                                                                            //adding turtle to PlotPane
+        this.plot = new Turtle();
+        this.plot.setShape(PLOT_SHAPE);
+        this.add(this.plot);
         this.plot.setY(PANE_HEIGHT + PANE_HEIGHT / 2.0);                                                                //setting plot under window to move it upper
 
 
@@ -46,10 +48,10 @@ public class PlotPane extends DefaultPane {
             this.plot.setY(plot.getY() - 1);
         }
         this.plot.stamp();                                                                                              //drawing plot image
-        this.remove(this.plot);                                                                                         //removing turtle
+        this.remove(this.plot);
 
 
-        this.addHint();                                                                                                 //add hint to move to level
+        this.addHint();
     }
 
 
@@ -76,9 +78,9 @@ public class PlotPane extends DefaultPane {
     }
 
 
-    //set background
+    //setting background
     @Override
-    protected ImageShape getBackgroundShape() {
+    protected ImageShape setBackgroundShape() {
         return BACKGROUND;
     }
 

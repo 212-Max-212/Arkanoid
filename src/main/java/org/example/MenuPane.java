@@ -22,36 +22,36 @@ public class MenuPane extends DefaultPane {
     //MenuPane constructor
     public MenuPane() {
         super();
-        this.drawLogo();                                                                                                //drawing logo
-        this.drawButtons();                                                                                             //drawing play and quit buttons
-        this.drawHint();                                                                                                //drawing control hint
+        this.drawLogo();
+        this.drawButtons();
+        this.drawHint();
     }
 
 
     //drawing logo
     public void drawLogo() {
-        int logoY = 164;                                                                                                //y coordinate for height position of logo
+        int logoHeight = 164;
 
 
-        Turtle painter = new Turtle();                                                                                  //making turtle
-        painter.setShape(LOGO);                                                                                         //setting image of logo
-        this.add(painter);                                                                                              //adding turtle to MenuPane
-        painter.setPosition(PANE_WIDTH / 2.0, logoY);                                                                //setting position for logo
-        painter.stamp();                                                                                                //drawing logo
-        this.remove(painter);                                                                                           //removing turtle
+        Turtle painter = new Turtle();
+        painter.setShape(LOGO);
+        this.add(painter);
+        painter.setPosition(PANE_WIDTH / 2.0, logoHeight);
+        painter.stamp();
+        this.remove(painter);
     }
 
 
     //mechanic for drawing buttons
     public void drawButtons() {
-        Turtle painter = new Turtle();                                                                                  //making turtle
-        this.add(painter);                                                                                              //adding turtle to MenuPane
+        Turtle painter = new Turtle();
+        this.add(painter);
 
 
         //drawing play button
-        painter.setShape(PLAY_BUTTON);                                                                                  //image for button
-        painter.setPosition(PANE_WIDTH / 2.0, BUTTON_PLAY_Y);                                                        //setting position for logo
-        painter.stamp();                                                                                                //drawing button
+        painter.setShape(PLAY_BUTTON);
+        painter.setPosition(PANE_WIDTH / 2.0, BUTTON_PLAY_Y);
+        painter.stamp();
 
 
         //drawing quit button
@@ -60,19 +60,21 @@ public class MenuPane extends DefaultPane {
         painter.stamp();
 
 
-        this.remove(painter);                                                                                           //removing turtle
+        this.remove(painter);
     }
 
 
     //drawing control hint
     public void drawHint() {
         int hintHeight = 16;
-        Turtle painter = new Turtle();                                                                                  //making turtle
-        painter.setShape(HINT);                                                                                         //setting hint image
-        this.add(painter);                                                                                              //adding turtle to MenuPane
-        painter.setPosition(PANE_WIDTH / 2.0, PANE_HEIGHT - hintHeight);                                          //setting position for hint
-        painter.stamp();                                                                                                //drawing hint
-        this.remove(painter);                                                                                           //removing turtle
+
+
+        Turtle painter = new Turtle();
+        painter.setShape(HINT);
+        this.add(painter);
+        painter.setPosition(PANE_WIDTH / 2.0, PANE_HEIGHT - hintHeight);
+        painter.stamp();
+        this.remove(painter);
     }
 
 
@@ -105,7 +107,7 @@ public class MenuPane extends DefaultPane {
     @Override
     protected void onMouseClicked(int x, int y, MouseEvent mouseEvent) {
         if (mouseEvent.getButton() == MouseEvent.BUTTON1) {
-            this.checkPressedButton(x, y);                                                                              //check which button we pressed
+            this.checkPressedButton(x, y);
         }
     }
 
@@ -113,6 +115,6 @@ public class MenuPane extends DefaultPane {
     //pressing buttons play or quit (for better experience)
     @Override
     protected void onMouseDragged(int x, int y, MouseEvent detail) {
-        this.checkPressedButton(x, y);                                                                                  //check which button we pressed
+        this.checkPressedButton(x, y);
     }
 }

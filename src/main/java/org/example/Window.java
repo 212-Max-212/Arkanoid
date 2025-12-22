@@ -4,6 +4,8 @@ import sk.upjs.jpaz2.*;
 
 import java.io.File;
 import java.io.FileNotFoundException;
+import java.io.IOException;
+import java.io.PrintWriter;
 import java.util.Scanner;
 
 public class Window extends JPAZWindow {
@@ -13,16 +15,16 @@ public class Window extends JPAZWindow {
     static class Loading extends DefaultPane {
 
 
-        //loading image on background
+        //loading image as background
         @Override
-        protected ImageShape getBackgroundShape() {
-            return LOADING_IMAGE;
+        protected ImageShape setBackgroundShape() {
+            return LOADING_SHAPE;
         }
     }
 
 
-    private static final ImageShape LOADING_IMAGE = new ImageShape(Window.class.getResource("/loading.png"));     //image of loading
-    private static final ImageShape ICON = new ImageShape(Window.class.getResource("/icon.png"));                 //image of icon
+    private static final ImageShape LOADING_SHAPE = new ImageShape(Window.class.getResource("/loading.png"));     //image of loading
+    private static final ImageShape ICON_SHAPE = new ImageShape(Window.class.getResource("/icon.png"));           //image of icon
     private static final int WINDOW_WIDTH = 640;                                                                        //window width
     private static final int WINDOW_HEIGHT = 672;                                                                       //window height
     private int levelNumber;                                                                                            //number of level
@@ -30,26 +32,39 @@ public class Window extends JPAZWindow {
 
     //Window constructor
     public Window(MenuPane menu) {
-        this.setSize(WINDOW_WIDTH, WINDOW_HEIGHT);                                                                      //setting size of window
-        this.center();                                                                                                  //centring level
-        this.bindTo(menu);                                                                                              //setting menu
-        this.setResizable(false);                                                                                       //setting window unresizable
-        this.setIconImage(ICON);                                                                                        //setting icon of window
-        this.setTitle("Menu");                                                                                          //setting title for menu
-        this.gameLoop();                                                                                                //gameLoop
+        this.setSize(WINDOW_WIDTH, WINDOW_HEIGHT);
+        this.center();
+        this.bindTo(menu);
+        this.setResizable(false);
+        this.setIconImage(ICON_SHAPE);
+        this.setTitle("Menu");
+        this.gameLoop();
     }
 
 
     //reading file to get level number
     public void getNextLevelNumber() {
+
+
+        //correcting possible file problems
+        File file = new File("Levels.txt");
+        if (!file.exists()) {
+            try (PrintWriter pw = new PrintWriter(file)) {
+                pw.println(-1);
+            } catch (FileNotFoundException e) {
+                throw new RuntimeException(e);
+            }
+        }
+
+
         try (Scanner sc = new Scanner(new File("Levels.txt"))) {
             if (sc.hasNextInt()) {                                                                                      //if int input
                 levelNumber = sc.nextInt();
                 if (levelNumber < 0 || levelNumber > 4) {                                                               //if wrong number input
-                    levelNumber = 0;
+                    levelNumber = -1;
                 }
             } else {                                                                                                    //if wrong input
-                levelNumber = 0;
+                levelNumber = -1;
             }
         } catch (FileNotFoundException e) {
             throw new RuntimeException();
@@ -67,6 +82,8 @@ public class Window extends JPAZWindow {
         if (level instanceof PlotPane) {
             this.setTitle("Plot");                                                                                      //setting title for plot
             ((PlotPane) level).movingText();
+        } else if (level instanceof MenuPane) {                                                                         //setting title for menu
+            this.setTitle("Menu");
         } else {
             this.setTitle("Level " + levelNumber);                                                                      //setting title for level
         }
@@ -87,6 +104,17 @@ public class Window extends JPAZWindow {
             case 4:
                 return new Level_4();
             default:
+
+
+                //for possible problems with file
+                try (PrintWriter pw = new PrintWriter("Levels.txt")) {
+                    pw.flush();
+                    pw.println(0);
+                } catch (FileNotFoundException e) {
+                    e.printStackTrace();
+                }
+
+
                 return new MenuPane();
         }
     }
@@ -94,7 +122,7 @@ public class Window extends JPAZWindow {
 
     //gameLoop
     public void gameLoop() {
-        while (levelNumber >= 0) {
+        while (true) {
             if ((this.getPane() instanceof MenuPane && (((MenuPane) this.getPane()).isPlayPressed())) ||                //check for menu
                     (this.getPane() instanceof PlotPane && ((PlotPane) this.getPane()).isGoToLevel()) ||                //check for plot
                     (this.getPane() instanceof GamePane && (((GamePane) this.getPane()).isLevelCompleted() ||           //check for levels

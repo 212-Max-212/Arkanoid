@@ -1,9 +1,15 @@
 package org.example;
 
+import sk.upjs.jpaz2.ImageShape;
+
 import static org.example.Aim.AIM_HEIGHT;
 import static org.example.Aim.AIM_WIDTH;
 
 public class Level_2 extends GamePane {
+
+
+    //background
+    private static final ImageShape BACKGROUND = new ImageShape(Level_2.class.getResource("/level_2.png"));       //background for Level_2
 
 
     //drawing heart
@@ -44,5 +50,12 @@ public class Level_2 extends GamePane {
             this.createAim(centerX - (1.5 + i) * AIM_WIDTH, centerY - height * AIM_HEIGHT, 1, true);
             this.createAim(centerX + (1.5 + i) * AIM_WIDTH, centerY - height * AIM_HEIGHT, 1, true);
         }
+    }
+
+
+    //setting background
+    @Override
+    protected ImageShape setBackgroundShape() {
+        return BACKGROUND;
     }
 }

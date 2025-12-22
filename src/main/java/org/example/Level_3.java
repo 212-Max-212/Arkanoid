@@ -1,9 +1,15 @@
 package org.example;
 
+import sk.upjs.jpaz2.ImageShape;
+
 import static org.example.Aim.AIM_HEIGHT;
 import static org.example.Aim.AIM_WIDTH;
 
 public class Level_3 extends GamePane {
+
+
+    //background
+    private static final ImageShape BACKGROUND = new ImageShape(Level_3.class.getResource("/level_3.png"));       //background for Level_3
 
 
     //drawing row
@@ -12,7 +18,7 @@ public class Level_3 extends GamePane {
 
 
         for (int i = 0; i < pattern.length(); i++) {
-            double x = AIM_WIDTH * (startPosition + i) - WALL_BLOCK_SIZE;                                               //x coordinate to draw aim
+            double x = AIM_WIDTH * (startPosition + i) - WALL_SIZE;                                                     //x coordinate to draw aim
             char type = pattern.charAt(i);                                                                              //types of aims
 
 
@@ -67,5 +73,12 @@ public class Level_3 extends GamePane {
         rowHeight++;
 
         drawRow(4, baseY - rowHeight * AIM_HEIGHT, "0000");
+    }
+
+
+    //setting background
+    @Override
+    protected ImageShape setBackgroundShape() {
+        return BACKGROUND;
     }
 }

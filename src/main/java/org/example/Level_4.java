@@ -1,9 +1,15 @@
 package org.example;
 
+import sk.upjs.jpaz2.ImageShape;
+
 import static org.example.Aim.AIM_HEIGHT;
 import static org.example.Aim.AIM_WIDTH;
 
 public class Level_4 extends GamePane {
+
+    //TODO
+    //background
+    private static final ImageShape BACKGROUND = new ImageShape(Level_4.class.getResource("/level_3.png"));       //background for Level_3
 
 
     //drawing row
@@ -16,7 +22,7 @@ public class Level_4 extends GamePane {
             boolean isEdge = (i == 0 || i == blocksCount - 1);                                                          //check for edge aims
 
 
-            if (hasUnbreakableEdges && isEdge) {                                                                           //making unbreakable aims on edge
+            if (hasUnbreakableEdges && isEdge) {                                                                        //making unbreakable aims on edge
                 this.createAim(startX + i * AIM_WIDTH, baseY, -1, false);
             } else {                                                                                                    //making other aims
                 this.createAim(startX + i * AIM_WIDTH, baseY, yrgb, true);
@@ -41,5 +47,12 @@ public class Level_4 extends GamePane {
         drawRow(centerX, centerY, 5, 3, 1, false);
         drawRow(centerX, centerY, 6, 2, 0, false);
         this.createAim(centerX, centerY - 7 * AIM_HEIGHT, -1, false);
+    }
+
+
+    //setting background
+    @Override
+    protected ImageShape setBackgroundShape() {
+        return BACKGROUND;
     }
 }
