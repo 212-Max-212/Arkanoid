@@ -9,7 +9,6 @@ public class Aim extends Turtle {
     public static final int AIM_WIDTH = 64;                                                                             //aim width
     public static final int AIM_HEIGHT = 32;                                                                            //aim height
     private boolean isBreakable = true;                                                                                 //boolean to check if ball can break aim
-    private int score = 100;                                                                                            //score for aim
 
 
     //aims images
@@ -24,7 +23,6 @@ public class Aim extends Turtle {
     public Aim(boolean breakable, int yrgb) {
         if (!breakable) {                                                                                               //making unbreakable aim
             this.setShape(UNBREAKABLE_SHAPE);                                                                           //setting aim image
-            this.score = 0;                                                                                             //setting 0 points for unbreakable aim
             this.isBreakable = false;                                                                                   //making it unbreakable
         } else {                                                                                                        //making breakable aim
             switch (yrgb % 4) {                                                                                         //choosing color of aim
@@ -48,11 +46,5 @@ public class Aim extends Turtle {
     //getter of breakable
     public boolean isBreakable() {
         return isBreakable;
-    }
-
-
-    //getter of score for aim
-    public int getScore() {
-        return score;
     }
 }

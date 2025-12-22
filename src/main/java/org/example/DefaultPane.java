@@ -10,28 +10,32 @@ abstract class DefaultPane extends Pane {
     private static final ImageShape BACKGROUND = new ImageShape(DefaultPane.class.getResource("/background.png"));//background image
     protected static final int PANE_WIDTH = 640;                                                                        //pane width
     protected static final int PANE_HEIGHT = 672;                                                                       //pane height
-    protected static final int WALL_BLOCK_SIZE = 32;                                                                    //size of wall_Block
+    protected static final int WALL_SIZE = 22;                                                                          //size of wall_Block
 
 
     //DefaultPane constructor
     public DefaultPane() {
         this.resize(PANE_WIDTH, PANE_HEIGHT);                                                                           //changing size of pane
-        this.setBackground();                                                                                           //setting background
+        this.drawBackground();                                                                                           //setting background
     }
 
 
-    //setting background
-    public void setBackground() {
-        Turtle painter = new Turtle();                                                                                  //making turtle
-        painter.setShape(getBackgroundShape());                                                                         //setting image of background
-        this.add(painter);                                                                                              //adding turtle to DefaultPane
+    //drawing background
+    public void drawBackground() {
+        if (setBackgroundShape() == null)
+            return;
+
+
+        Turtle painter = new Turtle();
+        painter.setShape(setBackgroundShape());
+        this.add(painter);
         painter.stamp();                                                                                                //drawing background
-        this.remove(painter);                                                                                           //removing turtle
+        this.remove(painter);
     }
 
 
-    //for changing background
-    protected ImageShape getBackgroundShape() {
+    //changing background
+    protected ImageShape setBackgroundShape() {
         return BACKGROUND;
     }
 }

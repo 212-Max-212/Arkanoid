@@ -6,8 +6,7 @@ import sk.upjs.jpaz2.Turtle;
 import static org.example.Aim.AIM_HEIGHT;
 import static org.example.Aim.AIM_WIDTH;
 import static org.example.DefaultPane.*;
-import static org.example.Platform.PLATFORM_HEIGHT;
-import static org.example.Platform.PLATFORM_WIDTH;
+import static org.example.Paddle.*;
 
 public class Ball extends Turtle {
 
@@ -26,7 +25,7 @@ public class Ball extends Turtle {
 
 
     //moving ball
-    public void update() {
+    public void move() {
         this.setPosition(this.getX() + this.velocityX, this.getY() + this.velocityY);                             //setting new position
     }
 
@@ -74,40 +73,40 @@ public class Ball extends Turtle {
 
     //collisions with walls
     public void wallBounce() {
-        if (this.getX() + BALL_RADIUS >= PANE_WIDTH - WALL_BLOCK_SIZE) {                                                //collision with right wall
+        if (this.getX() + BALL_RADIUS >= PANE_WIDTH - WALL_SIZE) {                                                      //collision with right wall
             this.velocityX = -Math.abs(this.velocityX);                                                                 ////bounce ball
-        } else if (this.getX() - BALL_RADIUS <= WALL_BLOCK_SIZE) {                                                      //collision with left wall
+        } else if (this.getX() - BALL_RADIUS <= WALL_SIZE) {                                                            //collision with left wall
             this.velocityX = Math.abs(this.velocityX);                                                                  ////bounce ball
-        } else if (this.getY() - BALL_RADIUS <= WALL_BLOCK_SIZE) {                                                      //collision with top wall
+        } else if (this.getY() - BALL_RADIUS <= WALL_SIZE) {                                                            //collision with top wall
             this.velocityY = Math.abs(this.velocityY);                                                                  ////bounce ball
         }
     }
 
 
-    //bounce from platform
-    public void platformBounce(Platform platform) {
+    //bounce from paddle
+    public void paddleBounce(Paddle paddle) {
         if (velocityY <= 0)
             return;                                                                                                     //if ball moving upper we don`t need to check collision
 
 
-        double platformTop = platform.getY() - PLATFORM_HEIGHT / 2.0;                                                   //platform top coordinate
+        double paddleTop = paddle.getY() - PADDLE_HEIGHT / 2.0;                                                         //paddle top coordinate
 
 
-        if (this.getY() + BALL_RADIUS < platformTop ||
-                this.getY() - BALL_RADIUS > platform.getY())
-            return;                                                                                                     //if ball don`t touch platform we don`t need to check collision
+        if (this.getY() + BALL_RADIUS < paddleTop ||
+                this.getY() - BALL_RADIUS > paddle.getY())
+            return;                                                                                                     //if ball don`t touch paddle we don`t need to check collision
 
 
-        double platformX = platform.getX();                                                                             //platform x coordinate
+        double paddleX = paddle.getX();                                                                                 //paddle x coordinate
 
 
-        //variables for platform positions
-        double platformLeft = platformX - (PLATFORM_WIDTH / 2.0);
-        double platformRight = platformX + (PLATFORM_WIDTH / 2.0);
+        //variables for paddle positions
+        double paddleLeft = paddleX - (PADDLE_WIDTH / 2.0);
+        double paddleRight = paddleX + (PADDLE_WIDTH / 2.0);
 
 
-        if (this.getY() + BALL_RADIUS >= platformTop && this.getX() >= platformLeft && this.getX() <= platformRight) {  //check collision and bouncing
-            double hitPosition = (this.getX() - platformX) / (PLATFORM_WIDTH / 2.0);                                    //position of hit(left,middle,right)
+        if (this.getY() + BALL_RADIUS >= paddleTop && this.getX() >= paddleLeft && this.getX() <= paddleRight) {        //check collision and bouncing
+            double hitPosition = (this.getX() - paddleX) / (PADDLE_WIDTH / 2.0);                                        //position of hit(left,middle,right)
             velocityX = hitPosition * VELOCITY;                                                                         //hit position in interval (-1,1) and velocity can be from -5 till 5
             velocityY = -Math.abs(velocityY);                                                                           //ball will go up in every case (and game will have same dynamic)
         }
