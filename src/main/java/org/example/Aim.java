@@ -22,13 +22,13 @@ public class Aim extends Turtle {
     //Aim constructor
     public Aim(boolean breakable, int yrgb) {
         if (!breakable) {                                                                                               //making unbreakable aim
-            this.setShape(UNBREAKABLE_SHAPE);                                                                           //setting aim image
-            this.isBreakable = false;                                                                                   //making it unbreakable
+            this.setShape(UNBREAKABLE_SHAPE);
+            this.isBreakable = false;
         } else {                                                                                                        //making breakable aim
             switch (yrgb % 4) {                                                                                         //choosing color of aim
                 case 0:
-                    this.setShape(YELLOW_SHAPE);                                                                        //setting aim image
-                    break;                                                                                              //ending method
+                    this.setShape(YELLOW_SHAPE);
+                    break;
                 case 1:
                     this.setShape(RED_SHAPE);
                     break;

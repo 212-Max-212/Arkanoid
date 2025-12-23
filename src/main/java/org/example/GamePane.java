@@ -25,8 +25,8 @@ public class GamePane extends DefaultPane {
     private static final ImageShape LOSE_SHAPE = new ImageShape(GamePane.class.getResource("/lose_text.png"));    //image of lose text
     private static final ImageShape WIN_SHAPE = new ImageShape(GamePane.class.getResource("/win_text.png"));      //image of win text
     private static final int TICK_PERIOD_MS = 8;                                                                        //tick period
-    private static final int LIFE_SPRITE_SIZE = LIFE_SHAPE.getWidth();                                                  //size of life
-    private static final int PADDLE_LEVEL_HEIGHT = LIFE_SPRITE_SIZE + 1;                                                //height of paddle from bottom
+    private static final int LIFE_WIDTH = LIFE_SHAPE.getWidth();                                                        //width of life
+    public static final int PADDLE_LEVEL_HEIGHT = LIFE_SHAPE.getHeight() + 1;                                           //height of paddle from bottom
     private boolean restartLevel;                                                                                       //boolean for checking if we need to restart level
     private boolean levelCompleted;                                                                                     //boolean for checking if we completed level
     private boolean ballReleased;                                                                                       //boolean for checking if ball is released
@@ -59,7 +59,7 @@ public class GamePane extends DefaultPane {
             this.lives[i] = new Turtle();                                                                               //initialize lives
             this.add(this.lives[i]);                                                                                    //adding lives to GamePane
             this.lives[i].setShape(LIFE_SHAPE);                                                                         //setting image for lives
-            this.lives[i].setPosition(WALL_SIZE + (i + 1) * LIFE_SPRITE_SIZE,
+            this.lives[i].setPosition(WALL_SIZE + (i + 1) * LIFE_WIDTH,
                     PANE_HEIGHT - WALL_SIZE / 2.0);                                                                  //setting position for lives
         }
     }
@@ -85,7 +85,7 @@ public class GamePane extends DefaultPane {
     public void addPaddle() {
         this.paddle = new Paddle();
         this.add(this.paddle);                                                                                          //adding paddle to GamePane
-        this.paddle.setPosition(PANE_WIDTH / 2.0, PANE_HEIGHT - PADDLE_HEIGHT - PADDLE_LEVEL_HEIGHT);             //setting coordinates paddle to bottom
+        this.paddle.setPosition(PANE_WIDTH / 2.0, PANE_HEIGHT - PADDLE_HEIGHT / 2.0 - PADDLE_LEVEL_HEIGHT);       //setting coordinates paddle to bottom
     }
 
 
@@ -93,7 +93,8 @@ public class GamePane extends DefaultPane {
     public void addBall() {
         this.ball = new Ball();                                                                                         //initialize ball
         this.add(ball);                                                                                                 //adding ball
-        this.ball.setPosition(this.paddle.getX(), this.paddle.getY() - (PADDLE_HEIGHT / 2.0) - BALL_RADIUS);         //setting ball coordinate before releasing
+        this.ball.setPosition(this.paddle.getX(),
+                this.paddle.getY() - (PADDLE_HEIGHT / 2.0) - BALL_RADIUS + PADDLE_LEVEL_HEIGHT);                     //setting ball coordinate before releasing
     }
 
 
@@ -123,11 +124,6 @@ public class GamePane extends DefaultPane {
 
     //removing all aims from Pane
     public void removeAll() {
-        if (this.boss != null) {
-            this.remove(this.boss);
-        }                                                                                                               //if there is boss remove him
-
-
         for (Aim aim : aims) {
             this.remove(aim);
         }
@@ -166,7 +162,7 @@ public class GamePane extends DefaultPane {
         }                                                                                                               //check if ball felt
         this.ballReleased = false;                                                                                      //setting ball released false to set it chained with paddle
         this.ball.setPosition(this.paddle.getX(),
-                this.paddle.getY() - (PADDLE_HEIGHT / 2.0) - BALL_RADIUS);                                           //returning ball on paddle
+                this.paddle.getY() - (PADDLE_HEIGHT / 2.0) - BALL_RADIUS + PADDLE_LEVEL_HEIGHT);                     //returning ball on paddle
         this.ball.setVelocityX(0);                                                                                      //setting velocityX 0 to move it straight to top
         this.remove(this.lives[countOfLives - 1]);                                                                      //removing life
         this.countOfLives = this.countOfLives - 1;                                                                      //removing 1 life of ball
@@ -264,6 +260,12 @@ public class GamePane extends DefaultPane {
     }
 
 
+    //getter of aimCount
+    public int getAimCount() {
+        return aimCount;
+    }
+
+
     //setter of aimCount
     public void setAimCount(int aimCount) {
         this.aimCount = aimCount;
@@ -288,7 +290,8 @@ public class GamePane extends DefaultPane {
 
 
         if (!this.ballReleased) {                                                                                       //setting ball coordinate before releasing
-            this.ball.setPosition(this.paddle.getX(), this.paddle.getY() - (PADDLE_HEIGHT / 2.0) - BALL_RADIUS);
+            this.ball.setPosition(this.paddle.getX(),
+                    this.paddle.getY() - (PADDLE_HEIGHT / 2.0) - BALL_RADIUS + PADDLE_LEVEL_HEIGHT);
         }
     }
 
@@ -345,6 +348,13 @@ public class GamePane extends DefaultPane {
                 this.restartLevel = true;
             }
         }
+    }
+
+
+    //setting background
+    @Override
+    protected ImageShape setBackgroundShape() {
+        return null;
     }
 
 
