@@ -15,21 +15,18 @@ public class PlotPane extends DefaultPane {
     private static final ImageShape BACKGROUND = new ImageShape(PlotPane.class.getResource("/arkanoid.png"));     //image of background
     private static final ImageShape PLOT_SHAPE = new ImageShape(PlotPane.class.getResource("/plot.png"));         //image of plot
     private static final ImageShape SKIP_HINT = new ImageShape(PlotPane.class.getResource("/skip_hint.png"));     //image of skip hint
+    private static final int HINT_WIDTH = SKIP_HINT.getWidth();                                                         //hint width
+    private static final int HINT_HEIGHT = SKIP_HINT.getHeight();                                                       //hint height
     private boolean goToLevel;                                                                                          //boolean to go to level
-    private static final int FIRST_LEVEL = 1;                                                                           //index of first level
     Turtle plot;                                                                                                        //making turtle to show text
 
 
     //hint to move to level
     public void addHint() {
-        int hintHeight = 16;
-        int hintWidth = 66;
-
-
         Turtle painter = new Turtle();
         painter.setShape(SKIP_HINT);
         this.add(painter);
-        painter.setPosition(PANE_WIDTH - hintWidth, PANE_HEIGHT - hintHeight);                                    //setting position of hint
+        painter.setPosition(PANE_WIDTH - (HINT_WIDTH + HINT_HEIGHT) / 2.0, PANE_HEIGHT - HINT_HEIGHT);            //setting position of hint
         painter.stamp();                                                                                                //drawing hint
         this.remove(painter);
     }
@@ -64,7 +61,7 @@ public class PlotPane extends DefaultPane {
         //writing level 1 to file with levels
         try (PrintWriter pw = new PrintWriter("Levels.txt")) {
             pw.flush();                                                                                                 //deleting old data
-            pw.println(FIRST_LEVEL);                                                                                    //setting first level
+            pw.println(1);                                                                                              //setting first level
         } catch (IOException e) {
             throw new RuntimeException();
         }

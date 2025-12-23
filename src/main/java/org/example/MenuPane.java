@@ -12,10 +12,12 @@ public class MenuPane extends DefaultPane {
     private static final ImageShape PLAY_BUTTON = new ImageShape(MenuPane.class.getResource("/play_button.png")); //image of play button
     private static final ImageShape QUIT_BUTTON = new ImageShape(MenuPane.class.getResource("/quit_button.png")); //image of quit button
     private static final ImageShape HINT = new ImageShape(MenuPane.class.getResource("/mouse_hint.png"));         //image of hint
-    private static final int BUTTON_WIDTH = 80;                                                                         //button width
-    private static final int BUTTON_HEIGHT = 40;                                                                        //button height
-    private static final int BUTTON_PLAY_Y = 380;                                                                       //y coordinate for height position of button play
-    private static final int BUTTON_QUIT_Y = BUTTON_PLAY_Y + 4 * BUTTON_HEIGHT;                                         //y coordinate for height position of button quit
+    private static final int LOGO_HEIGHT = LOGO.getHeight();                                                            //logo height
+    private static final int BUTTON_WIDTH = PLAY_BUTTON.getWidth();                                                     //button width (play and quit buttons have same width)
+    private static final int BUTTON_HEIGHT = PLAY_BUTTON.getHeight();                                                   //button height (play and quit buttons have same height)
+    private static final int BUTTON_PLAY_Y = LOGO_HEIGHT / 2 + 300;                                                     //y coordinate for button play
+    private static final int BUTTON_QUIT_Y = BUTTON_PLAY_Y + 2 * BUTTON_HEIGHT;                                         //y coordinate for button quit
+    private static final int HINT_HEIGHT = HINT.getHeight();                                                            //hint height
     private boolean isPlayPressed = false;                                                                              //boolean for check if we pressed on play
 
 
@@ -30,13 +32,10 @@ public class MenuPane extends DefaultPane {
 
     //drawing logo
     public void drawLogo() {
-        int logoHeight = 164;
-
-
         Turtle painter = new Turtle();
         painter.setShape(LOGO);
         this.add(painter);
-        painter.setPosition(PANE_WIDTH / 2.0, logoHeight);
+        painter.setPosition(PANE_WIDTH / 2.0, LOGO_HEIGHT / 2.0 + 100);
         painter.stamp();
         this.remove(painter);
     }
@@ -66,13 +65,10 @@ public class MenuPane extends DefaultPane {
 
     //drawing control hint
     public void drawHint() {
-        int hintHeight = 16;
-
-
         Turtle painter = new Turtle();
         painter.setShape(HINT);
         this.add(painter);
-        painter.setPosition(PANE_WIDTH / 2.0, PANE_HEIGHT - hintHeight);
+        painter.setPosition(PANE_WIDTH / 2.0, PANE_HEIGHT - HINT_HEIGHT / 2.0);
         painter.stamp();
         this.remove(painter);
     }
@@ -86,10 +82,10 @@ public class MenuPane extends DefaultPane {
 
     //check if inside button
     private boolean isInsideButton(int x, int y, int centerY) {
-        return x >= PANE_WIDTH / 2.0 - BUTTON_WIDTH &&
-                x <= PANE_WIDTH / 2.0 + BUTTON_WIDTH &&
-                y >= centerY - BUTTON_HEIGHT &&
-                y <= centerY + BUTTON_HEIGHT;
+        return x >= (PANE_WIDTH - BUTTON_WIDTH) / 2.0 &&
+                x <= (PANE_WIDTH + BUTTON_WIDTH) / 2.0 &&
+                y >= centerY - BUTTON_HEIGHT / 2.0 &&
+                y <= centerY + BUTTON_HEIGHT / 2.0;
     }
 
 

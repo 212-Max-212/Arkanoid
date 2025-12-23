@@ -4,7 +4,6 @@ import sk.upjs.jpaz2.*;
 
 import java.io.File;
 import java.io.FileNotFoundException;
-import java.io.IOException;
 import java.io.PrintWriter;
 import java.util.Scanner;
 
@@ -25,8 +24,8 @@ public class Window extends JPAZWindow {
 
     private static final ImageShape LOADING_SHAPE = new ImageShape(Window.class.getResource("/loading.png"));     //image of loading
     private static final ImageShape ICON_SHAPE = new ImageShape(Window.class.getResource("/icon.png"));           //image of icon
-    private static final int WINDOW_WIDTH = 640;                                                                        //window width
-    private static final int WINDOW_HEIGHT = 672;                                                                       //window height
+    private static final int WINDOW_WIDTH = LOADING_SHAPE.getWidth();                                                   //window width
+    private static final int WINDOW_HEIGHT = LOADING_SHAPE.getHeight();                                                 //window height
     private int levelNumber;                                                                                            //number of level
 
 
@@ -79,6 +78,8 @@ public class Window extends JPAZWindow {
         DefaultPane level = this.makePane(levelNumber);                                                                 //setting level
         JPAZUtilities.delay(150);                                                                                  //delay to longer loading on screen
         this.bindTo(level);                                                                                             //setting Level
+
+
         if (level instanceof PlotPane) {
             this.setTitle("Plot");                                                                                      //setting title for plot
             ((PlotPane) level).movingText();
@@ -113,7 +114,7 @@ public class Window extends JPAZWindow {
                     pw.flush();
                     pw.println(0);
                 } catch (FileNotFoundException e) {
-                    e.printStackTrace();
+                    throw new RuntimeException(e);
                 }
 
 
@@ -131,7 +132,7 @@ public class Window extends JPAZWindow {
                             ((GamePane) this.getPane()).isRestartLevel()))) {
                 changeLevel();                                                                                          //changing level
             }
-            JPAZUtilities.delay(200);
+            JPAZUtilities.delay(200);                                                                              //delay to less often check
         }
     }
 }
