@@ -8,7 +8,6 @@ import static org.example.Aim.AIM_WIDTH;
 public class Level_3 extends GamePane {
 
 
-    //background
     private static final ImageShape BACKGROUND = new ImageShape(Level_3.class.getResource("/level_3.png"));       //background for Level_3
 
 
@@ -40,39 +39,21 @@ public class Level_3 extends GamePane {
     //drawing smile
     @Override
     public void addAims() {
-        double baseY = PANE_HEIGHT / 1.75;                                                                              //base of y coordinate for adding aims
+        double centerY = PANE_HEIGHT / 1.75;                                                                            //center of y coordinate for adding aims
         int rowHeight = 0;                                                                                              //height of rows
 
 
         //drawing rows
-        drawRow(4, baseY - rowHeight * AIM_HEIGHT, "0000");
-        rowHeight++;
-
-        drawRow(3, baseY - rowHeight * AIM_HEIGHT, "00XX00");
-        rowHeight++;
-
-        drawRow(2, baseY - rowHeight * AIM_HEIGHT, "00X11X00");
-        rowHeight++;
-
-        drawRow(2, baseY - rowHeight * AIM_HEIGHT, "0X1111X0");
-        rowHeight++;
-
-        drawRow(2, baseY - rowHeight * AIM_HEIGHT, "00000000");
-        rowHeight++;
-
-        drawRow(2, baseY - rowHeight * AIM_HEIGHT, "00000000");
-        rowHeight++;
-
-        drawRow(2, baseY - rowHeight * AIM_HEIGHT, "00X00X00");
-        rowHeight++;
-
-        drawRow(2, baseY - rowHeight * AIM_HEIGHT, "00X00X00");
-        rowHeight++;
-
-        drawRow(3, baseY - rowHeight * AIM_HEIGHT, "000000");
-        rowHeight++;
-
-        drawRow(4, baseY - rowHeight * AIM_HEIGHT, "0000");
+        drawRow(4, centerY - rowHeight++ * AIM_HEIGHT, "0000");
+        drawRow(3, centerY - rowHeight++ * AIM_HEIGHT, "00XX00");
+        drawRow(2, centerY - rowHeight++ * AIM_HEIGHT, "00X11X00");
+        drawRow(2, centerY - rowHeight++ * AIM_HEIGHT, "0X1111X0");
+        drawRow(2, centerY - rowHeight++ * AIM_HEIGHT, "00000000");
+        drawRow(2, centerY - rowHeight++ * AIM_HEIGHT, "00000000");
+        drawRow(2, centerY - rowHeight++ * AIM_HEIGHT, "00X00X00");
+        drawRow(2, centerY - rowHeight++ * AIM_HEIGHT, "00X00X00");
+        drawRow(3, centerY - rowHeight++ * AIM_HEIGHT, "000000");
+        drawRow(4, centerY - rowHeight * AIM_HEIGHT, "0000");
     }
 
 

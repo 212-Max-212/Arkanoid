@@ -8,7 +8,6 @@ import static org.example.Aim.AIM_WIDTH;
 public class Level_2 extends GamePane {
 
 
-    //background
     private static final ImageShape BACKGROUND = new ImageShape(Level_2.class.getResource("/level_2.png"));       //background for Level_2
 
 
@@ -22,12 +21,7 @@ public class Level_2 extends GamePane {
         int[] rows = {1, 2, 3, 4, 5, 6, 7, 8, 8, 8};                                                                    //rows for adding aims to draw heart
 
 
-        int height = rows.length;                                                                                       //height for upper things of heart
-
-
         for (int row = 0; row < rows.length; row++) {                                                                   //drawing rows before upper things of heart
-
-
             int countOfAimInRow = rows[row];                                                                            //count of aim in a single row
             double startX = centerX - (countOfAimInRow - 1) * AIM_WIDTH / 2.0;                                          //starting coordinate to draw a row
 
@@ -36,6 +30,9 @@ public class Level_2 extends GamePane {
                 this.createAim(startX + i * AIM_WIDTH, centerY - row * AIM_HEIGHT, 1, true);      //creating breakable aims on x and y coordinates with color red
             }
         }
+
+
+        int height = rows.length;                                                                                       //height for upper things of heart
 
 
         //creating upper things of heart (both cycles)
