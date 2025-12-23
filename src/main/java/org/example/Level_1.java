@@ -18,20 +18,18 @@ public class Level_1 extends GamePane {
         int rows = (int) ((PANE_HEIGHT / 2.0 - WALL_SIZE - AIM_HEIGHT) / AIM_HEIGHT) / 2;                               //count of rows
 
 
-        for (int aim = 0; aim < aims; aim++) {                                                                          //drawing aims on not even rows
+        for (int aim = 0; aim < aims; aim++) {                                                                          //drawing lines
             for (int row = 0; row < rows; row++) {                                                                      //drawing not even rows
-                createAim(AIM_WIDTH * (2 + aim) - AIM_WIDTH / 2.0,
+                createAim(AIM_WIDTH * (2 + aim) - AIM_WIDTH / 2.0,                                                   //drawing aims on not even rows
                         PANE_HEIGHT / 2.0 - AIM_HEIGHT * row * 2,
                         row, true);
-            }
-        }
 
 
-        for (int aim = 0; aim < aims - 1; aim++) {                                                                      //drawing aims on even rows
-            for (int row = 0; row < rows; row++) {                                                                      //drawing even rows
-                createAim(AIM_WIDTH * (2 + aim),
-                        PANE_HEIGHT / 2.0 - AIM_HEIGHT * (row * 2 + 1),
-                        row, true);
+                if (aim + 1 != aims) {                                                                                  //don`t draw last aim to correct form
+                    createAim(AIM_WIDTH * (2 + aim),                                                                 //drawing aims on even rows
+                            PANE_HEIGHT / 2.0 - AIM_HEIGHT * (row * 2 + 1),
+                            row, true);
+                }
             }
         }
     }

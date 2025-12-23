@@ -8,21 +8,17 @@ import static org.example.Aim.AIM_WIDTH;
 public class Level_4 extends GamePane {
 
 
-    //background
     private static final ImageShape BACKGROUND = new ImageShape(Level_4.class.getResource("/level_4.png"));       //background for Level_4
 
 
     //drawing row
-    public void drawRow(double centerX, double centerY, int rowIndex, int blocksCount, int yrgb, boolean hasUnbreakableEdges) {
-        double baseY = centerY - rowIndex * AIM_HEIGHT;                                                                 //base of y coordinate for adding aims
-        double startX = centerX - (blocksCount - 1) * AIM_WIDTH / 2.0;                                                  //start of x coordinate for adding aims
+    public void drawRow(int rowIndex, int blocksCount, int yrgb, boolean hasUnbreakableEdges) {
+        double baseY = PANE_HEIGHT / 2.0 - rowIndex * AIM_HEIGHT;                                                       //base of y coordinate for adding aims
+        double startX = PANE_WIDTH / 2.0 - (blocksCount - 1) * AIM_WIDTH / 2.0;                                         //start of x coordinate for adding aims
 
 
         for (int i = 0; i < blocksCount; i++) {                                                                         //making aims
-            boolean isEdge = (i == 0 || i == blocksCount - 1);                                                          //check for edge aims
-
-
-            if (hasUnbreakableEdges && isEdge) {                                                                        //making unbreakable aims on edge
+            if (hasUnbreakableEdges && (i == 0 || i == blocksCount - 1)) {                                              //making unbreakable aims on edge
                 this.createAim(startX + i * AIM_WIDTH, baseY, -1, false);
             } else {                                                                                                    //making other aims
                 this.createAim(startX + i * AIM_WIDTH, baseY, yrgb, true);
@@ -34,19 +30,13 @@ public class Level_4 extends GamePane {
     //drawing pyramid
     @Override
     public void addAims() {
-        double centerX = PANE_WIDTH / 2.0;                                                                              //center of x coordinate for adding aims
-        double centerY = PANE_HEIGHT / 2.0;                                                                             //center of y coordinate for adding aims
+        int[] colors = {0, 2, 0, 3, 0, 1, 0, -1};                                                                       //colors of aims in row
+        boolean[] hasUnbreakableEdges = {false, false, true, true, true, false, false, true};                           //for rows which have unbreakable edges
 
 
-        //drawing pyramid from down to top
-        drawRow(centerX, centerY, 0, 8, 0, false);
-        drawRow(centerX, centerY, 1, 7, 2, false);
-        drawRow(centerX, centerY, 2, 6, 0, true);
-        drawRow(centerX, centerY, 3, 5, 3, true);
-        drawRow(centerX, centerY, 4, 4, 0, true);
-        drawRow(centerX, centerY, 5, 3, 1, false);
-        drawRow(centerX, centerY, 6, 2, 0, false);
-        this.createAim(centerX, centerY - 7 * AIM_HEIGHT, -1, false);
+        for (int i = 0; i < colors.length; i++) {                                                                       //drawing rows from bigger to smaller
+            drawRow(i, colors.length - i, colors[i], hasUnbreakableEdges[i]);
+        }
     }
 
 

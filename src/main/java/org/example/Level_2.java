@@ -16,8 +16,6 @@ public class Level_2 extends GamePane {
     public void addAims() {
         double centerX = PANE_WIDTH / 2.0;                                                                              //center of x coordinate for adding aims
         double centerY = PANE_HEIGHT / 1.5;                                                                             //center of y coordinate for adding aims
-
-
         int[] rows = {1, 2, 3, 4, 5, 6, 7, 8, 8, 8};                                                                    //rows for adding aims to draw heart
 
 

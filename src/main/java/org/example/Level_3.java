@@ -12,24 +12,27 @@ public class Level_3 extends GamePane {
 
 
     //drawing row
-    public void drawRow(int startPosition, double y, String pattern) {
+    public void drawRow(double y, String pattern) {
         if (pattern == null) return;
 
 
         for (int i = 0; i < pattern.length(); i++) {
-            double x = AIM_WIDTH * (startPosition + i) - WALL_SIZE;                                                     //x coordinate to draw aim
+            double x = (i + 2) * AIM_WIDTH - WALL_SIZE;                                                                 //x coordinate to draw aim
+            double baseY = PANE_HEIGHT / 8.0;                                                                           //center of y coordinate for adding aims
             char type = pattern.charAt(i);                                                                              //types of aims
 
 
             switch (type) {
                 case '0':                                                                                               //0-yellow
-                    createAim(x, y, 0, true);
+                    createAim(x, baseY + y, 0, true);
                     break;
                 case '1':                                                                                               //1-red
-                    createAim(x, y, 1, true);
+                    createAim(x, baseY + y, 1, true);
                     break;
                 case 'X':                                                                                               //X-unbreakable
-                    createAim(x, y, -1, false);
+                    createAim(x, baseY + y, -1, false);
+                    break;
+                case '.':                                                                                               //skipping, for correcting row position
                     break;
             }
         }
@@ -39,21 +42,23 @@ public class Level_3 extends GamePane {
     //drawing smile
     @Override
     public void addAims() {
-        double centerY = PANE_HEIGHT / 1.75;                                                                            //center of y coordinate for adding aims
-        int rowHeight = 0;                                                                                              //height of rows
+        String[] patterns = {
+                "..0000",
+                ".000000",
+                "00X00X00",
+                "00X00X00",
+                "00000000",
+                "00000000",
+                "0X1111X0",
+                "00X11X00",
+                ".00XX00",
+                "..0000",
+        };
 
 
-        //drawing rows
-        drawRow(4, centerY - rowHeight++ * AIM_HEIGHT, "0000");
-        drawRow(3, centerY - rowHeight++ * AIM_HEIGHT, "00XX00");
-        drawRow(2, centerY - rowHeight++ * AIM_HEIGHT, "00X11X00");
-        drawRow(2, centerY - rowHeight++ * AIM_HEIGHT, "0X1111X0");
-        drawRow(2, centerY - rowHeight++ * AIM_HEIGHT, "00000000");
-        drawRow(2, centerY - rowHeight++ * AIM_HEIGHT, "00000000");
-        drawRow(2, centerY - rowHeight++ * AIM_HEIGHT, "00X00X00");
-        drawRow(2, centerY - rowHeight++ * AIM_HEIGHT, "00X00X00");
-        drawRow(3, centerY - rowHeight++ * AIM_HEIGHT, "000000");
-        drawRow(4, centerY - rowHeight * AIM_HEIGHT, "0000");
+        for (int i = 0; i < patterns.length; i++) {                                                                     //drawing rows by patterns
+            drawRow(i * AIM_HEIGHT, patterns[i]);
+        }
     }
 
 
