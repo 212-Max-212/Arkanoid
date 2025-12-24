@@ -191,48 +191,6 @@ public class GamePane extends DefaultPane {
 
 
         endOfLevel(WIN_SHAPE);                                                                                          //showing win image
-
-
-        //writing current level number + 1 to file with levels
-        try {
-
-
-            //correcting possible file problems
-            File file = new File("Levels.txt");
-            if (!file.exists()) {
-                try (PrintWriter pw = new PrintWriter(file)) {
-                    pw.println(-1);
-                } catch (FileNotFoundException e) {
-                    throw new RuntimeException(e);
-                }
-            }
-
-
-            int levelNumber;
-
-
-            Scanner sc = new Scanner(new File("Levels.txt"));
-
-
-            //reading level number
-            if (sc.hasNextInt()) {                                                                                      //if int input
-                levelNumber = sc.nextInt();
-                if (levelNumber < 0 || levelNumber > 5) {                                                               //if wrong int input
-                    levelNumber = -2;
-                }
-            } else {                                                                                                    //if wrong input
-                levelNumber = -2;
-            }
-            sc.close();
-
-
-            PrintWriter pw = new PrintWriter("Levels.txt");
-            pw.flush();                                                                                                 //deleting old data
-            pw.println(levelNumber + 1);                                                                                //writing current level number + 1
-            pw.close();
-        } catch (FileNotFoundException e) {
-            throw new RuntimeException();
-        }
     }
 
 
