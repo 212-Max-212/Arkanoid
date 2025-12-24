@@ -6,13 +6,9 @@ import sk.upjs.jpaz2.Turtle;
 
 import java.awt.event.KeyEvent;
 import java.awt.event.MouseEvent;
-import java.io.File;
-import java.io.FileNotFoundException;
-import java.io.PrintWriter;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
-import java.util.Scanner;
 
 import static org.example.Ball.BALL_RADIUS;
 import static org.example.Paddle.*;
@@ -100,7 +96,7 @@ public class GamePane extends DefaultPane {
     //setting ball on paddle
     public void setBallOnPaddle() {
         this.ball.setPosition(this.paddle.getX(),
-                this.paddle.getY() - PADDLE_HEIGHT + 4 - BALL_RADIUS + PADDLE_LEVEL_HEIGHT);                         //added +4 because of shadow of paddle
+                this.paddle.getY() - PADDLE_HEIGHT / 2.0 - BALL_RADIUS);
     }
 
 
@@ -330,6 +326,7 @@ public class GamePane extends DefaultPane {
 
 
         this.ball.move();
+        this.ball.wallBounce();
         this.ball.paddleBounce(this.paddle);
         this.ball.bossBounce(this.boss);
         this.checkFall();
