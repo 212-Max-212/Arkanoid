@@ -93,8 +93,14 @@ public class GamePane extends DefaultPane {
     public void addBall() {
         this.ball = new Ball();                                                                                         //initialize ball
         this.add(ball);                                                                                                 //adding ball
+        this.setBallOnPaddle();
+    }
+
+
+    //setting ball on paddle
+    public void setBallOnPaddle() {
         this.ball.setPosition(this.paddle.getX(),
-                this.paddle.getY() - (PADDLE_HEIGHT / 2.0) - BALL_RADIUS + PADDLE_LEVEL_HEIGHT);                     //setting ball coordinate before releasing
+                this.paddle.getY() - PADDLE_HEIGHT + 4 - BALL_RADIUS + PADDLE_LEVEL_HEIGHT);                         //added +4 because of shadow of paddle
     }
 
 
@@ -132,7 +138,7 @@ public class GamePane extends DefaultPane {
 
 
     //checking collisions with aims
-    public void AimCollision() {
+    public void aimCollision() {
         Iterator<Aim> it = aims.iterator();                                                                             //iterations through aims
 
 
@@ -146,8 +152,6 @@ public class GamePane extends DefaultPane {
                     this.remove(aim);                                                                                   //delete aim from Pane
                     this.aimCount = this.aimCount - 1;                                                                  //removing aim from aimCount
                     this.checkWin();                                                                                    //check win
-                    this.ball.aimBounce(aim);                                                                           //bounce from aim
-                    break;
                 }
                 this.ball.aimBounce(aim);                                                                               //bounce from aim
             }
@@ -157,23 +161,24 @@ public class GamePane extends DefaultPane {
 
     //checking if ball felt under screen
     public void checkFall() {
-        if (!this.ball.hasFallen()) {
+        if (this.ball.getY() - BALL_RADIUS < PANE_HEIGHT) {                                                             //check if ball felt
             return;
-        }                                                                                                               //check if ball felt
+        }
+
+
         this.ballReleased = false;                                                                                      //setting ball released false to set it chained with paddle
-        this.ball.setPosition(this.paddle.getX(),
-                this.paddle.getY() - (PADDLE_HEIGHT / 2.0) - BALL_RADIUS + PADDLE_LEVEL_HEIGHT);                     //returning ball on paddle
+        this.setBallOnPaddle();                                                                                         //setting ball on paddle
         this.ball.setVelocityX(0);                                                                                      //setting velocityX 0 to move it straight to top
-        this.remove(this.lives[countOfLives - 1]);                                                                      //removing life
         this.countOfLives = this.countOfLives - 1;                                                                      //removing 1 life of ball
+        this.remove(this.lives[this.countOfLives]);                                                                     //removing life
         this.checkLose();                                                                                               //check lose
     }
 
 
     //losing mechanic
     public void checkLose() {
-        if (this.countOfLives != 0)
-            return;                                                                                                     //check if ball has life
+        if (this.countOfLives != 0)                                                                                     //check if ball has life
+            return;
         endOfLevel(LOSE_SHAPE);                                                                                         //showing lose image
     }
 
@@ -233,6 +238,7 @@ public class GamePane extends DefaultPane {
 
     //end of level and draw text
     public void endOfLevel(ImageShape image) {
+        this.ballReleased = false;                                                                                      //setting ballReleased
         this.remove(this.ball);                                                                                         //removing ball
         this.remove(this.paddle);                                                                                       //removing paddle
         this.removeAll();                                                                                               //removing all to see full image
@@ -290,8 +296,7 @@ public class GamePane extends DefaultPane {
 
 
         if (!this.ballReleased) {                                                                                       //setting ball coordinate before releasing
-            this.ball.setPosition(this.paddle.getX(),
-                    this.paddle.getY() - (PADDLE_HEIGHT / 2.0) - BALL_RADIUS + PADDLE_LEVEL_HEIGHT);
+            this.setBallOnPaddle();
         }
     }
 
@@ -361,16 +366,15 @@ public class GamePane extends DefaultPane {
     //game loop
     @Override
     protected void onTick() {
-        if (!this.ballReleased || this.countOfLives == 0 || aimCount == 0) {                                            //checking if ball is released has lives and if there are aims
+        if (!this.ballReleased) {                                                                                       //checking if ball is released
             return;
         }
 
 
         this.ball.move();
-        this.ball.wallBounce();
         this.ball.paddleBounce(this.paddle);
         this.ball.bossBounce(this.boss);
         this.checkFall();
-        this.AimCollision();
+        this.aimCollision();
     }
 }

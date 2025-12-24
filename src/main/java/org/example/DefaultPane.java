@@ -10,7 +10,7 @@ abstract class DefaultPane extends Pane {
     private static final ImageShape BACKGROUND = new ImageShape(DefaultPane.class.getResource("/background.png"));//background
     protected static final int PANE_WIDTH = BACKGROUND.getWidth();                                                      //pane width
     protected static final int PANE_HEIGHT = BACKGROUND.getHeight();                                                    //pane height
-    protected static final int WALL_SIZE = 20;                                                                          //size of wall_Block
+    protected static final int WALL_SIZE = 22;                                                                          //size of wall_Block
 
 
     //DefaultPane constructor

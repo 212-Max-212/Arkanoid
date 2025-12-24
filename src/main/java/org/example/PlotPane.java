@@ -6,8 +6,6 @@ import sk.upjs.jpaz2.Turtle;
 
 import java.awt.event.KeyEvent;
 import java.awt.event.MouseEvent;
-import java.io.IOException;
-import java.io.PrintWriter;
 
 public class PlotPane extends DefaultPane {
 
@@ -42,7 +40,7 @@ public class PlotPane extends DefaultPane {
 
         while (this.plot.getY() >= PANE_HEIGHT / 2.0) {                                                                 //animating plot before it isn`t full on screen
             JPAZUtilities.delay(50);
-            this.plot.setY(plot.getY() - 1);
+            this.plot.setY(plot.getY() - 2);
         }
         this.plot.stamp();                                                                                              //drawing plot image
         this.remove(this.plot);
@@ -58,13 +56,6 @@ public class PlotPane extends DefaultPane {
             return;                                                                                                     //check if plot is full on screen
 
 
-        //writing level 1 to file with levels
-        try (PrintWriter pw = new PrintWriter("Levels.txt")) {
-            pw.flush();                                                                                                 //deleting old data
-            pw.println(1);                                                                                              //setting first level
-        } catch (IOException e) {
-            throw new RuntimeException();
-        }
         this.goToLevel = true;
     }
 

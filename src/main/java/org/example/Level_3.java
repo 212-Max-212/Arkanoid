@@ -49,6 +49,7 @@ public class Level_3 extends GamePane {
                 "00X00X00",
                 "00000000",
                 "00000000",
+                "00000000",
                 "0X1111X0",
                 "00X11X00",
                 ".00XX00",
