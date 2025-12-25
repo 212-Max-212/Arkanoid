@@ -9,7 +9,7 @@ public class Level_3 extends GamePane {
 
 
     private static final ImageShape BACKGROUND = new ImageShape(Level_3.class.getResource("/level_3.png"));       //background for Level_3
-
+    private static final double BASE_Y = PANE_HEIGHT / 8.0;                                                             //center of y coordinate for adding aims
 
     //drawing row
     public void drawRow(double y, String pattern) {
@@ -18,19 +18,18 @@ public class Level_3 extends GamePane {
 
         for (int i = 0; i < pattern.length(); i++) {
             double x = (i + 2) * AIM_WIDTH - WALL_SIZE;                                                                 //x coordinate to draw aim
-            double baseY = PANE_HEIGHT / 8.0;                                                                           //center of y coordinate for adding aims
             char type = pattern.charAt(i);                                                                              //types of aims
 
 
             switch (type) {
                 case '0':                                                                                               //0-yellow
-                    createAim(x, baseY + y, 0, true);
+                    createAim(x, BASE_Y + y, 0, true);
                     break;
                 case '1':                                                                                               //1-red
-                    createAim(x, baseY + y, 1, true);
+                    createAim(x, BASE_Y + y, 1, true);
                     break;
                 case 'X':                                                                                               //X-unbreakable
-                    createAim(x, baseY + y, -1, false);
+                    createAim(x, BASE_Y + y, -1, false);
                     break;
                 case '.':                                                                                               //skipping, for correcting row position
                     break;

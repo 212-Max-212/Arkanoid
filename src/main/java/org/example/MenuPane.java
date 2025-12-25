@@ -92,9 +92,9 @@ public class MenuPane extends DefaultPane {
     //check pressed button
     public void checkPressedButton(int x, int y) {
         if (isInsideButton(x, y, BUTTON_QUIT_Y)) {                                                                      //checking if we pressed on quit button
-            System.exit(0);                                                                                       ////quiting
+            System.exit(0);                                                                                       //quit
         } else if (isInsideButton(x, y, BUTTON_PLAY_Y)) {                                                               //checking if we pressed on play button
-            this.isPlayPressed = true;                                                                                  ////playing
+            this.isPlayPressed = true;                                                                                  //play
         }
     }
 

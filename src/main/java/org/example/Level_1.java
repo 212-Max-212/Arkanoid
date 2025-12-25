@@ -15,12 +15,14 @@ public class Level_1 extends GamePane {
     @Override
     public void addAims() {
         int aims = (PANE_WIDTH - 2 * WALL_SIZE - AIM_WIDTH) / AIM_WIDTH;                                                //count of aims in row
-        int rows = (int) ((PANE_HEIGHT / 2.0 - WALL_SIZE - AIM_HEIGHT) / AIM_HEIGHT) / 2;                               //count of rows
+        double availableHeight = PANE_HEIGHT / 2.0 - WALL_SIZE - AIM_HEIGHT;                                            //available height to rows
+        int totalRows = (int) (availableHeight / AIM_HEIGHT);                                                           //count of all rows for height
+        int rows = totalRows / 2;                                                                                       //count of rows
 
 
         for (int aim = 0; aim < aims; aim++) {                                                                          //drawing lines
             for (int row = 0; row < rows; row++) {                                                                      //drawing not even rows
-                createAim(AIM_WIDTH * (2 + aim) - AIM_WIDTH / 2.0,                                                   //drawing aims on not even rows
+                createAim(AIM_WIDTH * (1.5 + aim),                                                                   //drawing aims on not even rows
                         PANE_HEIGHT / 2.0 - AIM_HEIGHT * row * 2,
                         row, true);
 

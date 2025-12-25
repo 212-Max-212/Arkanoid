@@ -5,8 +5,7 @@ import sk.upjs.jpaz2.Turtle;
 
 import static org.example.Aim.AIM_HEIGHT;
 import static org.example.Aim.AIM_WIDTH;
-import static org.example.Boss.BOSS_HEIGHT;
-import static org.example.Boss.BOSS_WIDTH;
+import static org.example.Boss.*;
 import static org.example.DefaultPane.*;
 import static org.example.Paddle.*;
 
@@ -60,8 +59,8 @@ public class Ball extends Turtle {
 
         double aimX = aim.getX();                                                                                       //aim X center coordinate
         double aimY = aim.getY();                                                                                       //aim Y center coordinate
-        double dx = Math.abs(this.getX() - aimX) - BALL_RADIUS;                                                         //distance to center on x coordinate
-        double dy = Math.abs(this.getY() - aimY) + BALL_RADIUS;                                                         //distance to center on y coordinate
+        double dx = Math.abs(this.getX() - aimX) - AIM_WIDTH / 2.0;                                                     //distance to center of x coordinate
+        double dy = Math.abs(this.getY() - aimY) - AIM_HEIGHT / 2.0;                                                    //distance to center of y coordinate
 
 
         if (dx > dy) {                                                                                                  //if hit from left or right side
@@ -84,9 +83,11 @@ public class Ball extends Turtle {
     public void wallBounce() {
         if (this.getX() + BALL_RADIUS >= PANE_WIDTH - WALL_SIZE) {                                                      //collision with right wall
             this.velocityX = -Math.abs(this.velocityX);                                                                 //bounce ball
-        } else if (this.getX() - BALL_RADIUS <= WALL_SIZE) {                                                            //collision with left wall
+        }
+        if (this.getX() - BALL_RADIUS <= WALL_SIZE) {                                                                   //collision with left wall
             this.velocityX = Math.abs(this.velocityX);                                                                  //bounce ball
-        } else if (this.getY() - BALL_RADIUS <= WALL_SIZE) {                                                            //collision with top wall
+        }
+        if (this.getY() - BALL_RADIUS <= WALL_SIZE) {                                                                   //collision with top wall
             this.velocityY = Math.abs(this.velocityY);                                                                  //bounce ball
         }
     }
@@ -101,7 +102,8 @@ public class Ball extends Turtle {
         double paddleTop = paddle.getY() - PADDLE_HEIGHT / 2.0;                                                         //paddle top coordinate
         double ballBottom = getY() + BALL_RADIUS;
 
-        if (ballBottom < paddleTop)
+
+        if (ballBottom < paddleTop || this.getY() > paddleTop)
             return;                                                                                                     //if ball don`t touch paddle we don`t need to check collision
 
 
@@ -123,7 +125,8 @@ public class Ball extends Turtle {
 
     //bounce from boss
     public void bossBounce(Boss boss) {
-        if (boss == null) return;
+        if (boss == null)
+            return;                                                                                                     //returning if there is no boss
 
 
         double ballLeft = getX() - BALL_RADIUS;
@@ -132,10 +135,10 @@ public class Ball extends Turtle {
         double ballBottom = getY() + BALL_RADIUS;
 
 
-        double bossLeft = boss.getX() - BOSS_WIDTH / 2.0 + 24;
-        double bossRight = boss.getX() + BOSS_WIDTH / 2.0 - 96;
-        double bossTop = boss.getY() - BOSS_HEIGHT / 2.0 + 8;
-        double bossBottom = boss.getY() + BOSS_HEIGHT / 2.0 - 8;
+        double bossLeft = boss.getX() - BOSS_WIDTH / 2.0 + BOSS_LEFT_BORDER;
+        double bossRight = boss.getX() + BOSS_WIDTH / 2.0 - BOSS_RIGHT_BORDER;
+        double bossTop = boss.getY() - BOSS_HEIGHT / 2.0 + BOSS_HEIGHT_BORDER;
+        double bossBottom = boss.getY() + BOSS_HEIGHT / 2.0 - BOSS_HEIGHT_BORDER;
 
 
         if (ballRight < bossLeft || ballLeft > bossRight ||
@@ -155,7 +158,7 @@ public class Ball extends Turtle {
         }
 
 
-        boss.setLives(boss.getLives() - 1);                                                                             //removing boss`s life
+        boss.takeDamage();                                                                                              //removing boss`s life
     }
 
 

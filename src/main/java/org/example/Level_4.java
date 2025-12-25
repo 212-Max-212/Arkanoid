@@ -31,7 +31,7 @@ public class Level_4 extends GamePane {
     @Override
     public void addAims() {
         int[] colors = {0, 2, 0, 3, 0, 1, 0, -1};                                                                       //colors of aims in row
-        boolean[] hasUnbreakableEdges = {false, false, true, true, true, false, false, true};                           //for rows which have unbreakable edges
+        boolean[] hasUnbreakableEdges = {false, false, true, true, true, false, false, true};                           //rows 3,4,5,8 has unbreakable edges
 
 
         for (int i = 0; i < colors.length; i++) {                                                                       //drawing rows from bigger to smaller

@@ -100,7 +100,7 @@ public class Window extends JPAZWindow {
 
 
     //writing level number to file
-    private void writeLevelToFile(int level) {
+    private static void writeLevelToFile(int level) {
         try (PrintWriter pw = new PrintWriter(LEVELS_FILE)) {
             pw.println(level);
         } catch (FileNotFoundException e) {
@@ -113,7 +113,7 @@ public class Window extends JPAZWindow {
     private void isLevelsFileExists() {
         File file = new File(LEVELS_FILE);
         if (!file.exists()) {
-            writeLevelToFile(-1);                                                                                       //writing -1 to return to menu
+            Window.writeLevelToFile(-1);                                                                                //writing -1 to return to menu
         }
     }
 
@@ -145,7 +145,7 @@ public class Window extends JPAZWindow {
         if (this.getPane() instanceof GamePane) {
             GamePane gamePane = (GamePane) this.getPane();
             if (gamePane.isLevelCompleted()) {
-                writeLevelToFile(levelNumber + 1);
+                Window.writeLevelToFile(levelNumber + 1);
             }
         }
 
@@ -168,7 +168,7 @@ public class Window extends JPAZWindow {
     private DefaultPane createPaneForLevel(int level) {
         switch (level) {
             case 0:
-                writeLevelToFile(1);
+                Window.writeLevelToFile(1);
                 return new PlotPane();
             case 1:
                 return new Level_1();
@@ -183,7 +183,7 @@ public class Window extends JPAZWindow {
             case 6:
                 return new WinningPane();
             default:
-                writeLevelToFile(0);
+                Window.writeLevelToFile(0);
                 return new MenuPane();
         }
     }
@@ -207,19 +207,21 @@ public class Window extends JPAZWindow {
     private boolean shouldChangeLevel() {
         Pane currentPane = this.getPane();
 
-        if (currentPane instanceof MenuPane) {
+
+        if (currentPane instanceof MenuPane) {                                                                          //check for menu
             return ((MenuPane) currentPane).isPlayPressed();
         }
-        if (currentPane instanceof PlotPane) {
+        if (currentPane instanceof PlotPane) {                                                                          //check for plot
             return ((PlotPane) currentPane).isGoToLevel();
         }
-        if (currentPane instanceof GamePane) {
+        if (currentPane instanceof GamePane) {                                                                          //check for levels
             GamePane gamePane = (GamePane) currentPane;
             return gamePane.isLevelCompleted() || gamePane.isRestartLevel();
         }
-        if (currentPane instanceof WinningPane && ((WinningPane) currentPane).isCompleted()) {
+        if (currentPane instanceof WinningPane && ((WinningPane) currentPane).isCompleted()) {                          //check for winning
             this.endLoop();
         }
+
 
         return false;
     }
@@ -240,5 +242,17 @@ public class Window extends JPAZWindow {
             JPAZUtilities.delay(GAME_LOOP_DELAY_MS);
         }
         System.exit(0);
+    }
+
+
+    //main method to start
+    public static void main(String[] args) {
+        File file = new File(LEVELS_FILE);
+        if (!file.exists()) {
+            Window.writeLevelToFile(0);                                                                                 //writing 0 to move to plot
+        }
+
+
+        new Window(new MenuPane());                                                                                     //making window
     }
 }

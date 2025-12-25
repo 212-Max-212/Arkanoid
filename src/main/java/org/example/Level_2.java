@@ -25,7 +25,7 @@ public class Level_2 extends GamePane {
 
 
             for (int i = 0; i < countOfAimInRow; i++) {                                                                 //drawing row
-                this.createAim(startX + i * AIM_WIDTH, centerY - row * AIM_HEIGHT, 1, true);      //creating breakable aims on x and y coordinates with color red
+                this.createAim(startX + i * AIM_WIDTH, centerY - row * AIM_HEIGHT, 1, true);      //creating red aims for heart
             }
         }
 

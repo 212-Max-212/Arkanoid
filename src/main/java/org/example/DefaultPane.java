@@ -21,7 +21,7 @@ abstract class DefaultPane extends Pane {
 
 
     //drawing background
-    public void drawBackground() {
+    private void drawBackground() {
         if (setBackgroundShape() == null)
             return;
 
