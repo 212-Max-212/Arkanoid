@@ -30,6 +30,7 @@ abstract class DefaultPane extends Pane {
 
     //playing music
     private void playMusic() {
+        if (this.setMusic() == null) return;
         sound = new Sound(this.setMusic());
         sound.loop();
     }
