@@ -9,6 +9,7 @@ public class Level_4 extends GamePane {
 
 
     private static final ImageShape BACKGROUND = new ImageShape(Level_4.class.getResource("/level_4.png"));       //background for Level_4
+    private static final String LEVEL_4_MUSIC = "/sounds/level_4.wav";                                                  //music path for Level_4
 
 
     //drawing row
@@ -37,6 +38,13 @@ public class Level_4 extends GamePane {
         for (int i = 0; i < colors.length; i++) {                                                                       //drawing rows from bigger to smaller
             drawRow(i, colors.length - i, colors[i], hasUnbreakableEdges[i]);
         }
+    }
+
+
+    //setter of music
+    @Override
+    protected String setMusic() {
+        return LEVEL_4_MUSIC;
     }
 
 

@@ -8,6 +8,9 @@ public class Level_5 extends GamePane {
 
 
     protected static final ImageShape BACKGROUND = new ImageShape(Level_5.class.getResource("/level_5.png"));     //background for Level_5
+    private static final String LEVEL_5_MUSIC = "/sounds/level_5.wav";                                                  //music path for Level_5
+
+
     private Boss boss;                                                                                                  //making boss
     private String direction = "LEFT";                                                                                  //starting direction
 
@@ -65,6 +68,13 @@ public class Level_5 extends GamePane {
         this.setBoss(this.boss);
         this.add(boss);
         this.boss.setPosition(PANE_WIDTH / 2.0, PANE_HEIGHT / 2.0);
+    }
+
+
+    //setter of music
+    @Override
+    protected String setMusic() {
+        return LEVEL_5_MUSIC;
     }
 
 

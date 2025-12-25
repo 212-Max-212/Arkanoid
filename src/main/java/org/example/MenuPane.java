@@ -12,12 +12,19 @@ public class MenuPane extends DefaultPane {
     private static final ImageShape PLAY_BUTTON = new ImageShape(MenuPane.class.getResource("/play_button.png")); //image of play button
     private static final ImageShape QUIT_BUTTON = new ImageShape(MenuPane.class.getResource("/quit_button.png")); //image of quit button
     private static final ImageShape HINT = new ImageShape(MenuPane.class.getResource("/mouse_hint.png"));         //image of hint
+
+
+    private static final String MENU_MUSIC = "/sounds/menu.wav";                                                        //music path for menu
+
+
     private static final int LOGO_HEIGHT = LOGO.getHeight();                                                            //logo height
     private static final int BUTTON_WIDTH = PLAY_BUTTON.getWidth();                                                     //button width (play and quit buttons have same width)
     private static final int BUTTON_HEIGHT = PLAY_BUTTON.getHeight();                                                   //button height (play and quit buttons have same height)
     private static final int BUTTON_PLAY_Y = LOGO_HEIGHT / 2 + 300;                                                     //y coordinate for button play
     private static final int BUTTON_QUIT_Y = BUTTON_PLAY_Y + 2 * BUTTON_HEIGHT;                                         //y coordinate for button quit
     private static final int HINT_HEIGHT = HINT.getHeight();                                                            //hint height
+
+
     private boolean isPlayPressed = false;                                                                              //boolean for check if we pressed on play
 
 
@@ -95,6 +102,7 @@ public class MenuPane extends DefaultPane {
             System.exit(0);                                                                                       //quit
         } else if (isInsideButton(x, y, BUTTON_PLAY_Y)) {                                                               //checking if we pressed on play button
             this.isPlayPressed = true;                                                                                  //play
+            this.stopMusic();                                                                                           //stop menu music
         }
     }
 
@@ -112,5 +120,12 @@ public class MenuPane extends DefaultPane {
     @Override
     protected void onMouseDragged(int x, int y, MouseEvent detail) {
         this.checkPressedButton(x, y);
+    }
+
+
+    //setting menu music
+    @Override
+    protected String setMusic() {
+        return MENU_MUSIC;
     }
 }

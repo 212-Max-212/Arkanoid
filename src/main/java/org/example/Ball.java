@@ -13,9 +13,19 @@ public class Ball extends Turtle {
 
 
     private static final ImageShape BALL_SHAPE = new ImageShape(Ball.class.getResource("/ball.png"));             //image of ball
+
+
+    private static final String HIT_SOUND = "/sounds/hit.wav";                                                          //hit sound
+    private static final Sound sound = new Sound(HIT_SOUND);                                                            //making sound
+
+
     public static final int BALL_RADIUS = BALL_SHAPE.getWidth() / 2;                                                    //ball radius
+
+
     private static final double MAX_DISTANCE_TO_AIM =
             Math.sqrt(AIM_WIDTH * AIM_WIDTH + AIM_HEIGHT * AIM_HEIGHT) / 2.0 + BALL_RADIUS;                             //max distance to aim
+
+
     private static final int VELOCITY = 5;                                                                              //velocity of ball
     private double velocityX = 0;                                                                                       //X velocity
     private double velocityY = -VELOCITY;                                                                               //Y velocity
@@ -76,6 +86,9 @@ public class Ball extends Turtle {
                 this.velocityY = Math.abs(this.velocityY);
             }
         }
+
+
+        sound.play();                                                                                                   //playing hit sound
     }
 
 
@@ -152,12 +165,25 @@ public class Ball extends Turtle {
 
 
         if (bounceX < bounceY) {                                                                                        //if bounce from left or right
-            velocityX = -velocityX;
+            if (velocityX == 0 && this.getX() < bossLeft) {                                                             //fixing bounce problem for velocity 0
+                velocityX = -Math.abs(VELOCITY);
+            } else if (velocityX == 0 && this.getX() > bossRight) {                                                     //fixing bounce problem for velocity 0
+                velocityX = Math.abs(VELOCITY);
+            } else {                                                                                                    //bouncing
+                velocityX = -velocityX;
+            }
         } else {                                                                                                        //if bounce from top or bottom
-            velocityY = -velocityY;
+            if (this.getY() > bossTop) {                                                                                //fixing bounce from top
+                velocityY = Math.abs(VELOCITY);
+            } else if (this.getY() < bossBottom) {                                                                      //fixing bounce from bottom
+                velocityY = -Math.abs(VELOCITY);
+            } else {                                                                                                    //bouncing
+                velocityY = -velocityY;
+            }
         }
 
 
+        sound.play();                                                                                                   //playing hit sound
         boss.takeDamage();                                                                                              //removing boss`s life
     }
 

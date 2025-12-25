@@ -13,10 +13,19 @@ public class PlotPane extends DefaultPane {
     private static final ImageShape BACKGROUND = new ImageShape(PlotPane.class.getResource("/arkanoid.png"));     //image of background
     private static final ImageShape PLOT_SHAPE = new ImageShape(PlotPane.class.getResource("/plot.png"));         //image of plot
     private static final ImageShape SKIP_HINT = new ImageShape(PlotPane.class.getResource("/skip_hint.png"));     //image of skip hint
+
+
+    private static final String PLOT_MUSIC = "/sounds/plot.wav";                                                        //music path for plot
+
+
     private static final int HINT_WIDTH = SKIP_HINT.getWidth();                                                         //hint width
     private static final int HINT_HEIGHT = SKIP_HINT.getHeight();                                                       //hint height
+
+
+    private final Turtle plot = new Turtle();                                                                           //making turtle to show text
+
+
     private boolean goToLevel;                                                                                          //boolean to go to level
-    Turtle plot;                                                                                                        //making turtle to show text
 
 
     //hint to move to level
@@ -32,7 +41,6 @@ public class PlotPane extends DefaultPane {
 
     //plot moving
     public void movingText() {
-        this.plot = new Turtle();
         this.plot.setShape(PLOT_SHAPE);
         this.add(this.plot);
         this.plot.setY(PANE_HEIGHT + PANE_HEIGHT / 2.0);                                                                //setting plot under window to move it upper
@@ -56,6 +64,7 @@ public class PlotPane extends DefaultPane {
             return;                                                                                                     //check if plot is full on screen
 
 
+        this.stopMusic();                                                                                               //stop plot music
         this.goToLevel = true;
     }
 
@@ -70,6 +79,13 @@ public class PlotPane extends DefaultPane {
     @Override
     protected ImageShape setBackgroundShape() {
         return BACKGROUND;
+    }
+
+
+    //setter of music
+    @Override
+    protected String setMusic() {
+        return PLOT_MUSIC;
     }
 
 

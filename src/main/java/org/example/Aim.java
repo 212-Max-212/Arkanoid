@@ -16,6 +16,8 @@ public class Aim extends Turtle {
 
     public static final int AIM_WIDTH = UNBREAKABLE_SHAPE.getWidth();                                                   //aim width
     public static final int AIM_HEIGHT = UNBREAKABLE_SHAPE.getHeight();                                                 //aim height
+
+
     private boolean isBreakable = true;                                                                                 //boolean to check if ball can break aim
 
 

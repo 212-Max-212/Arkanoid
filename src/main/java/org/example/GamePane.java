@@ -20,12 +20,26 @@ public class GamePane extends DefaultPane {
     private static final ImageShape HINT_SHAPE = new ImageTurtleShape(GamePane.class.getResource("/hint.png"));   //image of hint
     private static final ImageShape LOSE_SHAPE = new ImageShape(GamePane.class.getResource("/lose_text.png"));    //image of lose text
     private static final ImageShape WIN_SHAPE = new ImageShape(GamePane.class.getResource("/win_text.png"));      //image of win text
+
+
+    private static final String WIN_SOUND = "/sounds/win.wav";                                                          //win sound
+    private static final String LOSE_SOUND = "/sounds/lose.wav";                                                        //lose sound
+    private static final String FALL_SOUND = "/sounds/fall.wav";                                                        //fall sound
+    private static final Sound winSound = new Sound(WIN_SOUND);                                                         //making sound of win
+    private static final Sound loseSound = new Sound(LOSE_SOUND);                                                       //making sound of lose
+    private static final Sound fallSound = new Sound(FALL_SOUND);                                                       //making sound of fall
+
+
     private static final int TICK_PERIOD_MS = 8;                                                                        //tick period
     private static final int LIFE_WIDTH = LIFE_SHAPE.getWidth();                                                        //width of life
-    public static final int PADDLE_LEVEL_HEIGHT = LIFE_SHAPE.getHeight() + 1;                                           //height of paddle from bottom
+    private static final int PADDLE_LEVEL_HEIGHT = LIFE_SHAPE.getHeight() + 1;                                          //height of paddle from bottom
+
+
     private boolean restartLevel;                                                                                       //boolean for checking if we need to restart level
     private boolean levelCompleted;                                                                                     //boolean for checking if we completed level
     private boolean ballReleased;                                                                                       //boolean for checking if ball is released
+
+
     private int aimCount;                                                                                               //count of breakable aims
     private int countOfLives = 5;                                                                                       //count of ball lives
     private final Turtle[] lives = new Turtle[this.countOfLives];                                                       //adding lives
@@ -167,6 +181,7 @@ public class GamePane extends DefaultPane {
         this.ball.setVelocityX(0);                                                                                      //setting velocityX 0 to move it straight to top
         this.countOfLives = this.countOfLives - 1;                                                                      //removing 1 life of ball
         this.remove(this.lives[this.countOfLives]);                                                                     //removing life
+        fallSound.play();                                                                                               //playing fall sound
         this.checkLose();                                                                                               //check lose
     }
 
@@ -175,7 +190,8 @@ public class GamePane extends DefaultPane {
     public void checkLose() {
         if (this.countOfLives != 0)                                                                                     //check if ball has life
             return;
-        endOfLevel(LOSE_SHAPE);                                                                                         //showing lose image
+        this.endOfLevel(LOSE_SHAPE);                                                                                    //showing lose image
+        loseSound.play();                                                                                               //playing lose sound
     }
 
 
@@ -186,7 +202,8 @@ public class GamePane extends DefaultPane {
         }
 
 
-        endOfLevel(WIN_SHAPE);                                                                                          //showing win image
+        this.endOfLevel(WIN_SHAPE);                                                                                     //showing win image
+        winSound.play();                                                                                                //playing win sound
     }
 
 
@@ -196,7 +213,8 @@ public class GamePane extends DefaultPane {
         this.remove(this.ball);                                                                                         //removing ball
         this.remove(this.paddle);                                                                                       //removing paddle
         this.removeAll();                                                                                               //removing all to see full image
-        this.drawHint();
+        this.drawHint();                                                                                                //drawing hint
+        this.stopMusic();                                                                                               //ending level music
 
 
         //drawing text
@@ -240,7 +258,7 @@ public class GamePane extends DefaultPane {
 
     //method for moving paddle
     public void movingPaddle(int x) {
-        if (this.isLevelCompleted() || this.isRestartLevel())
+        if (aimCount == 0 || this.countOfLives == 0)
             return;                                                                                                     //if level ended
         if (x < PADDLE_WIDTH / 2.0 + WALL_SIZE) {                                                                       //if paddle near left board
             this.paddle.setX(PADDLE_WIDTH / 2.0 + WALL_SIZE);
@@ -273,7 +291,7 @@ public class GamePane extends DefaultPane {
     //releasing ball
     @Override
     protected void onMouseClicked(int x, int y, MouseEvent detail) {
-        if (detail.getButton() == MouseEvent.BUTTON1 && !(this.isLevelCompleted() || this.isRestartLevel())) {          //if pressed lmb and level in`t ended
+        if (detail.getButton() == MouseEvent.BUTTON1 && (aimCount != 0 || this.countOfLives != 0)) {                    //if pressed lmb and level in`t ended
             this.ballReleased = true;
         }
 
@@ -303,6 +321,7 @@ public class GamePane extends DefaultPane {
         if (e.getKeyCode() == KeyEvent.VK_SPACE) {                                                                      //when we pressed on spase
             if (aimCount == 0) {                                                                                        //check if win
                 this.levelCompleted = true;
+                winSound.stop();                                                                                        //ending win sound
             } else if (this.countOfLives == 0) {                                                                        //check if lose
                 this.restartLevel = true;
             }
