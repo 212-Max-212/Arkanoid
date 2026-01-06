@@ -30,6 +30,13 @@ public class Window extends JPAZWindow {
         private boolean hasCompleted;                                                                                   //boolean to return to menu
 
 
+        //WinningPane constructor
+        public WinningPane() {
+            super();
+            Sound.loop("final");                                                                              //playing final music
+        }
+
+
         //setting next level as plot
         public void setToPlot() {
             this.hasCompleted = true;
@@ -46,13 +53,6 @@ public class Window extends JPAZWindow {
         //getter of return to menu
         public boolean isCompleted() {
             return hasCompleted;
-        }
-
-
-        //setter of music
-        @Override
-        protected String setMusic() {
-            return WINNING_MUSIC;
         }
 
 
@@ -85,18 +85,11 @@ public class Window extends JPAZWindow {
     private static final ImageShape WIN_SHAPE = new ImageShape(org.example.Window.class.getResource("/win.png")); //image of win
     private static final ImageShape LOADING_SHAPE = new ImageShape(Window.class.getResource("/loading.png"));     //image of loading
     private static final ImageShape ICON_SHAPE = new ImageShape(Window.class.getResource("/icon.png"));           //image of icon
-
-
-    private static final String WINNING_MUSIC = "/sounds/final.wav";                                                    //winning music
     private static final String LEVELS_FILE = "Levels.txt";                                                             //file to write data
-
-
     private static final int GAME_LOOP_DELAY_MS = 200;                                                                  //delay for game loop
     private static final int LOADING_DELAY_MS = 150;                                                                    //delay for loading
     private static final int WINDOW_WIDTH = LOADING_SHAPE.getWidth();                                                   //window width
     private static final int WINDOW_HEIGHT = LOADING_SHAPE.getHeight();                                                 //window height
-
-
     private boolean gameLoop = true;                                                                                    //game loop running boolean
     private int levelNumber;                                                                                            //number of level
 
@@ -178,6 +171,16 @@ public class Window extends JPAZWindow {
 
     //creating level from number in LEVELS_FILE
     private DefaultPane createPaneForLevel(int level) {
+
+
+        //stopping music of levels
+        if (level >= 1 && level <= 6) {
+            for (int i = 1; i <= 5; i++) {
+                Sound.clearMem("level_" + i);
+            }
+        }
+
+
         switch (level) {
             case 0:
                 Window.writeLevelToFile(1);

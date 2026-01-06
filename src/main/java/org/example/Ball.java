@@ -13,22 +13,12 @@ public class Ball extends Turtle {
 
 
     private static final ImageShape BALL_SHAPE = new ImageShape(Ball.class.getResource("/ball.png"));             //image of ball
-
-
-    private static final String HIT_SOUND = "/sounds/hit.wav";                                                          //hit sound
-    private static final Sound sound = new Sound(HIT_SOUND);                                                            //making sound
-
-
     public static final int BALL_RADIUS = BALL_SHAPE.getWidth() / 2;                                                    //ball radius
-
-
-    private static final double MAX_DISTANCE_TO_AIM =
-            Math.sqrt(AIM_WIDTH * AIM_WIDTH + AIM_HEIGHT * AIM_HEIGHT) / 2.0 + BALL_RADIUS;                             //max distance to aim
-
-
     private static final int VELOCITY = 5;                                                                              //velocity of ball
     private double velocityX = 0;                                                                                       //X velocity
     private double velocityY = -VELOCITY;                                                                               //Y velocity
+    private static final double MAX_DISTANCE_TO_AIM =
+            Math.sqrt(AIM_WIDTH * AIM_WIDTH + AIM_HEIGHT * AIM_HEIGHT) / 2.0 + BALL_RADIUS;                             //max distance to aim
 
 
     //Ball constructor
@@ -45,13 +35,8 @@ public class Ball extends Turtle {
 
     //collision with aims
     public boolean checkAimCollision(Aim aim) {
-        if (aim == null)
-            return false;                                                                                               //checking if aim is null
-
-
-        if (this.distanceTo(aim.getX(), aim.getY()) > MAX_DISTANCE_TO_AIM) {                                            //checking if aim is close
-            return false;
-        }
+        if (aim == null || this.distanceTo(aim.getX(), aim.getY()) > MAX_DISTANCE_TO_AIM)
+            return false;                                                                                               //checking if aim is null or if it is near to ball
 
 
         return this.getX() + BALL_RADIUS > aim.getX() - AIM_WIDTH / 2.0 &&
@@ -88,7 +73,7 @@ public class Ball extends Turtle {
         }
 
 
-        sound.play();                                                                                                   //playing hit sound
+        Sound.play("hit");                                                                                    //playing hit sound
     }
 
 
@@ -146,8 +131,6 @@ public class Ball extends Turtle {
         double ballRight = getX() + BALL_RADIUS;
         double ballTop = getY() - BALL_RADIUS;
         double ballBottom = getY() + BALL_RADIUS;
-
-
         double bossLeft = boss.getX() - BOSS_WIDTH / 2.0 + BOSS_LEFT_BORDER;
         double bossRight = boss.getX() + BOSS_WIDTH / 2.0 - BOSS_RIGHT_BORDER;
         double bossTop = boss.getY() - BOSS_HEIGHT / 2.0 + BOSS_HEIGHT_BORDER;
@@ -183,7 +166,7 @@ public class Ball extends Turtle {
         }
 
 
-        sound.play();                                                                                                   //playing hit sound
+        Sound.play("hit");                                                                                    //playing hit sound
         boss.takeDamage();                                                                                              //removing boss`s life
     }
 

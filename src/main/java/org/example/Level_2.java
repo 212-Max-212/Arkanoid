@@ -9,7 +9,13 @@ public class Level_2 extends GamePane {
 
 
     private static final ImageShape BACKGROUND = new ImageShape(Level_2.class.getResource("/level_2.png"));       //background for Level_2
-    private static final String LEVEL_2_MUSIC = "/sounds/level_2.wav";                                                  //music path for Level_2
+
+
+    //Level_2 constructor
+    public Level_2() {
+        super();
+        Sound.loop("level_2");                                                                                //playing level music
+    }
 
 
     //drawing heart
@@ -46,13 +52,6 @@ public class Level_2 extends GamePane {
             this.createAim(centerX - (1.5 + i) * AIM_WIDTH, centerY - height * AIM_HEIGHT, 1, true);
             this.createAim(centerX + (1.5 + i) * AIM_WIDTH, centerY - height * AIM_HEIGHT, 1, true);
         }
-    }
-
-
-    //setter of music
-    @Override
-    protected String setMusic() {
-        return LEVEL_2_MUSIC;
     }
 
 

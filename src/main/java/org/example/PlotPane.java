@@ -13,19 +13,17 @@ public class PlotPane extends DefaultPane {
     private static final ImageShape BACKGROUND = new ImageShape(PlotPane.class.getResource("/arkanoid.png"));     //image of background
     private static final ImageShape PLOT_SHAPE = new ImageShape(PlotPane.class.getResource("/plot.png"));         //image of plot
     private static final ImageShape SKIP_HINT = new ImageShape(PlotPane.class.getResource("/skip_hint.png"));     //image of skip hint
-
-
-    private static final String PLOT_MUSIC = "/sounds/plot.wav";                                                        //music path for plot
-
-
     private static final int HINT_WIDTH = SKIP_HINT.getWidth();                                                         //hint width
     private static final int HINT_HEIGHT = SKIP_HINT.getHeight();                                                       //hint height
-
-
     private final Turtle plot = new Turtle();                                                                           //making turtle to show text
-
-
     private boolean goToLevel;                                                                                          //boolean to go to level
+
+
+    //PlotPane constructor
+    public PlotPane() {
+        super();
+        Sound.loop("plot");                                                                                   //playing plot music
+    }
 
 
     //hint to move to level
@@ -64,7 +62,7 @@ public class PlotPane extends DefaultPane {
             return;                                                                                                     //check if plot is full on screen
 
 
-        this.stopMusic();                                                                                               //stop plot music
+        Sound.clearMem("plot");                                                                               //removing plot music from memory
         this.goToLevel = true;
     }
 
@@ -79,13 +77,6 @@ public class PlotPane extends DefaultPane {
     @Override
     protected ImageShape setBackgroundShape() {
         return BACKGROUND;
-    }
-
-
-    //setter of music
-    @Override
-    protected String setMusic() {
-        return PLOT_MUSIC;
     }
 
 

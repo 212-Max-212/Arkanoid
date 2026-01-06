@@ -5,79 +5,29 @@ import sk.upjs.jpaz2.Turtle;
 
 import java.awt.event.MouseEvent;
 
+import static org.example.Sound.turnedOn;
+
 public class MenuPane extends DefaultPane {
 
 
-    private static final ImageShape LOGO = new ImageShape(MenuPane.class.getResource("/game_logo.png"));          //image of logo
-    private static final ImageShape PLAY_BUTTON = new ImageShape(MenuPane.class.getResource("/play_button.png")); //image of play button
-    private static final ImageShape QUIT_BUTTON = new ImageShape(MenuPane.class.getResource("/quit_button.png")); //image of quit button
-    private static final ImageShape HINT = new ImageShape(MenuPane.class.getResource("/mouse_hint.png"));         //image of hint
-
-
-    private static final String MENU_MUSIC = "/sounds/menu.wav";                                                        //music path for menu
-
-
-    private static final int LOGO_HEIGHT = LOGO.getHeight();                                                            //logo height
-    private static final int BUTTON_WIDTH = PLAY_BUTTON.getWidth();                                                     //button width (play and quit buttons have same width)
-    private static final int BUTTON_HEIGHT = PLAY_BUTTON.getHeight();                                                   //button height (play and quit buttons have same height)
-    private static final int BUTTON_PLAY_Y = LOGO_HEIGHT / 2 + 300;                                                     //y coordinate for button play
-    private static final int BUTTON_QUIT_Y = BUTTON_PLAY_Y + 2 * BUTTON_HEIGHT;                                         //y coordinate for button quit
-    private static final int HINT_HEIGHT = HINT.getHeight();                                                            //hint height
-
-
+    private static final ImageShape SOUND_OFF = new ImageShape(MenuPane.class.getResource("/sound_off.png"));     //image of sound off button
+    private static final Turtle painter = new Turtle();                                                                 //making turtle
+    private static final int PLAY_QUIT_BUTTON_WIDTH = 160;                                                              //play and quit button width
+    private static final int PLAY_QUIT_BUTTON_HEIGHT = 80;                                                              //play and quit button height
+    private static final int SOUND_BUTTON_WIDTH_HEIGHT = 32;                                                            //sound on and off button width and height
+    private static final int SOUND_BUTTON_X = 608;                                                                      //x coordinate for sound on and off
+    private static final int SOUND_BUTTON_Y = 640;                                                                      //y coordinate for sound on and off
+    private static final double PLAY_QUIT_BUTTON_X = PANE_WIDTH / 2.0;                                                  //x coordinate for play and quit buttons
+    private static final int BUTTON_PLAY_Y = 364;                                                                       //y coordinate for button play
+    private static final int BUTTON_QUIT_Y = 524;                                                                       //y coordinate for button quit
     private boolean isPlayPressed = false;                                                                              //boolean for check if we pressed on play
 
 
     //MenuPane constructor
     public MenuPane() {
         super();
-        this.drawLogo();
-        this.drawButtons();
-        this.drawHint();
-    }
-
-
-    //drawing logo
-    public void drawLogo() {
-        Turtle painter = new Turtle();
-        painter.setShape(LOGO);
-        this.add(painter);
-        painter.setPosition(PANE_WIDTH / 2.0, LOGO_HEIGHT / 2.0 + 100);
-        painter.stamp();
-        this.remove(painter);
-    }
-
-
-    //mechanic for drawing buttons
-    public void drawButtons() {
-        Turtle painter = new Turtle();
-        this.add(painter);
-
-
-        //drawing play button
-        painter.setShape(PLAY_BUTTON);
-        painter.setPosition(PANE_WIDTH / 2.0, BUTTON_PLAY_Y);
-        painter.stamp();
-
-
-        //drawing quit button
-        painter.setShape(QUIT_BUTTON);
-        painter.setPosition(PANE_WIDTH / 2.0, BUTTON_QUIT_Y);
-        painter.stamp();
-
-
-        this.remove(painter);
-    }
-
-
-    //drawing control hint
-    public void drawHint() {
-        Turtle painter = new Turtle();
-        painter.setShape(HINT);
-        this.add(painter);
-        painter.setPosition(PANE_WIDTH / 2.0, PANE_HEIGHT - HINT_HEIGHT / 2.0);
-        painter.stamp();
-        this.remove(painter);
+        Sound.loop("menu");                                                                                   //playing music
+        painter.setShape(SOUND_OFF);                                                                                    //setting shape of sound off for turtle
     }
 
 
@@ -88,21 +38,41 @@ public class MenuPane extends DefaultPane {
 
 
     //check if inside button
-    private boolean isInsideButton(int x, int y, int centerY) {
-        return x >= (PANE_WIDTH - BUTTON_WIDTH) / 2.0 &&
-                x <= (PANE_WIDTH + BUTTON_WIDTH) / 2.0 &&
-                y >= centerY - BUTTON_HEIGHT / 2.0 &&
-                y <= centerY + BUTTON_HEIGHT / 2.0;
+    private boolean isInsideButton(int x, int y, double centerX, int centerY, int width, int height) {
+        return x >= centerX - width / 2.0 &&
+                x <= centerX + width / 2.0 &&
+                y >= centerY - height / 2.0 &&
+                y <= centerY + height / 2.0;
     }
 
 
     //check pressed button
     public void checkPressedButton(int x, int y) {
-        if (isInsideButton(x, y, BUTTON_QUIT_Y)) {                                                                      //checking if we pressed on quit button
+        if (isInsideButton(x, y,
+                PLAY_QUIT_BUTTON_X, BUTTON_QUIT_Y,
+                PLAY_QUIT_BUTTON_WIDTH, PLAY_QUIT_BUTTON_HEIGHT)) {                                                     //checking if we pressed on quit button
             System.exit(0);                                                                                       //quit
-        } else if (isInsideButton(x, y, BUTTON_PLAY_Y)) {                                                               //checking if we pressed on play button
+        } else if (isInsideButton(x, y,
+                PLAY_QUIT_BUTTON_X, BUTTON_PLAY_Y,
+                PLAY_QUIT_BUTTON_WIDTH, PLAY_QUIT_BUTTON_HEIGHT)) {                                                     //checking if we pressed on play button
             this.isPlayPressed = true;                                                                                  //play
-            this.stopMusic();                                                                                           //stop menu music
+            Sound.stop("menu");                                                                               //ending menu music
+            Sound.clearMem("menu");                                                                           //removing menu music from memory
+        } else if (isInsideButton(x, y,
+                SOUND_BUTTON_X, SOUND_BUTTON_Y,
+                SOUND_BUTTON_WIDTH_HEIGHT, SOUND_BUTTON_WIDTH_HEIGHT)) {                                                //checking if we pressed on sound button
+            turnedOn = !turnedOn;                                                                                       //turning on or off button
+
+
+            if (turnedOn) {
+                this.remove(painter);                                                                                   //removing sound off image
+                Sound.stop("menu");                                                                           //ending last loop
+                Sound.loop("menu");                                                                           //starting new loop
+            } else {
+                this.add(painter);                                                                                      //adding sound off image
+                painter.setPosition(SOUND_BUTTON_X, SOUND_BUTTON_Y);                                                    //setting position for turtle on sound image
+                Sound.stop("menu");                                                                           //ending loop
+            }
         }
     }
 
@@ -113,19 +83,5 @@ public class MenuPane extends DefaultPane {
         if (mouseEvent.getButton() == MouseEvent.BUTTON1) {
             this.checkPressedButton(x, y);
         }
-    }
-
-
-    //pressing buttons play or quit (for better experience)
-    @Override
-    protected void onMouseDragged(int x, int y, MouseEvent detail) {
-        this.checkPressedButton(x, y);
-    }
-
-
-    //setting menu music
-    @Override
-    protected String setMusic() {
-        return MENU_MUSIC;
     }
 }
