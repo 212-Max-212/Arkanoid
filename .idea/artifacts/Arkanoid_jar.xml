@@ -3,8 +3,8 @@
     <output-path>$PROJECT_DIR$/out/artifacts/Arkanoid_jar</output-path>
     <root id="archive" name="Arkanoid.jar">
       <element id="module-output" name="Arkanoid" />
-      <element id="extracted-dir" path="$MAVEN_REPOSITORY$/org/jetbrains/annotations/26.0.2-1/annotations-26.0.2-1.jar" path-in-jar="/" />
       <element id="extracted-dir" path="$MAVEN_REPOSITORY$/sk/upjs/jpaz2/1.1.1/jpaz2-1.1.1.jar" path-in-jar="/" />
+      <element id="extracted-dir" path="$MAVEN_REPOSITORY$/org/jetbrains/annotations/26.0.2-1/annotations-26.0.2-1.jar" path-in-jar="/" />
     </root>
   </artifact>
 </component>
