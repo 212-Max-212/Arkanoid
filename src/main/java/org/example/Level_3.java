@@ -9,14 +9,8 @@ public class Level_3 extends GamePane {
 
 
     private static final ImageShape BACKGROUND = new ImageShape(Level_3.class.getResource("/level_3.png"));       //background for Level_3
+    private static final String MUSIC = "level_3";                                                                      //name of level music
     private static final double BASE_Y = PANE_HEIGHT / 8.0;                                                             //center of y coordinate for adding aims
-
-
-    //Level_3 constructor
-    public Level_3() {
-        super();
-        Sound.loop("level_3");                                                                                //playing level music
-    }
 
 
     //drawing row
@@ -74,5 +68,12 @@ public class Level_3 extends GamePane {
     @Override
     protected ImageShape setBackgroundShape() {
         return BACKGROUND;
+    }
+
+
+    //setting music
+    @Override
+    protected String setMusic() {
+        return MUSIC;
     }
 }

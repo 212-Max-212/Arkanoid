@@ -9,13 +9,7 @@ public class Level_2 extends GamePane {
 
 
     private static final ImageShape BACKGROUND = new ImageShape(Level_2.class.getResource("/level_2.png"));       //background for Level_2
-
-
-    //Level_2 constructor
-    public Level_2() {
-        super();
-        Sound.loop("level_2");                                                                                //playing level music
-    }
+    private static final String MUSIC = "level_2";                                                                      //name of level music
 
 
     //drawing heart
@@ -59,5 +53,12 @@ public class Level_2 extends GamePane {
     @Override
     protected ImageShape setBackgroundShape() {
         return BACKGROUND;
+    }
+
+
+    //setting music
+    @Override
+    protected String setMusic() {
+        return MUSIC;
     }
 }
