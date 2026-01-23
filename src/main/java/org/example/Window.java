@@ -27,32 +27,13 @@ public class Window extends JPAZWindow {
     static class WinningPane extends DefaultPane {
 
 
+        private static final String MUSIC = "final";                                                                    //name of final music
         private boolean hasCompleted;                                                                                   //boolean to return to menu
-
-
-        //WinningPane constructor
-        public WinningPane() {
-            super();
-            Sound.loop("final");                                                                              //playing final music
-        }
-
-
-        //setting next level as plot
-        public void setToPlot() {
-            this.hasCompleted = true;
-
-
-            try (PrintWriter pw = new PrintWriter(LEVELS_FILE)) {
-                pw.println(0);
-            } catch (FileNotFoundException e) {
-                throw new RuntimeException("Failed to write level", e);
-            }
-        }
 
 
         //getter of return to menu
         public boolean isCompleted() {
-            return hasCompleted;
+            return this.hasCompleted;
         }
 
 
@@ -63,20 +44,18 @@ public class Window extends JPAZWindow {
         }
 
 
+        //setting music
+        @Override
+        protected String setMusic() {
+            return MUSIC;
+        }
+
+
         //going to menu
         @Override
         protected void onMouseClicked(int x, int y, MouseEvent detail) {
             if (detail.getButton() == MouseEvent.BUTTON1) {
-                this.setToPlot();
-            }
-        }
-
-
-        //going to menu (for better experience)
-        @Override
-        protected void onMouseDragged(int x, int y, MouseEvent detail) {
-            if (detail.getButton() == MouseEvent.BUTTON1) {
-                this.setToPlot();
+                this.hasCompleted = true;
             }
         }
     }
@@ -86,27 +65,27 @@ public class Window extends JPAZWindow {
     private static final ImageShape LOADING_SHAPE = new ImageShape(Window.class.getResource("/loading.png"));     //image of loading
     private static final ImageShape ICON_SHAPE = new ImageShape(Window.class.getResource("/icon.png"));           //image of icon
     private static final String LEVELS_FILE = "Levels.txt";                                                             //file to write data
-    private static final int GAME_LOOP_DELAY_MS = 200;                                                                  //delay for game loop
-    private static final int LOADING_DELAY_MS = 150;                                                                    //delay for loading
     private static final int WINDOW_WIDTH = LOADING_SHAPE.getWidth();                                                   //window width
     private static final int WINDOW_HEIGHT = LOADING_SHAPE.getHeight();                                                 //window height
+    private static final int GAME_LOOP_DELAY_MS = 200;                                                                  //delay for game loop
+    private static final int LOADING_DELAY_MS = 150;                                                                    //delay for loading
+    private static int levelNumber;                                                                                     //number of level
     private boolean gameLoop = true;                                                                                    //game loop running boolean
-    private int levelNumber;                                                                                            //number of level
 
 
     //Window constructor
     public Window(MenuPane menu) {
-        this.setSize(WINDOW_WIDTH, WINDOW_HEIGHT);
-        this.center();
-        this.bindTo(menu);
-        this.setResizable(false);
-        this.setIconImage(ICON_SHAPE);
-        this.setTitle("Menu");
-        this.gameLoop();
+        this.setSize(WINDOW_WIDTH, WINDOW_HEIGHT);                                                                      //setting window sizes
+        this.center();                                                                                                  //centring window
+        this.setResizable(false);                                                                                       //setting window unresizable
+        this.setIconImage(ICON_SHAPE);                                                                                  //setting icon image
+        this.setTitle("Menu");                                                                                          //setting title for menu
+        this.bindTo(menu);                                                                                              //binding to menu
+        this.gameLoop();                                                                                                //starting gameLoop
     }
 
 
-    //writing level number to file
+    //writing levelNumber to file
     private static void writeLevelToFile(int level) {
         try (PrintWriter pw = new PrintWriter(LEVELS_FILE)) {
             pw.println(level);
@@ -117,27 +96,27 @@ public class Window extends JPAZWindow {
 
 
     //check if levels file exist
-    private void isLevelsFileExists() {
-        File file = new File(LEVELS_FILE);
-        if (!file.exists()) {
-            Window.writeLevelToFile(-1);                                                                                //writing -1 to return to menu
+    private static void isLevelsFileExists() {
+        File file = new File(LEVELS_FILE);                                                                              //creating file to write levels
+        if (!file.exists()) {                                                                                           //if file didn't exist
+            levelNumber = -1;                                                                                           //setting levelNumber to -1
+            Window.writeLevelToFile(levelNumber);                                                                       //writing -1 to return to menu
         }
     }
 
 
-    //read level number from file
-    private void readLevelFromFile() {
-        isLevelsFileExists();
+    //read levelNumber from file
+    private static void readLevelFromFile() {
+        Window.isLevelsFileExists();                                                                                    //check if level file exist
+
+
+        if (levelNumber == -1)
+            return;                                                                                                     //check if file don`t existed we don`t need to read file
 
 
         try (Scanner sc = new Scanner(new File(LEVELS_FILE))) {
-            if (sc.hasNextInt()) {                                                                                      //if byte input
-                levelNumber = sc.nextInt();
-                if (levelNumber < 0 || levelNumber > 6) {                                                               //if wrong number input
-                    levelNumber = -1;
-                }
-            } else {                                                                                                    //if wrong input
-                levelNumber = -1;
+            if (sc.hasNextInt()) {
+                levelNumber = sc.nextInt();                                                                             //scanning levelNumber from level file
             }
         } catch (FileNotFoundException e) {
             throw new RuntimeException("Failed to read level", e);
@@ -147,33 +126,29 @@ public class Window extends JPAZWindow {
 
     //changing level
     private void changeLevel() {
-        if (this.getPane() instanceof GamePane) {
-            GamePane gamePane = (GamePane) this.getPane();
-            if (gamePane.isLevelCompleted()) {
-                Window.writeLevelToFile(levelNumber + 1);
-            }
-        }
+        if (this.getPane() instanceof GamePane && ((GamePane) this.getPane()).isLevelCompleted() ||                     //if current pane is GamePane and level is completed
+                this.getPane() instanceof PlotPane)                                                                     //or if current pane is PlotPane
+            Window.writeLevelToFile(levelNumber + 1);                                                                   //writing next level number
 
 
         this.bindTo(new Loading());                                                                                     //loading
-        readLevelFromFile();                                                                                            //setting levelNumber
-        DefaultPane level = createPaneForLevel(levelNumber);                                                            //making level
+        Window.readLevelFromFile();                                                                                     //setting levelNumber
+        DefaultPane level = Window.createPaneForLevel(levelNumber);                                                     //making level
         JPAZUtilities.delay(LOADING_DELAY_MS);                                                                          //delay for longer loading
         this.bindTo(level);                                                                                             //moving to level
         setTitle(level);                                                                                                //setting title
 
 
-        if (level instanceof PlotPane) {                                                                                //moving text for PlotPane
-            ((PlotPane) level).movingText();
-        }
+        if (level instanceof PlotPane)
+            ((PlotPane) level).movingText();                                                                            //moving text for PlotPane
     }
 
 
     //creating level from number in LEVELS_FILE
-    private DefaultPane createPaneForLevel(int level) {
+    private static DefaultPane createPaneForLevel(int level) {
 
 
-        //stopping music of levels
+        //stopping level music
         if (level >= 1 && level <= 6) {
             for (int i = 1; i <= 5; i++) {
                 Sound.clearMem("level_" + i);
@@ -183,7 +158,6 @@ public class Window extends JPAZWindow {
 
         switch (level) {
             case 0:
-                Window.writeLevelToFile(1);
                 return new PlotPane();
             case 1:
                 return new Level_1();
@@ -196,6 +170,7 @@ public class Window extends JPAZWindow {
             case 5:
                 return new Level_5();
             case 6:
+                Window.writeLevelToFile(0);
                 return new WinningPane();
             default:
                 Window.writeLevelToFile(0);
@@ -206,13 +181,13 @@ public class Window extends JPAZWindow {
 
     //setting title for levels
     private void setTitle(DefaultPane pane) {
-        if (pane instanceof PlotPane) {
+        if (pane instanceof PlotPane) {                                                                                 //title for plot
             this.setTitle("Plot");
-        } else if (pane instanceof MenuPane) {
+        } else if (pane instanceof MenuPane) {                                                                          //title for menu
             this.setTitle("Menu");
-        } else if (pane instanceof WinningPane) {
+        } else if (pane instanceof WinningPane) {                                                                       //title for final
             this.setTitle("Win");
-        } else {
+        } else {                                                                                                        //titles for levels
             this.setTitle("Level " + levelNumber);
         }
     }
@@ -242,28 +217,28 @@ public class Window extends JPAZWindow {
     }
 
 
-    //ending game loop
-    public void endLoop() {
-        gameLoop = false;
+    //game loop
+    private void gameLoop() {
+        while (this.gameLoop) {
+            if (this.shouldChangeLevel()) {                                                                             //check if we should change level
+                this.changeLevel();                                                                                     //change level
+            }
+            JPAZUtilities.delay(GAME_LOOP_DELAY_MS);                                                                    //delay for check to change level
+        }
+        System.exit(0);                                                                                           //closing game
     }
 
 
-    //game loop
-    private void gameLoop() {
-        while (gameLoop) {
-            if (shouldChangeLevel()) {
-                changeLevel();
-            }
-            JPAZUtilities.delay(GAME_LOOP_DELAY_MS);
-        }
-        System.exit(0);
+    //ending game loop
+    public void endLoop() {
+        this.gameLoop = false;
     }
 
 
     //main method to start
     public static void main(String[] args) {
-        File file = new File(LEVELS_FILE);
-        if (!file.exists()) {
+        File file = new File(LEVELS_FILE);                                                                              //creating file to write levels
+        if (!file.exists()) {                                                                                           //if file didn't exist
             Window.writeLevelToFile(0);                                                                                 //writing 0 to move to plot
         }
 
