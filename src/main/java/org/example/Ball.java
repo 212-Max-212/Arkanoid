@@ -13,12 +13,13 @@ public class Ball extends Turtle {
 
 
     private static final ImageShape BALL_SHAPE = new ImageShape(Ball.class.getResource("/ball.png"));             //image of ball
+    private static final String HIT_SOUND = "hit";                                                                      //hit sound
     public static final int BALL_RADIUS = BALL_SHAPE.getWidth() / 2;                                                    //ball radius
     private static final int VELOCITY = 5;                                                                              //velocity of ball
-    private double velocityX = 0;                                                                                       //X velocity
-    private double velocityY = -VELOCITY;                                                                               //Y velocity
     private static final double MAX_DISTANCE_TO_AIM =
             Math.sqrt(AIM_WIDTH * AIM_WIDTH + AIM_HEIGHT * AIM_HEIGHT) / 2.0 + BALL_RADIUS;                             //max distance to aim
+    private double velocityX = 0;                                                                                       //X velocity
+    private double velocityY = -VELOCITY;                                                                               //Y velocity
 
 
     //Ball constructor
@@ -33,16 +34,22 @@ public class Ball extends Turtle {
     }
 
 
+    //checking collision AABB
+    public boolean checkCollisionAABB(double centerX, double centerY, double width, double height) {
+        return this.getX() + BALL_RADIUS > centerX - width / 2.0 &&                                                     //check left side
+                this.getX() - BALL_RADIUS < centerX + width / 2.0 &&                                                    //check right side
+                this.getY() + BALL_RADIUS > centerY - height / 2.0 &&                                                   //check top side
+                this.getY() - BALL_RADIUS < centerY + height / 2.0;                                                     //check bottom side
+    }
+
+
     //collision with aims
     public boolean checkAimCollision(Aim aim) {
         if (aim == null || this.distanceTo(aim.getX(), aim.getY()) > MAX_DISTANCE_TO_AIM)
-            return false;                                                                                               //checking if aim is null or if it is near to ball
+            return false;                                                                                               //checking if aim is null or if it is far from ball
 
 
-        return this.getX() + BALL_RADIUS > aim.getX() - AIM_WIDTH / 2.0 &&
-                this.getX() - BALL_RADIUS < aim.getX() + AIM_WIDTH / 2.0 &&
-                this.getY() + BALL_RADIUS > aim.getY() - AIM_HEIGHT / 2.0 &&
-                this.getY() - BALL_RADIUS < aim.getY() + AIM_HEIGHT / 2.0;                                              //return true if was collision
+        return checkCollisionAABB(aim.getX(), aim.getY(), AIM_WIDTH, AIM_HEIGHT);                                       //check collision with aim
     }
 
 
@@ -52,28 +59,27 @@ public class Ball extends Turtle {
             return;                                                                                                     //check if aim is null
 
 
-        double aimX = aim.getX();                                                                                       //aim X center coordinate
-        double aimY = aim.getY();                                                                                       //aim Y center coordinate
-        double dx = Math.abs(this.getX() - aimX) - AIM_WIDTH / 2.0;                                                     //distance to center of x coordinate
-        double dy = Math.abs(this.getY() - aimY) - AIM_HEIGHT / 2.0;                                                    //distance to center of y coordinate
+        double aimCenterX = aim.getX();                                                                                 //aim X center coordinate
+        double aimCenterY = aim.getY();                                                                                 //aim Y center coordinate
+
+
+        double dx = Math.abs(this.getX() - aimCenterX) - AIM_WIDTH / 2.0;                                               //distance to center of x coordinate
+        double dy = Math.abs(this.getY() - aimCenterY) - AIM_HEIGHT / 2.0;                                              //distance to center of y coordinate
 
 
         if (dx > dy) {                                                                                                  //if hit from left or right side
-            if (aimX > this.getX()) {                                                                                   //if hit from left
+            if (aimCenterX > this.getX()) {                                                                             //if hit from left
                 this.velocityX = -Math.abs(this.velocityX);
             } else {                                                                                                    //if hit from right
                 this.velocityX = Math.abs(this.velocityX);
             }
         } else {                                                                                                        //if hit from top or bottom side
-            if (aimY > this.getY()) {                                                                                   //if hit from top
+            if (aimCenterY > this.getY()) {                                                                             //if hit from top
                 this.velocityY = -Math.abs(this.velocityY);
             } else {                                                                                                    //if hit from bottom
                 this.velocityY = Math.abs(this.velocityY);
             }
         }
-
-
-        Sound.play("hit");                                                                                    //playing hit sound
     }
 
 
@@ -81,11 +87,9 @@ public class Ball extends Turtle {
     public void wallBounce() {
         if (this.getX() + BALL_RADIUS >= PANE_WIDTH - WALL_SIZE) {                                                      //collision with right wall
             this.velocityX = -Math.abs(this.velocityX);                                                                 //bounce ball
-        }
-        if (this.getX() - BALL_RADIUS <= WALL_SIZE) {                                                                   //collision with left wall
+        } else if (this.getX() - BALL_RADIUS <= WALL_SIZE) {                                                            //collision with left wall
             this.velocityX = Math.abs(this.velocityX);                                                                  //bounce ball
-        }
-        if (this.getY() - BALL_RADIUS <= WALL_SIZE) {                                                                   //collision with top wall
+        } else if (this.getY() - BALL_RADIUS <= WALL_SIZE) {                                                            //collision with top wall
             this.velocityY = Math.abs(this.velocityY);                                                                  //bounce ball
         }
     }
@@ -98,7 +102,7 @@ public class Ball extends Turtle {
 
 
         double paddleTop = paddle.getY() - PADDLE_HEIGHT / 2.0;                                                         //paddle top coordinate
-        double ballBottom = getY() + BALL_RADIUS;
+        double ballBottom = getY() + BALL_RADIUS;                                                                       //ball bottom side
 
 
         if (ballBottom < paddleTop || this.getY() > paddleTop)
@@ -127,10 +131,14 @@ public class Ball extends Turtle {
             return;                                                                                                     //returning if there is no boss
 
 
+        //ball sides
         double ballLeft = getX() - BALL_RADIUS;
         double ballRight = getX() + BALL_RADIUS;
         double ballTop = getY() - BALL_RADIUS;
         double ballBottom = getY() + BALL_RADIUS;
+
+
+        //boss sides
         double bossLeft = boss.getX() - BOSS_WIDTH / 2.0 + BOSS_LEFT_BORDER;
         double bossRight = boss.getX() + BOSS_WIDTH / 2.0 - BOSS_RIGHT_BORDER;
         double bossTop = boss.getY() - BOSS_HEIGHT / 2.0 + BOSS_HEIGHT_BORDER;
@@ -138,35 +146,41 @@ public class Ball extends Turtle {
 
 
         if (ballRight < bossLeft || ballLeft > bossRight ||
-                ballBottom < bossTop || ballTop > bossBottom) {                                                         //if there was no bounce return
-            return;
-        }
+                ballBottom < bossTop || ballTop > bossBottom)
+            return;                                                                                                     //if there was no bounce return
 
 
-        double bounceX = Math.min(ballRight - bossLeft, bossRight - ballLeft);                                          //min of left and right collision
-        double bounceY = Math.min(ballBottom - bossTop, bossBottom - ballTop);                                          //min of top and bottom collision
+        double dX = Math.min(ballRight - bossLeft, bossRight - ballLeft);                                               //min of left and right collision
+        double dY = Math.min(ballBottom - bossTop, bossBottom - ballTop);                                               //min of top and bottom collision
 
 
-        if (bounceX < bounceY) {                                                                                        //if bounce from left or right
-            if (velocityX == 0 && this.getX() < bossLeft) {                                                             //fixing bounce problem for velocity 0
-                velocityX = -Math.abs(VELOCITY);
-            } else if (velocityX == 0 && this.getX() > bossRight) {                                                     //fixing bounce problem for velocity 0
-                velocityX = Math.abs(VELOCITY);
-            } else {                                                                                                    //bouncing
-                velocityX = -velocityX;
+        if (dX < dY) {                                                                                                  //if bounce from left or right
+            if (velocityX == 0) {                                                                                       //fixing bounce problem for velocity 0
+                if (this.getX() < boss.getX()) {                                                                        //bounce from left
+                    velocityX = -Math.abs(VELOCITY);
+                } else {                                                                                                //bounce from right
+                    velocityX = Math.abs(VELOCITY);
+                }
+            } else {                                                                                                    //default bouncing
+                if (this.getX() < boss.getX()) {                                                                        //bounce from left
+                    velocityX = -Math.abs(velocityX);
+                } else {                                                                                                //bounce from right
+                    velocityX = Math.abs(velocityX);
+                }
             }
         } else {                                                                                                        //if bounce from top or bottom
-            if (this.getY() > bossTop) {                                                                                //fixing bounce from top
+            if (this.getY() > boss.getY()) {                                                                            //bounce from top
                 velocityY = Math.abs(VELOCITY);
-            } else if (this.getY() < bossBottom) {                                                                      //fixing bounce from bottom
+            } else {                                                                                                    //bounce from bottom
                 velocityY = -Math.abs(VELOCITY);
-            } else {                                                                                                    //bouncing
-                velocityY = -velocityY;
             }
         }
 
 
-        Sound.play("hit");                                                                                    //playing hit sound
+        Sound.stop(HIT_SOUND);                                                                                          //stopping old hit sound
+        Sound.play(HIT_SOUND);                                                                                          //playing hit sound
+
+
         boss.takeDamage();                                                                                              //removing boss`s life
     }
 
