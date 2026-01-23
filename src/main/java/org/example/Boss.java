@@ -6,7 +6,7 @@ import sk.upjs.jpaz2.Turtle;
 public class Boss extends Turtle {
 
 
-    private static final ImageShape BOSS_SHAPE = new ImageShape(Boss.class.getResource("/dou.png"));              //image of boss
+    private static final ImageShape BOSS_SHAPE = new ImageShape(Boss.class.getResource("/doh.png"));              //image of boss
     public static final int BOSS_WIDTH = BOSS_SHAPE.getWidth();                                                         //boss width
     public static final int BOSS_HEIGHT = BOSS_SHAPE.getHeight();                                                       //boss height
     public static final int BOSS_LEFT_BORDER = 24;                                                                      //boss left border
@@ -23,7 +23,7 @@ public class Boss extends Turtle {
 
     //getter of lives
     public int getLives() {
-        return lives;
+        return this.lives;
     }
 
 

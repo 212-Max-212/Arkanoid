@@ -17,6 +17,7 @@ abstract class DefaultPane extends Pane {
     public DefaultPane() {
         this.resize(PANE_WIDTH, PANE_HEIGHT);                                                                           //changing size of pane
         this.drawBackground();                                                                                          //setting background
+        Sound.loop(this.setMusic());                                                                                    //setting music
     }
 
 
@@ -34,8 +35,14 @@ abstract class DefaultPane extends Pane {
     }
 
 
-    //changing background
+    //setting background
     protected ImageShape setBackgroundShape() {
         return BACKGROUND;
+    }
+
+
+    //setting music
+    protected String setMusic() {
+        return null;
     }
 }

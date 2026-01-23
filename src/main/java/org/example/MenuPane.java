@@ -11,7 +11,8 @@ public class MenuPane extends DefaultPane {
 
 
     private static final ImageShape SOUND_OFF = new ImageShape(MenuPane.class.getResource("/sound_off.png"));     //image of sound off button
-    private static final Turtle painter = new Turtle();                                                                 //making turtle
+    private static final String MUSIC = "menu";                                                                         //name of menu music
+    private final Turtle PAINTER;                                                                                       //making turtle
     private static final int PLAY_QUIT_BUTTON_WIDTH = 160;                                                              //play and quit button width
     private static final int PLAY_QUIT_BUTTON_HEIGHT = 80;                                                              //play and quit button height
     private static final int SOUND_BUTTON_WIDTH_HEIGHT = 32;                                                            //sound on and off button width and height
@@ -26,19 +27,13 @@ public class MenuPane extends DefaultPane {
     //MenuPane constructor
     public MenuPane() {
         super();
-        Sound.loop("menu");                                                                                   //playing music
-        painter.setShape(SOUND_OFF);                                                                                    //setting shape of sound off for turtle
-    }
-
-
-    //getter for play pressed
-    public boolean isPlayPressed() {
-        return isPlayPressed;
+        PAINTER = new Turtle();
+        PAINTER.setShape(SOUND_OFF);                                                                                    //setting shape of sound off for turtle
     }
 
 
     //check if inside button
-    private boolean isInsideButton(int x, int y, double centerX, int centerY, int width, int height) {
+    private boolean isInsideButton(int x, int y, double centerX, double centerY, int width, int height) {
         return x >= centerX - width / 2.0 &&
                 x <= centerX + width / 2.0 &&
                 y >= centerY - height / 2.0 &&
@@ -56,8 +51,7 @@ public class MenuPane extends DefaultPane {
                 PLAY_QUIT_BUTTON_X, BUTTON_PLAY_Y,
                 PLAY_QUIT_BUTTON_WIDTH, PLAY_QUIT_BUTTON_HEIGHT)) {                                                     //checking if we pressed on play button
             this.isPlayPressed = true;                                                                                  //play
-            Sound.stop("menu");                                                                               //ending menu music
-            Sound.clearMem("menu");                                                                           //removing menu music from memory
+            Sound.clearMem(MUSIC);                                                                                      //removing menu music from memory
         } else if (isInsideButton(x, y,
                 SOUND_BUTTON_X, SOUND_BUTTON_Y,
                 SOUND_BUTTON_WIDTH_HEIGHT, SOUND_BUTTON_WIDTH_HEIGHT)) {                                                //checking if we pressed on sound button
@@ -65,15 +59,27 @@ public class MenuPane extends DefaultPane {
 
 
             if (turnedOn) {
-                this.remove(painter);                                                                                   //removing sound off image
-                Sound.stop("menu");                                                                           //ending last loop
-                Sound.loop("menu");                                                                           //starting new loop
+                this.remove(PAINTER);                                                                                   //removing sound off image
+                Sound.loop(MUSIC);                                                                                      //starting new loop
             } else {
-                this.add(painter);                                                                                      //adding sound off image
-                painter.setPosition(SOUND_BUTTON_X, SOUND_BUTTON_Y);                                                    //setting position for turtle on sound image
-                Sound.stop("menu");                                                                           //ending loop
+                this.add(PAINTER);                                                                                      //adding sound off image
+                PAINTER.setPosition(SOUND_BUTTON_X, SOUND_BUTTON_Y);                                                    //setting position for turtle on sound image
+                Sound.stop(MUSIC);                                                                                      //stopping loop
             }
         }
+    }
+
+
+    //getter for play pressed
+    public boolean isPlayPressed() {
+        return this.isPlayPressed;
+    }
+
+
+    //setting music
+    @Override
+    protected String setMusic() {
+        return MUSIC;
     }
 
 

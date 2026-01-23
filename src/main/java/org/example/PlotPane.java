@@ -13,17 +13,13 @@ public class PlotPane extends DefaultPane {
     private static final ImageShape BACKGROUND = new ImageShape(PlotPane.class.getResource("/arkanoid.png"));     //image of background
     private static final ImageShape PLOT_SHAPE = new ImageShape(PlotPane.class.getResource("/plot.png"));         //image of plot
     private static final ImageShape SKIP_HINT = new ImageShape(PlotPane.class.getResource("/skip_hint.png"));     //image of skip hint
+    private static final String MUSIC = "plot";                                                                         //name of plot music
+    private static final Turtle PLOT = new Turtle();                                                                    //making turtle to show text
     private static final int HINT_WIDTH = SKIP_HINT.getWidth();                                                         //hint width
     private static final int HINT_HEIGHT = SKIP_HINT.getHeight();                                                       //hint height
-    private final Turtle plot = new Turtle();                                                                           //making turtle to show text
+    private static final int ANIMATION_DELAY_MS = 50;                                                                   //animation delay
+    private static final int ANIMATION_SPEED = 2;                                                                       //animation speed
     private boolean goToLevel;                                                                                          //boolean to go to level
-
-
-    //PlotPane constructor
-    public PlotPane() {
-        super();
-        Sound.loop("plot");                                                                                   //playing plot music
-    }
 
 
     //hint to move to level
@@ -39,37 +35,37 @@ public class PlotPane extends DefaultPane {
 
     //plot moving
     public void movingText() {
-        this.plot.setShape(PLOT_SHAPE);
-        this.add(this.plot);
-        this.plot.setY(PANE_HEIGHT + PANE_HEIGHT / 2.0);                                                                //setting plot under window to move it upper
+        PLOT.setShape(PLOT_SHAPE);
+        this.add(PLOT);
+        PLOT.setY(PANE_HEIGHT * 1.5);                                                                                   //setting plot under window to move it upper
 
 
-        while (this.plot.getY() >= PANE_HEIGHT / 2.0) {                                                                 //animating plot before it isn`t full on screen
-            JPAZUtilities.delay(50);
-            this.plot.setY(plot.getY() - 2);
+        while (PLOT.getY() >= PANE_HEIGHT / 2.0) {                                                                      //animating plot before it isn`t full on screen
+            JPAZUtilities.delay(ANIMATION_DELAY_MS);
+            PLOT.setY(PLOT.getY() - ANIMATION_SPEED);
         }
-        this.plot.stamp();                                                                                              //drawing plot image
-        this.remove(this.plot);
 
 
-        this.addHint();
+        PLOT.stamp();                                                                                                   //drawing plot image
+        this.remove(PLOT);
+        this.addHint();                                                                                                 //adding hint on screen
     }
 
 
     //go to level
     public void goToLevel() {
-        if (this.plot.getY() > PANE_HEIGHT / 2.0)
+        if (PLOT.getY() > PANE_HEIGHT / 2.0)
             return;                                                                                                     //check if plot is full on screen
 
 
-        Sound.clearMem("plot");                                                                               //removing plot music from memory
-        this.goToLevel = true;
+        Sound.clearMem(MUSIC);                                                                                          //removing plot music from memory
+        this.goToLevel = true;                                                                                          //setting go to level to true
     }
 
 
     //getter of goToLevel
     public boolean isGoToLevel() {
-        return goToLevel;
+        return this.goToLevel;
     }
 
 
@@ -80,11 +76,18 @@ public class PlotPane extends DefaultPane {
     }
 
 
+    //setting music
+    @Override
+    protected String setMusic() {
+        return MUSIC;
+    }
+
+
     //debugging tool for skip plot animation
     @Override
     protected void onKeyPressed(KeyEvent e) {
         if (e.getKeyCode() == KeyEvent.VK_SPACE) {
-            plot.setY(PANE_HEIGHT / 2.0);
+            PLOT.setY(PANE_HEIGHT / 2.0);
         }
     }
 
@@ -93,16 +96,7 @@ public class PlotPane extends DefaultPane {
     @Override
     protected void onMouseClicked(int x, int y, MouseEvent detail) {
         if (detail.getButton() == MouseEvent.BUTTON1) {
-            goToLevel();
-        }
-    }
-
-
-    //going to level (for better experience)
-    @Override
-    protected void onMouseDragged(int x, int y, MouseEvent detail) {
-        if (detail.getButton() == MouseEvent.BUTTON1) {
-            goToLevel();
+            this.goToLevel();
         }
     }
 }

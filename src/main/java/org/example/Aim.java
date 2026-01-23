@@ -45,6 +45,6 @@ public class Aim extends Turtle {
 
     //getter of breakable of aim
     public boolean isBreakable() {
-        return isBreakable;
+        return this.isBreakable;
     }
 }
