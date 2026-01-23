@@ -18,25 +18,30 @@ public class GamePane extends DefaultPane {
     private static final ImageShape LIFE_SHAPE = new ImageShape(GamePane.class.getResource("/life.png"));         //image of life
     private static final ImageShape LOSE_SHAPE = new ImageShape(GamePane.class.getResource("/lose_text.png"));    //image of lose text
     private static final ImageShape WIN_SHAPE = new ImageShape(GamePane.class.getResource("/win_text.png"));      //image of win text
-    private static final int TICK_PERIOD_MS = 8;                                                                        //tick period
+    private static final String FALL_SOUND = "fall";                                                                    //fall sound
+    private static final String LOSE_SOUND = "lose";                                                                    //lose sound
+    private static final String WIN_SOUND = "win";                                                                      //win sound
+    private static final String HIT_SOUND = "hit";                                                                      //hit sound
     private static final int LIFE_WIDTH = LIFE_SHAPE.getWidth();                                                        //width of life
     private static final int PADDLE_LEVEL_HEIGHT = LIFE_SHAPE.getHeight() + 1;                                          //height of paddle from bottom
+    private static final int TICK_PERIOD_MS = 8;                                                                        //tick period
     private boolean restartLevel;                                                                                       //boolean for checking if we need to restart level
     private boolean levelCompleted;                                                                                     //boolean for checking if we completed level
     private boolean ballReleased;                                                                                       //boolean for checking if ball is released
     private int aimCount;                                                                                               //count of breakable aims
     private int countOfLives = 5;                                                                                       //count of ball lives
-    private final Turtle[] lives = new Turtle[this.countOfLives];                                                       //adding lives
+    private final Turtle[] lives;                                                                                       //adding lives
     private final List<Aim> aims;                                                                                       //List of aims
     private Paddle paddle;                                                                                              //making paddle
     private Ball ball;                                                                                                  //making ball
-    private Boss boss;
+    private Boss boss;                                                                                                  //making boss
 
 
     //GamePane constructor
     public GamePane() {
         super();
-        aims = new ArrayList<>();                                                                                       //initialize aims
+        this.aims = new ArrayList<>();                                                                                  //initialize aims
+        this.lives = new Turtle[this.countOfLives];                                                                     //initialize lives
         this.drawLives();                                                                                               //drawing lives
         this.addBoss();                                                                                                 //adding boss
         this.addPaddle();                                                                                               //adding paddle
@@ -82,8 +87,7 @@ public class GamePane extends DefaultPane {
 
     //setting ball on paddle
     public void setBallOnPaddle() {
-        this.ball.setPosition(this.paddle.getX(),
-                this.paddle.getY() - PADDLE_HEIGHT / 2.0 - BALL_RADIUS);
+        this.ball.setPosition(this.paddle.getX(), this.paddle.getY() - PADDLE_HEIGHT / 2.0 - BALL_RADIUS);
     }
 
 
@@ -94,15 +98,15 @@ public class GamePane extends DefaultPane {
 
     //counting breakable aims
     public void countBreakableAims() {
-        for (Aim aim : aims) {
-            if (aim.isBreakable()) {
-                this.aimCount++;
+        for (Aim aim : this.aims) {                                                                                     //iterating through aims
+            if (aim.isBreakable()) {                                                                                    //checking is aim breakable
+                this.aimCount++;                                                                                        //counting breakable aims
             }
         }
     }
 
 
-    //creating aim on position x y
+    //creating aim
     public void createAim(double x, double y, int yrgb, boolean isBreakable) {
         Aim aim = new Aim(isBreakable, yrgb);
         this.add(aim);
@@ -113,16 +117,16 @@ public class GamePane extends DefaultPane {
 
     //removing all aims from Pane
     public void removeAll() {
-        for (Aim aim : aims) {
-            this.remove(aim);
+        for (Aim aim : this.aims) {                                                                                     //iterating through aims
+            this.remove(aim);                                                                                           //removing aim from pane
         }
-        aims.clear();
+        this.aims.clear();                                                                                              //clearing List of aims
     }
 
 
     //checking collisions with aims
     public void aimCollision() {
-        Iterator<Aim> it = aims.iterator();                                                                             //iterations through aims
+        Iterator<Aim> it = this.aims.iterator();                                                                        //iterations through aims
 
 
         while (it.hasNext()) {                                                                                          //check if we have aims to check
@@ -137,6 +141,10 @@ public class GamePane extends DefaultPane {
                     this.checkWin();                                                                                    //check win
                 }
                 this.ball.aimBounce(aim);                                                                               //bounce from aim
+
+
+                Sound.stop(HIT_SOUND);                                                                                  //stopping old hit sound
+                Sound.play(HIT_SOUND);                                                                                  //playing hit sound
             }
         }
     }
@@ -154,35 +162,36 @@ public class GamePane extends DefaultPane {
         this.ball.setVelocityX(0);                                                                                      //setting velocityX 0 to move it straight to top
         this.countOfLives = this.countOfLives - 1;                                                                      //removing 1 life of ball
         this.remove(this.lives[this.countOfLives]);                                                                     //removing life
-        Sound.play("fall");                                                                                   //playing fall sound
+        Sound.play(FALL_SOUND);                                                                                         //playing fall sound
         this.checkLose();                                                                                               //check lose
     }
 
 
     //losing mechanic
     public void checkLose() {
-        if (this.countOfLives != 0)                                                                                     //check if ball has life
-            return;
+        if (this.countOfLives != 0)
+            return;                                                                                                     //check if ball has life
+
+
         this.endOfLevel(LOSE_SHAPE);                                                                                    //showing lose image
-        Sound.play("lose");                                                                                   //playing lose sound
+        Sound.play(LOSE_SOUND);                                                                                         //playing lose sound
     }
 
 
     //winning mechanic
     public void checkWin() {
-        if (aimCount != 0) {
+        if (this.aimCount != 0)
             return;                                                                                                     //check if there are aims
-        }
 
 
         this.endOfLevel(WIN_SHAPE);                                                                                     //showing win image
-        Sound.play("win");                                                                                    //playing win sound
+        Sound.play(WIN_SOUND);                                                                                          //playing win sound
     }
 
 
     //end of level and draw text
     public void endOfLevel(ImageShape image) {
-        this.ballReleased = false;                                                                                      //setting ballReleased
+        this.ballReleased = false;                                                                                      //setting ballReleased to false
         this.remove(this.ball);                                                                                         //removing ball
         this.remove(this.paddle);                                                                                       //removing paddle
         this.removeAll();                                                                                               //removing all to see full image
@@ -230,13 +239,13 @@ public class GamePane extends DefaultPane {
 
     //method for moving paddle
     public void movingPaddle(int x) {
-        if (aimCount == 0 || this.countOfLives == 0)
-            return;                                                                                                     //if level ended
-        if (x < PADDLE_WIDTH / 2.0 + WALL_SIZE) {                                                                       //if paddle near left board
-            this.paddle.setX(PADDLE_WIDTH / 2.0 + WALL_SIZE);
-        } else {                                                                                                        //if paddle between boards or near to right board
-            this.paddle.setX(Math.min(x, PANE_WIDTH - PADDLE_WIDTH / 2.0 - WALL_SIZE));
-        }
+        if (this.aimCount == 0 || this.countOfLives == 0)                                                               //if level ended
+            return;
+
+
+        this.paddle.setX(                                                                                               //setting paddle position between left and right walls
+                Math.max(PADDLE_WIDTH / 2.0 + WALL_SIZE,
+                        Math.min(x, PANE_WIDTH - PADDLE_WIDTH / 2.0 - WALL_SIZE)));
 
 
         if (!this.ballReleased) {                                                                                       //setting ball coordinate before releasing
@@ -252,32 +261,24 @@ public class GamePane extends DefaultPane {
     }
 
 
-    //moving paddle and releasing ball (for better experience)
-    @Override
-    protected void onMouseDragged(int x, int y, MouseEvent detail) {
-        this.movingPaddle(x);
-        this.ballReleased = true;
-    }
-
-
     //releasing ball
     @Override
     protected void onMouseClicked(int x, int y, MouseEvent detail) {
-        if (detail.getButton() == MouseEvent.BUTTON1 && (aimCount != 0 || this.countOfLives != 0)) {                    //if pressed lmb and level in`t ended
+        if (detail.getButton() == MouseEvent.BUTTON1 && (this.aimCount != 0 || this.countOfLives != 0)) {               //if pressed lmb and level isn`t ended
             this.ballReleased = true;
         }
 
 
         //debugging tools
         else if (detail.getButton() == MouseEvent.BUTTON3 && detail.isAltDown()) {
-            if (aimCount == 0) return;
+            if (this.aimCount == 0) return;
             this.removeAll();
             this.aimCount = 0;
             this.checkWin();
             return;
         }                                  //win
         if (detail.getButton() == MouseEvent.BUTTON3 && detail.isControlDown()) {
-            if (countOfLives == 0) return;
+            if (this.countOfLives == 0) return;
             for (int i = 0; i < this.countOfLives; i++) {
                 this.remove(this.lives[i]);
             }
@@ -291,7 +292,7 @@ public class GamePane extends DefaultPane {
     @Override
     protected void onKeyPressed(KeyEvent e) {
         if (e.getKeyCode() == KeyEvent.VK_SPACE) {                                                                      //when we pressed on spase
-            if (aimCount == 0) {                                                                                        //check if win
+            if (this.aimCount == 0) {                                                                                   //check if win
                 this.levelCompleted = true;
             } else if (this.countOfLives == 0) {                                                                        //check if lose
                 this.restartLevel = true;
