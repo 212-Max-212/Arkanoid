@@ -11,41 +11,42 @@ import java.util.Map;
 public class Sound {
 
 
-    private static final String MENU_MUSIC = "/sounds/menu.wav";                                                        //music path for menu
-    private static final String FINAL_MUSIC = "/sounds/final.wav";                                                      //winning music
-    private static final String WIN_SOUND = "/sounds/win.wav";                                                          //win sound
-    private static final String LOSE_SOUND = "/sounds/lose.wav";                                                        //lose sound
-    private static final String FALL_SOUND = "/sounds/fall.wav";                                                        //fall sound
-    private static final String LEVEL_1_MUSIC = "/sounds/level_1.wav";                                                  //music path for Level_1
-    private static final String LEVEL_2_MUSIC = "/sounds/level_2.wav";                                                  //music path for Level_2
-    private static final String LEVEL_3_MUSIC = "/sounds/level_3.wav";                                                  //music path for Level_3
-    private static final String LEVEL_4_MUSIC = "/sounds/level_4.wav";                                                  //music path for Level_4
-    private static final String LEVEL_5_MUSIC = "/sounds/level_5.wav";                                                  //music path for Level_5
-    private static final String PLOT_MUSIC = "/sounds/plot.wav";                                                        //music path for plot
-    private static final String HIT_SOUND = "/sounds/hit.wav";                                                          //hit sound
+    //sounds paths
+    private static final String MENU_MUSIC_PATH = "/sounds/menu.wav";
+    private static final String FINAL_MUSIC_PATH = "/sounds/final.wav";
+    private static final String WIN_SOUND_PATH = "/sounds/win.wav";
+    private static final String LOSE_SOUND_PATH = "/sounds/lose.wav";
+    private static final String FALL_SOUND_PATH = "/sounds/fall.wav";
+    private static final String LEVEL_1_MUSIC_PATH = "/sounds/level_1.wav";
+    private static final String LEVEL_2_MUSIC_PATH = "/sounds/level_2.wav";
+    private static final String LEVEL_3_MUSIC_PATH = "/sounds/level_3.wav";
+    private static final String LEVEL_4_MUSIC_PATH = "/sounds/level_4.wav";
+    private static final String LEVEL_5_MUSIC_PATH = "/sounds/level_5.wav";
+    private static final String PLOT_MUSIC_PATH = "/sounds/plot.wav";
+    private static final String HIT_SOUND_PATH = "/sounds/hit.wav";
 
 
-    private static final Map<String, Clip> clips = new HashMap<>();                                                     //map of names and sounds clips
-    private static final Map<String, String> soundPaths = new HashMap<>();                                              //map of names and sounds paths
+    private static final Map<String, Clip> NAME_CLIP_MAP = new HashMap<>();                                             //map of names and sounds clips
+    private static final Map<String, String> NAME_PATH_MAP = new HashMap<>();                                           //map of names and sounds paths
 
 
-    public static boolean turnedOn = true;                                                                              //to turn on or turn off sound
+    public static boolean turnedOn = true;                                                                              //boolean to turn on or turn off sound
 
 
-    //writing to soundPaths music names and paths
+    //writing to NAME_PATH_MAP music names and paths
     static {
-        soundPaths.put("win", WIN_SOUND);
-        soundPaths.put("lose", LOSE_SOUND);
-        soundPaths.put("fall", FALL_SOUND);
-        soundPaths.put("hit", HIT_SOUND);
-        soundPaths.put("menu", MENU_MUSIC);
-        soundPaths.put("final", FINAL_MUSIC);
-        soundPaths.put("plot", PLOT_MUSIC);
-        soundPaths.put("level_1", LEVEL_1_MUSIC);
-        soundPaths.put("level_2", LEVEL_2_MUSIC);
-        soundPaths.put("level_3", LEVEL_3_MUSIC);
-        soundPaths.put("level_4", LEVEL_4_MUSIC);
-        soundPaths.put("level_5", LEVEL_5_MUSIC);
+        NAME_PATH_MAP.put("win", WIN_SOUND_PATH);
+        NAME_PATH_MAP.put("lose", LOSE_SOUND_PATH);
+        NAME_PATH_MAP.put("fall", FALL_SOUND_PATH);
+        NAME_PATH_MAP.put("hit", HIT_SOUND_PATH);
+        NAME_PATH_MAP.put("menu", MENU_MUSIC_PATH);
+        NAME_PATH_MAP.put("final", FINAL_MUSIC_PATH);
+        NAME_PATH_MAP.put("plot", PLOT_MUSIC_PATH);
+        NAME_PATH_MAP.put("level_1", LEVEL_1_MUSIC_PATH);
+        NAME_PATH_MAP.put("level_2", LEVEL_2_MUSIC_PATH);
+        NAME_PATH_MAP.put("level_3", LEVEL_3_MUSIC_PATH);
+        NAME_PATH_MAP.put("level_4", LEVEL_4_MUSIC_PATH);
+        NAME_PATH_MAP.put("level_5", LEVEL_5_MUSIC_PATH);
     }
 
 
@@ -56,128 +57,116 @@ public class Sound {
 
     //initialize sounds
     public static void initialize(String soundName) {
-        if (!turnedOn || soundName == null || clips.containsKey(soundName)) {                                           //do not initialize if sound is turned off or if wrong name
-            return;                                                                                                     //or if it is initialized
-        }
-
-
-        String path = soundPaths.get(soundName);                                                                        //getting path of sound by name
-        if (path == null) {                                                                                             //checking if it isn`t wrong path
+        if (!turnedOn ||                                                                                                //do not initialize if sound is turned off
+                soundName == null ||                                                                                    //or if wrong sound name
+                NAME_CLIP_MAP.containsKey(soundName))                                                                   //or if it is initialized
             return;
-        }
+
+
+        String path = NAME_PATH_MAP.get(soundName);                                                                     //getting path of sound by name
+        if (path == null)                                                                                               //checking if path exist
+            return;
 
 
         Clip clip = loadClip(path);                                                                                     //loading clip from path
         if (clip != null) {                                                                                             //if right clip
-            clips.put(soundName, clip);                                                                                 //putting clip and name to map
+            NAME_CLIP_MAP.put(soundName, clip);                                                                         //putting clip and name to map
         }
     }
 
 
     //loading clip from path
     private static Clip loadClip(String path) {
-        if (path == null) {                                                                                             //if wrong path
-            return null;
-        }
+        if (path == null)
+            return null;                                                                                                //if wrong path
 
 
         try {
-            InputStream input = Sound.class.getResourceAsStream(path);                                                  //getting audio as input
+            InputStream input = Sound.class.getResourceAsStream(path);                                                  //loading sound file from resources as stream
 
 
-            if (input == null) {                                                                                        //if wrong audio
-                return null;
-            }
+            if (input == null)
+                return null;                                                                                            //if sound file not found
 
 
-            BufferedInputStream bufferedIn = new BufferedInputStream(input);                                            //buffering audio
-            AudioInputStream audioStream = AudioSystem.getAudioInputStream(bufferedIn);                                 //making input as audio
-            Clip clip = AudioSystem.getClip();                                                                          //initialize clip
-            clip.open(audioStream);                                                                                     //opening clip
+            BufferedInputStream bufferedIn = new BufferedInputStream(input);                                            //wrapping stream in buffer for efficient reading
+            AudioInputStream audioStream = AudioSystem.getAudioInputStream(bufferedIn);                                 //converting stream to audio format
+            Clip clip = AudioSystem.getClip();                                                                          //creating empty audio clip object
+            clip.open(audioStream);                                                                                     //loading audio data into clip memory
 
 
-            return clip;                                                                                                //returning clip from path
+            return clip;
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
     }
 
 
-    //playing sound
-    public static void play(String soundName) {
-        if (!turnedOn || soundName == null) {                                                                           //if sounds turned off or wrong name
-            return;
-        }
+    //correcting sound before starting
+    private static Clip correctingBeforePlaying(String soundName) {
+        if (!turnedOn || soundName == null)
+            return null;                                                                                                //if sounds turned off or wrong name
 
 
-        if (!clips.containsKey(soundName)) {                                                                            //if clip is not initialized
-            initialize(soundName);
-        }
+        if (!NAME_CLIP_MAP.containsKey(soundName))
+            initialize(soundName);                                                                                      //if clip is not initialized
 
 
-        Clip clip = clips.get(soundName);                                                                               //initialize clip
-        if (clip == null) {                                                                                             //for wrong sound
-            return;
-        }
+        Clip clip = NAME_CLIP_MAP.get(soundName);                                                                       //initialize clip
 
 
         clip.stop();                                                                                                    //stopping sound
         clip.setFramePosition(0);                                                                                       //starting sound from beginning
+        return clip;
+    }
+
+
+    //playing sound
+    public static void play(String soundName) {
+        Clip clip = Sound.correctingBeforePlaying(soundName);
+        if (clip == null)
+            return;                                                                                                     //correcting problem if clip is null
         clip.start();                                                                                                   //playing sound
     }
 
 
     //looping sound
     public static void loop(String soundName) {
-        if (!turnedOn || soundName == null) {                                                                           //if sounds turned off or wrong name
-            return;
-        }
-
-
-        if (!clips.containsKey(soundName)) {                                                                            //if clip is not initialized
-            initialize(soundName);
-        }
-
-
-        Clip clip = clips.get(soundName);                                                                               //initialize clip
-        if (clip == null) {                                                                                             //for wrong sound
-            return;
-        }
-
+        Clip clip = Sound.correctingBeforePlaying(soundName);
+        if (clip == null)
+            return;                                                                                                     //correcting problem if clip is null
         clip.loop(Clip.LOOP_CONTINUOUSLY);                                                                              //looping sound
     }
 
 
     //stopping music
     public static void stop(String soundName) {
-        if (soundName == null) {                                                                                        //if wrong name
-            return;
-        }
+        if (soundName == null)
+            return;                                                                                                     //if wrong name
 
-        Clip clip = clips.get(soundName);                                                                               //initialize clip
-        if (clip != null) {
+
+        Clip clip = NAME_CLIP_MAP.get(soundName);                                                                       //initialize clip
+        if (clip != null)
             clip.stop();                                                                                                //stopping clip
-        }
     }
 
 
     //stopping all music
     public static void stopAll() {
-        for (Clip clip : clips.values()) {                                                                              //going through all clips for stop them
-            if (clip != null) {
+        for (Clip clip : NAME_CLIP_MAP.values()) {                                                                      //going through all clips for stop them
+            if (clip != null)
                 clip.stop();                                                                                            //stopping clip
-            }
         }
     }
 
 
     //clearing sound from memory
     public static void clearMem(String soundName) {
-        if (soundName == null) {                                                                                        //if wrong name
-            return;
-        }
+        if (soundName == null)
+            return;                                                                                                     //if wrong name
 
-        Clip clip = clips.remove(soundName);                                                                            //removing clip
+
+        Clip clip = NAME_CLIP_MAP.remove(soundName);                                                                    //removing clip from map
         if (clip != null) {
             clip.stop();                                                                                                //stopping clip
             clip.close();                                                                                               //closing clip
