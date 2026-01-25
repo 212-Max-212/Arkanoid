@@ -2,6 +2,7 @@ package org.example;
 
 import sk.upjs.jpaz2.*;
 
+import java.awt.event.KeyEvent;
 import java.awt.event.MouseEvent;
 import java.io.File;
 import java.io.FileNotFoundException;
@@ -51,10 +52,26 @@ public class Window extends JPAZWindow {
         }
 
 
-        //going to menu
+        //ending game
         @Override
         protected void onMouseClicked(int x, int y, MouseEvent detail) {
             if (detail.getButton() == MouseEvent.BUTTON1) {
+                this.hasCompleted = true;
+            }
+        }
+
+
+        //ending game
+        @Override
+        protected void onMouseDragged(int x, int y, MouseEvent detail) {
+            this.hasCompleted = true;
+        }
+
+
+        //ending game
+        @Override
+        protected void onKeyPressed(KeyEvent e) {
+            if (e.getKeyCode() == KeyEvent.VK_SPACE) {                                                                  //if pressed on spase
                 this.hasCompleted = true;
             }
         }
