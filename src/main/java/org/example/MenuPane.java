@@ -83,11 +83,18 @@ public class MenuPane extends DefaultPane {
     }
 
 
-    //pressing buttons play or quit
+    //pressing buttons
     @Override
     protected void onMouseClicked(int x, int y, MouseEvent mouseEvent) {
         if (mouseEvent.getButton() == MouseEvent.BUTTON1) {
             this.checkPressedButton(x, y);
         }
+    }
+
+
+    //pressing buttons
+    @Override
+    protected void onMouseDragged(int x, int y, MouseEvent detail) {
+        this.checkPressedButton(x, y);
     }
 }

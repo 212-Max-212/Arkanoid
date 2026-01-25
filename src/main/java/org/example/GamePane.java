@@ -288,7 +288,18 @@ public class GamePane extends DefaultPane {
     }
 
 
-    //to control moving to next level
+    //moving paddle and releasing ball
+    @Override
+    protected void onMouseDragged(int x, int y, MouseEvent detail) {
+        if (this.aimCount != 0 || this.countOfLives != 0) {                                                             //if pressed lmb and level isn`t ended
+            this.ballReleased = true;
+        }
+
+        this.movingPaddle(x);
+    }
+
+
+    //to control moving to next level and releasing ball
     @Override
     protected void onKeyPressed(KeyEvent e) {
         if (e.getKeyCode() == KeyEvent.VK_SPACE) {                                                                      //when we pressed on spase
@@ -296,6 +307,9 @@ public class GamePane extends DefaultPane {
                 this.levelCompleted = true;
             } else if (this.countOfLives == 0) {                                                                        //check if lose
                 this.restartLevel = true;
+            }
+            if (this.aimCount != 0 || this.countOfLives != 0) {                                                         //releasing ball if level isn`t ended and pressed spase
+                this.ballReleased = true;
             }
         }
     }

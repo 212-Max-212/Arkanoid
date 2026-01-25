@@ -137,10 +137,6 @@ public class Window extends JPAZWindow {
         JPAZUtilities.delay(LOADING_DELAY_MS);                                                                          //delay for longer loading
         this.bindTo(level);                                                                                             //moving to level
         setTitle(level);                                                                                                //setting title
-
-
-        if (level instanceof PlotPane)
-            ((PlotPane) level).movingText();                                                                            //moving text for PlotPane
     }
 
 
