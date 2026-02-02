@@ -8,31 +8,35 @@ import static org.example.Aim.AIM_WIDTH;
 public class Level_1 extends GamePane {
 
 
-    private static final ImageShape BACKGROUND = new ImageShape(Level_1.class.getResource("/level_1.png"));       //background for Level_1
+    private static final ImageShape BACKGROUND = new ImageShape(Level_1.class.getResource("/images/levels/level_1.png"));//background for Level_1
     private static final String MUSIC = "level_1";                                                                      //name of level music
 
 
     //drawing lines
     @Override
-    public void addAims() {
-        int aims = (PANE_WIDTH - 2 * WALL_SIZE - AIM_WIDTH) / AIM_WIDTH;                                                //count of aims in row
+    protected void addAims() {
+        int countOfAimsInRow = (PANE_WIDTH - 2 * WALL_SIZE - AIM_WIDTH) / AIM_WIDTH;                                    //count of aims in row
         double availableHeight = PANE_HEIGHT / 2.0 - WALL_SIZE - AIM_HEIGHT;                                            //available height to rows
         int totalRows = (int) (availableHeight / AIM_HEIGHT);                                                           //count of all rows for height
-        int rows = totalRows / 2;                                                                                       //count of rows
 
 
-        for (int aim = 0; aim < aims; aim++) {                                                                          //drawing lines
-            for (int row = 0; row < rows; row++) {                                                                      //drawing not even rows
-                createAim(AIM_WIDTH * (1.5 + aim),                                                                   //drawing aims on not even rows
-                        PANE_HEIGHT / 2.0 - AIM_HEIGHT * row * 2,
-                        row, true);
+        for (int row = 0; row < totalRows / 2; row++) {                                                                 //cycle for drawing rows
+            for (int currentAim = 0; currentAim < countOfAimsInRow; currentAim++) {                                     //cycle for drawing aims
+                createAim(                                                                                              //drawing aims on not even rows
+                        AIM_WIDTH * (1.5 + currentAim),                                                                 //x coordinate
+                        PANE_HEIGHT / 2.0 - AIM_HEIGHT * row * 2,                                                       //y coordinate
+                        row,                                                                                            //color
+                        true                                                                                            //breakable
+                );
 
 
-                if (aim + 1 != aims) {                                                                                  //don`t draw last aim to correct form
-                    createAim(AIM_WIDTH * (2 + aim),                                                                 //drawing aims on even rows
-                            PANE_HEIGHT / 2.0 - AIM_HEIGHT * (row * 2 + 1),
-                            row, true);
-                }
+                if (currentAim + 1 != countOfAimsInRow)                                                                 //don`t draw last aim to correct form
+                    createAim(                                                                                          //drawing aims on even rows
+                            AIM_WIDTH * (2 + currentAim),                                                               //x coordinate
+                            PANE_HEIGHT / 2.0 - AIM_HEIGHT * (row * 2 + 1),                                             //y coordinate
+                            row,                                                                                        //color
+                            true                                                                                        //breakable
+                    );
             }
         }
     }

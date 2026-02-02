@@ -8,7 +8,7 @@ import java.awt.event.MouseEvent;
 public class PlotPane extends DefaultPane {
 
 
-    private static final ImageShape BACKGROUND = new ImageShape(PlotPane.class.getResource("/arkanoid.png"));     //image of background
+    private static final ImageShape BACKGROUND = new ImageShape(PlotPane.class.getResource("/images/arkanoid.png"));//image of background
     private static final String MUSIC = "plot";                                                                         //name of plot music
     private boolean goToLevel;                                                                                          //boolean to go to level
 
@@ -16,7 +16,7 @@ public class PlotPane extends DefaultPane {
     //method to end plot
     public void endOfPlot() {
         Sound.clearMem(MUSIC);                                                                                          //removing plot music from memory
-        this.goToLevel = true;                                                                                          //to move to level
+        this.goToLevel = true;                                                                                          //setting true to move to level
     }
 
 

@@ -8,20 +8,22 @@ import static org.example.Aim.AIM_WIDTH;
 public class Level_2 extends GamePane {
 
 
-    private static final ImageShape BACKGROUND = new ImageShape(Level_2.class.getResource("/level_2.png"));       //background for Level_2
+    private static final ImageShape BACKGROUND = new ImageShape(Level_2.class.getResource("/images/levels/level_2.png"));//background for Level_2
     private static final String MUSIC = "level_2";                                                                      //name of level music
 
 
     //drawing heart
     @Override
-    public void addAims() {
+    protected void addAims() {
         double centerX = PANE_WIDTH / 2.0;                                                                              //center of x coordinate for adding aims
         double centerY = PANE_HEIGHT / 1.5;                                                                             //center of y coordinate for adding aims
-        int[] rows = {1, 2, 3, 4, 5, 6, 7, 8, 8, 8};                                                                    //rows for adding aims to draw heart
 
 
-        for (int row = 0; row < rows.length; row++) {                                                                   //drawing rows before upper things of heart
-            int countOfAimInRow = rows[row];                                                                            //count of aim in a single row
+        int[] rowsPatterns = {1, 2, 3, 4, 5, 6, 7, 8, 8, 8};                                                            //rows patterns for adding aims to draw heart
+
+
+        for (int row = 0; row < rowsPatterns.length; row++) {                                                           //drawing rows before upper things of heart
+            int countOfAimInRow = rowsPatterns[row];                                                                    //count of aim in a single row
             double startX = centerX - (countOfAimInRow - 1) * AIM_WIDTH / 2.0;                                          //starting coordinate to draw a row
 
 
@@ -31,7 +33,7 @@ public class Level_2 extends GamePane {
         }
 
 
-        int height = rows.length;                                                                                       //height for upper things of heart
+        int height = rowsPatterns.length;                                                                               //height for upper things of heart
 
 
         //creating upper things of heart (both cycles)
@@ -39,7 +41,7 @@ public class Level_2 extends GamePane {
             this.createAim(centerX - i * AIM_WIDTH, centerY - height * AIM_HEIGHT, 1, true);
             this.createAim(centerX + i * AIM_WIDTH, centerY - height * AIM_HEIGHT, 1, true);
         }
-        height = height + 1;
+        height++;
 
 
         for (int i = 0; i < 2; i++) {

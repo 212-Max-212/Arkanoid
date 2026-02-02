@@ -10,7 +10,7 @@ import static org.example.Sound.turnedOn;
 public class MenuPane extends DefaultPane {
 
 
-    private static final ImageShape SOUND_OFF = new ImageShape(MenuPane.class.getResource("/sound_off.png"));     //image of sound off button
+    private static final ImageShape SOUND_OFF = new ImageShape(MenuPane.class.getResource("/images/sound_off.png"));//image of sound off button
     private static final String MUSIC = "menu";                                                                         //name of menu music
     private final Turtle PAINTER;                                                                                       //making turtle
     private static final int PLAY_QUIT_BUTTON_WIDTH = 160;                                                              //play and quit button width
@@ -21,7 +21,7 @@ public class MenuPane extends DefaultPane {
     private static final double PLAY_QUIT_BUTTON_X = PANE_WIDTH / 2.0;                                                  //x coordinate for play and quit buttons
     private static final int BUTTON_PLAY_Y = 364;                                                                       //y coordinate for button play
     private static final int BUTTON_QUIT_Y = 524;                                                                       //y coordinate for button quit
-    private boolean isPlayPressed = false;                                                                              //boolean for check if we pressed on play
+    private boolean isPlayPressed;                                                                                      //boolean for check if we pressed on play
 
 
     //MenuPane constructor
@@ -32,7 +32,7 @@ public class MenuPane extends DefaultPane {
     }
 
 
-    //check if inside button
+    //check if pressed inside button
     private boolean isInsideButton(int x, int y, double centerX, double centerY, int width, int height) {
         return x >= centerX - width / 2.0 &&
                 x <= centerX + width / 2.0 &&
@@ -42,7 +42,7 @@ public class MenuPane extends DefaultPane {
 
 
     //check pressed button
-    public void checkPressedButton(int x, int y) {
+    private void checkPressedButton(int x, int y) {
         if (isInsideButton(x, y,
                 PLAY_QUIT_BUTTON_X, BUTTON_QUIT_Y,
                 PLAY_QUIT_BUTTON_WIDTH, PLAY_QUIT_BUTTON_HEIGHT)) {                                                     //checking if we pressed on quit button
@@ -89,12 +89,5 @@ public class MenuPane extends DefaultPane {
         if (mouseEvent.getButton() == MouseEvent.BUTTON1) {
             this.checkPressedButton(x, y);
         }
-    }
-
-
-    //pressing buttons
-    @Override
-    protected void onMouseDragged(int x, int y, MouseEvent detail) {
-        this.checkPressedButton(x, y);
     }
 }

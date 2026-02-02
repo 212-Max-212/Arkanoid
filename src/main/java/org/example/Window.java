@@ -24,7 +24,7 @@ public class Window extends JPAZWindow {
     }
 
 
-    //pane for win
+    //pane for final
     static class WinningPane extends DefaultPane {
 
 
@@ -55,9 +55,8 @@ public class Window extends JPAZWindow {
         //ending game
         @Override
         protected void onMouseClicked(int x, int y, MouseEvent detail) {
-            if (detail.getButton() == MouseEvent.BUTTON1) {
+            if (detail.getButton() == MouseEvent.BUTTON1)
                 this.hasCompleted = true;
-            }
         }
 
 
@@ -71,23 +70,22 @@ public class Window extends JPAZWindow {
         //ending game
         @Override
         protected void onKeyPressed(KeyEvent e) {
-            if (e.getKeyCode() == KeyEvent.VK_SPACE) {                                                                  //if pressed on spase
+            if (e.getKeyCode() == KeyEvent.VK_SPACE)                                                                    //if pressed on spase
                 this.hasCompleted = true;
-            }
         }
     }
 
 
-    private static final ImageShape WIN_SHAPE = new ImageShape(org.example.Window.class.getResource("/win.png")); //image of win
-    private static final ImageShape LOADING_SHAPE = new ImageShape(Window.class.getResource("/loading.png"));     //image of loading
-    private static final ImageShape ICON_SHAPE = new ImageShape(Window.class.getResource("/icon.png"));           //image of icon
+    private static final ImageShape WIN_SHAPE = new ImageShape(org.example.Window.class.getResource("/images/win.png"));//image of win
+    private static final ImageShape LOADING_SHAPE = new ImageShape(Window.class.getResource("/images/loading.png"));//image of loading
+    private static final ImageShape ICON_SHAPE = new ImageShape(Window.class.getResource("/images/icon.png"));    //image of icon
     private static final String LEVELS_FILE = "Levels.txt";                                                             //file to write data
     private static final int WINDOW_WIDTH = LOADING_SHAPE.getWidth();                                                   //window width
     private static final int WINDOW_HEIGHT = LOADING_SHAPE.getHeight();                                                 //window height
     private static final int GAME_LOOP_DELAY_MS = 200;                                                                  //delay for game loop
     private static final int LOADING_DELAY_MS = 150;                                                                    //delay for loading
     private static int levelNumber;                                                                                     //number of level
-    private boolean gameLoop = true;                                                                                    //game loop running boolean
+    private static boolean gameLoop = true;                                                                             //game loop running boolean
 
 
     //Window constructor
@@ -232,7 +230,7 @@ public class Window extends JPAZWindow {
 
     //game loop
     private void gameLoop() {
-        while (this.gameLoop) {
+        while (gameLoop) {
             if (this.shouldChangeLevel()) {                                                                             //check if we should change level
                 this.changeLevel();                                                                                     //change level
             }
@@ -244,7 +242,7 @@ public class Window extends JPAZWindow {
 
     //ending game loop
     public void endLoop() {
-        this.gameLoop = false;
+        gameLoop = false;
     }
 
 

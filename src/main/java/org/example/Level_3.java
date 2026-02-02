@@ -8,13 +8,13 @@ import static org.example.Aim.AIM_WIDTH;
 public class Level_3 extends GamePane {
 
 
-    private static final ImageShape BACKGROUND = new ImageShape(Level_3.class.getResource("/level_3.png"));       //background for Level_3
+    private static final ImageShape BACKGROUND = new ImageShape(Level_3.class.getResource("/images/levels/level_3.png"));//background for Level_3
     private static final String MUSIC = "level_3";                                                                      //name of level music
     private static final double BASE_Y = PANE_HEIGHT / 8.0;                                                             //center of y coordinate for adding aims
 
 
     //drawing row
-    public void drawRow(double y, String pattern) {
+    private void drawRow(double y, String pattern) {
         if (pattern == null) return;
 
 
@@ -25,13 +25,13 @@ public class Level_3 extends GamePane {
 
             switch (type) {
                 case '0':                                                                                               //0-yellow
-                    createAim(x, BASE_Y + y, 0, true);
+                    this.createAim(x, BASE_Y + y, 0, true);
                     break;
                 case '1':                                                                                               //1-red
-                    createAim(x, BASE_Y + y, 1, true);
+                    this.createAim(x, BASE_Y + y, 1, true);
                     break;
                 case 'X':                                                                                               //X-unbreakable
-                    createAim(x, BASE_Y + y, -1, false);
+                    this.createAim(x, BASE_Y + y, -1, false);
                     break;
                 case '.':                                                                                               //skipping, for correcting row position
                     break;
@@ -42,7 +42,7 @@ public class Level_3 extends GamePane {
 
     //drawing smile
     @Override
-    public void addAims() {
+    protected void addAims() {
         String[] patterns = {
                 "..0000",
                 ".000000",
@@ -59,7 +59,7 @@ public class Level_3 extends GamePane {
 
 
         for (int i = 0; i < patterns.length; i++) {                                                                     //drawing rows by patterns
-            drawRow(i * AIM_HEIGHT, patterns[i]);
+            this.drawRow(i * AIM_HEIGHT, patterns[i]);
         }
     }
 

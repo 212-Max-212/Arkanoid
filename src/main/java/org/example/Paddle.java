@@ -6,7 +6,7 @@ import sk.upjs.jpaz2.Turtle;
 public class Paddle extends Turtle {
 
 
-    private static final ImageShape PADDLE_SHAPE = new ImageShape(Paddle.class.getResource("/vaus.png"));         //image of paddle
+    private static final ImageShape PADDLE_SHAPE = new ImageShape(Paddle.class.getResource("/images/vaus.png"));  //image of paddle
     public static final int PADDLE_WIDTH = PADDLE_SHAPE.getWidth();                                                     //paddle width
     public static final int PADDLE_HEIGHT = PADDLE_SHAPE.getHeight();                                                   //paddle height
 

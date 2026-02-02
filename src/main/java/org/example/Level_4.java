@@ -8,12 +8,12 @@ import static org.example.Aim.AIM_WIDTH;
 public class Level_4 extends GamePane {
 
 
-    private static final ImageShape BACKGROUND = new ImageShape(Level_4.class.getResource("/level_4.png"));       //background for Level_4
+    private static final ImageShape BACKGROUND = new ImageShape(Level_4.class.getResource("/images/levels/level_4.png"));//background for Level_4
     private static final String MUSIC = "level_4";                                                                      //name of level music
 
 
     //drawing row
-    public void drawRow(int rowIndex, int AimsCount, int yrgb, boolean hasUnbreakableEdges) {
+    private void drawRow(int rowIndex, int AimsCount, int yrgb, boolean hasUnbreakableEdges) {
         double baseY = PANE_HEIGHT / 2.0 - rowIndex * AIM_HEIGHT;                                                       //base of y coordinate for adding aims
         double baseX = PANE_WIDTH / 2.0 - (AimsCount - 1) * AIM_WIDTH / 2.0;                                            //base of x coordinate for adding aims
 
@@ -30,7 +30,7 @@ public class Level_4 extends GamePane {
 
     //drawing pyramid
     @Override
-    public void addAims() {
+    protected void addAims() {
         int[] colors = {0, 2, 0, 3, 0, 1, 0, -1};                                                                       //colors of aims in row
         boolean[] hasUnbreakableEdges = {false, false, true, true, true, false, false, true};                           //rows 3,4,5,8 has unbreakable edges
 

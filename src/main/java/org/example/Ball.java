@@ -12,7 +12,7 @@ import static org.example.Paddle.*;
 public class Ball extends Turtle {
 
 
-    private static final ImageShape BALL_SHAPE = new ImageShape(Ball.class.getResource("/ball.png"));             //image of ball
+    private static final ImageShape BALL_SHAPE = new ImageShape(Ball.class.getResource("/images/ball.png"));      //image of ball
     private static final String HIT_SOUND = "hit";                                                                      //hit sound
     public static final int BALL_RADIUS = BALL_SHAPE.getWidth() / 2;                                                    //ball radius
     private static final int VELOCITY = 5;                                                                              //velocity of ball
@@ -80,6 +80,7 @@ public class Ball extends Turtle {
                 this.velocityY = Math.abs(this.velocityY);
             }
         }
+        Sound.play(HIT_SOUND);                                                                                          //playing hit sound
     }
 
 
@@ -145,8 +146,7 @@ public class Ball extends Turtle {
         double bossBottom = boss.getY() + BOSS_HEIGHT / 2.0 - BOSS_HEIGHT_BORDER;
 
 
-        if (ballRight < bossLeft || ballLeft > bossRight ||
-                ballBottom < bossTop || ballTop > bossBottom)
+        if (ballRight < bossLeft || ballLeft > bossRight || ballBottom < bossTop || ballTop > bossBottom)
             return;                                                                                                     //if there was no bounce return
 
 
@@ -175,12 +175,7 @@ public class Ball extends Turtle {
                 velocityY = -Math.abs(VELOCITY);
             }
         }
-
-
-        Sound.stop(HIT_SOUND);                                                                                          //stopping old hit sound
         Sound.play(HIT_SOUND);                                                                                          //playing hit sound
-
-
         boss.takeDamage();                                                                                              //removing boss`s life
     }
 
